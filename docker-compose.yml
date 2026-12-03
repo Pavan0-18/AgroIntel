@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # Relational PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: agrointel-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: agrointel_user
+      POSTGRES_PASSWORD: agrointel_secure_password
+      POSTGRES_DB: agrointel_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agrointel_user -d agrointel_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI Machine Learning Backend Service
+  api:
+    build:
+      context: ..
+      dockerfile: AgroIntel/docker/Dockerfile.api
+    container_name: agrointel-api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://agrointel_user:agrointel_secure_password@postgres:5432/agrointel_db
+      ENVIRONMENT: production
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  # Interactive Streamlit Research Dashboard
+  streamlit:
+    build:
+      context: ..
+      dockerfile: AgroIntel/docker/Dockerfile.streamlit
+    container_name: agrointel-streamlit
+    restart: unless-stopped
+    environment:
+      API_BASE_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+
+  # React 18 + TypeScript Production Web Client
+  web:
+    build:
+      context: ..
+      dockerfile: AgroIntel/docker/Dockerfile.frontend
+    container_name: agrointel-web
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:

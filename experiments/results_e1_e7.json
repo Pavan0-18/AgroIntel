@@ -1,0 +1,549 @@
+{
+  "timestamp": "2026-12-04 01:27:26",
+  "execution_time_seconds": 140.81,
+  "Split_Metadata": {
+    "train": 37691,
+    "calibration": 6019,
+    "test": 6268,
+    "train_years": [
+      1997,
+      2010
+    ],
+    "calib_years": [
+      2011,
+      2012
+    ],
+    "test_years": [
+      2013,
+      2014
+    ]
+  },
+  "E1_Crop_Recommendation": {
+    "Random_Forest": {
+      "accuracy_mean": 0.9954545454545455,
+      "accuracy_std": 0.0032141217326661065,
+      "balanced_accuracy_mean": 0.9954545454545454,
+      "macro_f1_mean": 0.9954482829964217,
+      "top3_recall_mean": 1.0,
+      "ece_mean": 0.03972267741509577
+    },
+    "XGBoost": {
+      "accuracy_mean": 0.9927272727272728,
+      "accuracy_std": 0.0033402132856134026,
+      "balanced_accuracy_mean": 0.9927272727272728,
+      "macro_f1_mean": 0.992720157463418,
+      "top3_recall_mean": 0.999090909090909,
+      "ece_mean": 0.012710924622687431
+    },
+    "Decision_Tree": {
+      "accuracy_mean": 0.9872727272727273,
+      "accuracy_std": 0.004679831882266841,
+      "balanced_accuracy_mean": 0.9872727272727271,
+      "macro_f1_mean": 0.9872579594017334,
+      "top3_recall_mean": 0.9918181818181818,
+      "ece_mean": 0.010904838745834118
+    },
+    "KNN": {
+      "accuracy_mean": 0.9713636363636363,
+      "accuracy_std": 0.006833316535624032,
+      "balanced_accuracy_mean": 0.9713636363636364,
+      "macro_f1_mean": 0.971212143367899,
+      "top3_recall_mean": 0.9959090909090909,
+      "ece_mean": 0.02018181818181816
+    },
+    "SVM": {
+      "accuracy_mean": 0.9890909090909092,
+      "accuracy_std": 0.002226808857075658,
+      "balanced_accuracy_mean": 0.989090909090909,
+      "macro_f1_mean": 0.9890356001808858,
+      "top3_recall_mean": 1.0,
+      "ece_mean": 0.11010855188140059
+    }
+  },
+  "E2_Raw_Unharmonized_Audit": {
+    "Random_Forest": {
+      "model_name": "Random_Forest",
+      "with_area": false,
+      "mae": 1.9304613312848151,
+      "rmse": 5.445878449673656,
+      "r2": 0.7879866411529939,
+      "rmse_mae_ratio": 2.82102436418613
+    },
+    "XGBoost": {
+      "model_name": "XGBoost",
+      "with_area": false,
+      "mae": 1.8287551974073357,
+      "rmse": 5.5724828804173505,
+      "r2": 0.7780143889383164,
+      "rmse_mae_ratio": 3.0471453414418592
+    }
+  },
+  "E2_Yield_Prediction_Without_Area": {
+    "Linear_Regression": {
+      "model_name": "Linear_Regression",
+      "with_area": false,
+      "mae": 2.4975623355756404,
+      "rmse": 6.937097299823663,
+      "r2": 0.6622657722477513,
+      "rmse_mae_ratio": 2.777547211138894
+    },
+    "Random_Forest": {
+      "model_name": "Random_Forest",
+      "with_area": false,
+      "mae": 1.9928330861284378,
+      "rmse": 5.571021778843237,
+      "r2": 0.7821842814743779,
+      "rmse_mae_ratio": 2.795528545577442
+    },
+    "XGBoost": {
+      "model_name": "XGBoost",
+      "with_area": false,
+      "mae": 1.863363786444569,
+      "rmse": 5.583285813676661,
+      "r2": 0.7812242278390297,
+      "rmse_mae_ratio": 2.996347709606383
+    }
+  },
+  "E2_Yield_Prediction_With_Area": {
+    "Linear_Regression": {
+      "model_name": "Linear_Regression",
+      "with_area": true,
+      "mae": 2.4981421048464947,
+      "rmse": 6.936055579690013,
+      "r2": 0.6623671974155194,
+      "rmse_mae_ratio": 2.776485599531664
+    },
+    "Random_Forest": {
+      "model_name": "Random_Forest",
+      "with_area": true,
+      "mae": 1.9637212466886986,
+      "rmse": 5.609245344147772,
+      "r2": 0.7791850990799956,
+      "rmse_mae_ratio": 2.856436652404864
+    },
+    "XGBoost": {
+      "model_name": "XGBoost",
+      "with_area": true,
+      "mae": 1.8358933539499132,
+      "rmse": 5.693889875419453,
+      "r2": 0.7724705425873607,
+      "rmse_mae_ratio": 3.101427358603965
+    }
+  },
+  "E3_Weather_Integrated": {
+    "Random_Forest": {
+      "model_name": "Random_Forest",
+      "with_area": false,
+      "mae": 1.8845958185393867,
+      "rmse": 5.337269468918794,
+      "r2": 0.800079299524753,
+      "rmse_mae_ratio": 2.8320499368693937
+    },
+    "XGBoost": {
+      "model_name": "XGBoost",
+      "with_area": false,
+      "mae": 1.7505091535576185,
+      "rmse": 5.5411106816389655,
+      "r2": 0.7845169297453126,
+      "rmse_mae_ratio": 3.1654279958362856
+    }
+  },
+  "E4_Temporal_Features": {
+    "Random_Forest": {
+      "model_name": "Random_Forest",
+      "with_area": false,
+      "mae": 1.9130022652938554,
+      "rmse": 5.402123743221334,
+      "r2": 0.7951912246174794,
+      "rmse_mae_ratio": 2.823898246869831
+    },
+    "XGBoost": {
+      "model_name": "XGBoost",
+      "with_area": false,
+      "mae": 1.758007487748805,
+      "rmse": 5.571568413252524,
+      "r2": 0.7821415347708915,
+      "rmse_mae_ratio": 3.1692518104044756
+    }
+  },
+  "E5_Lag_History": {
+    "Random_Forest": {
+      "model_name": "Random_Forest",
+      "with_area": false,
+      "mae": 1.1708446693094838,
+      "rmse": 4.229190636602508,
+      "r2": 0.8744739020813521,
+      "rmse_mae_ratio": 3.612085144562097
+    },
+    "XGBoost": {
+      "model_name": "XGBoost",
+      "with_area": false,
+      "mae": 1.2238863502650472,
+      "rmse": 4.416457771001717,
+      "r2": 0.8631112779793002,
+      "rmse_mae_ratio": 3.6085521911779472
+    }
+  },
+  "E5_Spatial_CV_Random_Forest": {
+    "mae_mean": 0.8688709335777037,
+    "mae_std": 0.05509765131977278,
+    "rmse_mean": 3.323247271568261,
+    "r2_mean": 0.8869265334762103
+  },
+  "E6_Conformal_Calibration": {
+    "nominal_coverage": 0.8,
+    "empirical_picp": 0.8356732610082961,
+    "mpiw": 3.6387197606393045,
+    "winkler_score": 8.180286313962457,
+    "q_margin": 0.07982760641798628
+  },
+  "E6_Subgroup_Coverage": {
+    "by_year": {
+      "2013": {
+        "n": 3197,
+        "picp": 0.8355,
+        "mpiw": 3.6321
+      },
+      "2014": {
+        "n": 3071,
+        "picp": 0.8359,
+        "mpiw": 3.6456
+      }
+    },
+    "by_crop": {
+      "Rice": {
+        "n": 453,
+        "picp": 0.872,
+        "mpiw": 1.6172
+      },
+      "Maize": {
+        "n": 381,
+        "picp": 0.7585,
+        "mpiw": 3.2892
+      },
+      "Moong(Green Gram)": {
+        "n": 286,
+        "picp": 0.8986,
+        "mpiw": 0.6921
+      },
+      "Urad": {
+        "n": 205,
+        "picp": 0.9415,
+        "mpiw": 0.6756
+      },
+      "Arhar/Tur": {
+        "n": 196,
+        "picp": 0.9388,
+        "mpiw": 0.9887
+      },
+      "Sugarcane": {
+        "n": 189,
+        "picp": 0.5767,
+        "mpiw": 27.9934
+      },
+      "Sesamum": {
+        "n": 180,
+        "picp": 0.9444,
+        "mpiw": 0.5358
+      },
+      "Wheat": {
+        "n": 173,
+        "picp": 0.8324,
+        "mpiw": 1.6089
+      }
+    },
+    "by_district": {
+      "Anantapur": {
+        "n": 135,
+        "picp": 0.7704,
+        "mpiw": 5.809
+      },
+      "Kadapa": {
+        "n": 135,
+        "picp": 0.8074,
+        "mpiw": 7.8362
+      },
+      "Kurnool": {
+        "n": 129,
+        "picp": 0.814,
+        "mpiw": 6.2926
+      },
+      "Prakasam": {
+        "n": 126,
+        "picp": 0.8095,
+        "mpiw": 5.1369
+      },
+      "Chittoor": {
+        "n": 123,
+        "picp": 0.7642,
+        "mpiw": 6.4812
+      }
+    }
+  },
+  "E7_Risk_Aware_Ranking": {
+    "profiles_evaluated": 25,
+    "stress_regime": {
+      "temperature": 36.5,
+      "rainfall": 320.0,
+      "soil_moisture": 24.0
+    },
+    "top_crop_reselection_rate": 0.36,
+    "mean_risk_reduction_when_reselected": 0.0114,
+    "mean_conservative_floor_gain_t_ha": 3.6233,
+    "representative_case": {
+      "soil_sample_idx": 0,
+      "balanced": [
+        {
+          "rank": 1,
+          "crop": "Muskmelon",
+          "decision_score": 0.3338,
+          "suitability_prob": 0.18,
+          "expected_yield": 18.0,
+          "conservative_yield": 12.52,
+          "interval_width": 9.98,
+          "climate_risk_score": 0.417,
+          "risk_category": "High",
+          "prob_rank": 2,
+          "yield_rank": 2,
+          "rank_change_vs_prob": 1,
+          "explanation": "Promoted 1 positions due to higher conservative yield (12.52 t/ha) and lower climate risk."
+        },
+        {
+          "rank": 2,
+          "crop": "Papaya",
+          "decision_score": 0.2931,
+          "suitability_prob": 0.21,
+          "expected_yield": 15.99,
+          "conservative_yield": 10.18,
+          "interval_width": 21.37,
+          "climate_risk_score": 0.417,
+          "risk_category": "High",
+          "prob_rank": 1,
+          "yield_rank": 3,
+          "rank_change_vs_prob": -1,
+          "explanation": "Demoted 1 positions due to higher climate sensitivity (High risk) or wide yield uncertainty."
+        },
+        {
+          "rank": 3,
+          "crop": "Watermelon",
+          "decision_score": 0.1846,
+          "suitability_prob": 0.12,
+          "expected_yield": 22.0,
+          "conservative_yield": 15.31,
+          "interval_width": 12.19,
+          "climate_risk_score": 0.417,
+          "risk_category": "High",
+          "prob_rank": 4,
+          "yield_rank": 1,
+          "rank_change_vs_prob": 1,
+          "explanation": "Promoted 1 positions due to higher conservative yield (15.31 t/ha) and lower climate risk."
+        },
+        {
+          "rank": 4,
+          "crop": "Rice",
+          "decision_score": -0.104,
+          "suitability_prob": 0.12,
+          "expected_yield": 1.25,
+          "conservative_yield": 0.77,
+          "interval_width": 1.11,
+          "climate_risk_score": 0.52,
+          "risk_category": "High",
+          "prob_rank": 3,
+          "yield_rank": 5,
+          "rank_change_vs_prob": -1,
+          "explanation": "Demoted 1 positions due to higher climate sensitivity (High risk) or wide yield uncertainty."
+        },
+        {
+          "rank": 5,
+          "crop": "Coconut",
+          "decision_score": -0.1412,
+          "suitability_prob": 0.12,
+          "expected_yield": 3.8,
+          "conservative_yield": 1.83,
+          "interval_width": 12.36,
+          "climate_risk_score": 0.417,
+          "risk_category": "High",
+          "prob_rank": 5,
+          "yield_rank": 4,
+          "rank_change_vs_prob": 0,
+          "explanation": "Maintains top recommendation status balancing suitability and resilience."
+        }
+      ],
+      "risk_averse": [
+        {
+          "rank": 1,
+          "crop": "Muskmelon",
+          "decision_score": 0.1019,
+          "suitability_prob": 0.18,
+          "expected_yield": 18.0,
+          "conservative_yield": 12.52,
+          "interval_width": 9.98,
+          "climate_risk_score": 0.417,
+          "risk_category": "High",
+          "prob_rank": 2,
+          "yield_rank": 2,
+          "rank_change_vs_prob": 1,
+          "explanation": "Promoted 1 positions due to higher conservative yield (12.52 t/ha) and lower climate risk."
+        },
+        {
+          "rank": 2,
+          "crop": "Papaya",
+          "decision_score": 0.0158,
+          "suitability_prob": 0.21,
+          "expected_yield": 15.99,
+          "conservative_yield": 10.18,
+          "interval_width": 21.37,
+          "climate_risk_score": 0.417,
+          "risk_category": "High",
+          "prob_rank": 1,
+          "yield_rank": 3,
+          "rank_change_vs_prob": -1,
+          "explanation": "Demoted 1 positions due to higher climate sensitivity (High risk) or wide yield uncertainty."
+        },
+        {
+          "rank": 3,
+          "crop": "Watermelon",
+          "decision_score": -0.0053,
+          "suitability_prob": 0.12,
+          "expected_yield": 22.0,
+          "conservative_yield": 15.31,
+          "interval_width": 12.19,
+          "climate_risk_score": 0.417,
+          "risk_category": "High",
+          "prob_rank": 4,
+          "yield_rank": 1,
+          "rank_change_vs_prob": 1,
+          "explanation": "Promoted 1 positions due to higher conservative yield (15.31 t/ha) and lower climate risk."
+        },
+        {
+          "rank": 4,
+          "crop": "Rice",
+          "decision_score": -0.182,
+          "suitability_prob": 0.12,
+          "expected_yield": 1.25,
+          "conservative_yield": 0.77,
+          "interval_width": 1.11,
+          "climate_risk_score": 0.52,
+          "risk_category": "High",
+          "prob_rank": 3,
+          "yield_rank": 5,
+          "rank_change_vs_prob": -1,
+          "explanation": "Demoted 1 positions due to higher climate sensitivity (High risk) or wide yield uncertainty."
+        },
+        {
+          "rank": 5,
+          "crop": "Coconut",
+          "decision_score": -0.2388,
+          "suitability_prob": 0.12,
+          "expected_yield": 3.8,
+          "conservative_yield": 1.83,
+          "interval_width": 12.36,
+          "climate_risk_score": 0.417,
+          "risk_category": "High",
+          "prob_rank": 5,
+          "yield_rank": 4,
+          "rank_change_vs_prob": 0,
+          "explanation": "Maintains top recommendation status balancing suitability and resilience."
+        }
+      ],
+      "yield_maximizing": [
+        {
+          "rank": 1,
+          "crop": "Muskmelon",
+          "decision_score": 0.5256,
+          "suitability_prob": 0.18,
+          "expected_yield": 18.0,
+          "conservative_yield": 12.52,
+          "interval_width": 9.98,
+          "climate_risk_score": 0.417,
+          "risk_category": "High",
+          "prob_rank": 2,
+          "yield_rank": 2,
+          "rank_change_vs_prob": 1,
+          "explanation": "Promoted 1 positions due to higher conservative yield (12.52 t/ha) and lower climate risk."
+        },
+        {
+          "rank": 2,
+          "crop": "Papaya",
+          "decision_score": 0.4642,
+          "suitability_prob": 0.21,
+          "expected_yield": 15.99,
+          "conservative_yield": 10.18,
+          "interval_width": 21.37,
+          "climate_risk_score": 0.417,
+          "risk_category": "High",
+          "prob_rank": 1,
+          "yield_rank": 3,
+          "rank_change_vs_prob": -1,
+          "explanation": "Demoted 1 positions due to higher climate sensitivity (High risk) or wide yield uncertainty."
+        },
+        {
+          "rank": 3,
+          "crop": "Watermelon",
+          "decision_score": 0.4536,
+          "suitability_prob": 0.12,
+          "expected_yield": 22.0,
+          "conservative_yield": 15.31,
+          "interval_width": 12.19,
+          "climate_risk_score": 0.417,
+          "risk_category": "High",
+          "prob_rank": 4,
+          "yield_rank": 1,
+          "rank_change_vs_prob": 1,
+          "explanation": "Promoted 1 positions due to higher conservative yield (15.31 t/ha) and lower climate risk."
+        },
+        {
+          "rank": 4,
+          "crop": "Rice",
+          "decision_score": -0.052,
+          "suitability_prob": 0.12,
+          "expected_yield": 1.25,
+          "conservative_yield": 0.77,
+          "interval_width": 1.11,
+          "climate_risk_score": 0.52,
+          "risk_category": "High",
+          "prob_rank": 3,
+          "yield_rank": 5,
+          "rank_change_vs_prob": -1,
+          "explanation": "Demoted 1 positions due to higher climate sensitivity (High risk) or wide yield uncertainty."
+        },
+        {
+          "rank": 5,
+          "crop": "Coconut",
+          "decision_score": -0.0571,
+          "suitability_prob": 0.12,
+          "expected_yield": 3.8,
+          "conservative_yield": 1.83,
+          "interval_width": 12.36,
+          "climate_risk_score": 0.417,
+          "risk_category": "High",
+          "prob_rank": 5,
+          "yield_rank": 4,
+          "rank_change_vs_prob": 0,
+          "explanation": "Maintains top recommendation status balancing suitability and resilience."
+        }
+      ]
+    },
+    "shap_verification": {
+      "top_positive": [
+        {
+          "feature": "humidity",
+          "feature_value": 94.73,
+          "shap_value": 0.0136,
+          "direction": "positive"
+        },
+        {
+          "feature": "ph",
+          "feature_value": 6.19,
+          "shap_value": 0.0009,
+          "direction": "positive"
+        }
+      ],
+      "grouped_contributions": {
+        "Soil Nutrients & pH": -0.0395,
+        "Climate & Thermal Stress": -0.0052,
+        "Moisture & Precipitation": -0.0012
+      }
+    }
+  }
+}
