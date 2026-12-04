@@ -15,6 +15,35 @@ export interface SoilTestInput {
   plot_area_ha?: number;
 }
 
+export interface HealthResponse {
+  status: string;
+  timestamp: string;
+  model_engine_loaded: boolean;
+  conformal_calibrator_loaded: boolean;
+  database_connected: boolean;
+  version: string;
+}
+
+export interface SeasonalWeatherSummary {
+  latitude: number;
+  longitude: number;
+  start_date: string;
+  end_date: string;
+  mean_temperature: number;
+  min_temperature: number;
+  max_temperature: number;
+  total_rainfall: number;
+  mean_humidity: number;
+  heat_days_above_35: number;
+  dry_spell_max_days: number;
+}
+
+export interface DistrictWeatherResponse {
+  district: string;
+  geocoded: boolean;
+  weather: SeasonalWeatherSummary;
+}
+
 export interface RankedCropResult {
   rank: number;
   crop: string;
@@ -59,13 +88,20 @@ export interface ClimateRiskReport {
   limitations: string;
 }
 
+export interface ShapFeatureContribution {
+  feature: string;
+  feature_value: number;
+  shap_value: number;
+  direction: string;
+}
+
 export interface ExplainResponse {
   model_type: string;
   target_crop: string;
   predicted_value: number;
   base_value: number;
-  top_positive_features: Array<{ feature: string; feature_value: number; shap_value: number; direction: string }>;
-  top_negative_features: Array<{ feature: string; feature_value: number; shap_value: number; direction: string }>;
+  top_positive_features: ShapFeatureContribution[];
+  top_negative_features: ShapFeatureContribution[];
   grouped_contributions: Record<string, number>;
   collinearity_notes: string;
 }
@@ -87,8 +123,106 @@ export interface ScenarioOutcome {
   rank_shifts: Record<string, number>;
 }
 
+export interface PredictionAuditEntry {
+  id: number;
+  timestamp: string;
+  state: string;
+  district: string;
+  season: string;
+  n_content: number;
+  p_content: number;
+  k_content: number;
+  ph_level: number;
+  recommended_crop: string;
+  suitability_probability: number;
+  expected_yield: number;
+  conservative_yield: number;
+  optimistic_yield: number;
+  climate_risk_score: number;
+  risk_category: string;
+  decision_score: number;
+  model_version: string;
+}
+
+export interface SubgroupCoverageItem {
+  n: number;
+  picp: number;
+  mpiw: number;
+}
+
+export interface ModelRegistryResponse {
+  crop_classifier: {
+    name: string;
+    version: string;
+    benchmark_accuracy: number;
+    macro_f1: number;
+    ece: number;
+    classes: number;
+  };
+  yield_regressor: {
+    name: string;
+    version: string;
+    target_unit: string;
+    primary_mae: number;
+    primary_rmse: number;
+    primary_r2: number;
+    nominal_coverage: string;
+    empirical_picp: string;
+    mpiw_t_ha: number;
+  };
+  experiments: {
+    timestamp?: string;
+    execution_time_seconds?: number;
+    Split_Metadata?: {
+      train: number;
+      calibration: number;
+      test: number;
+      train_years: [number, number];
+      calib_years: [number, number];
+      test_years: [number, number];
+    };
+    E1_Crop_Recommendation?: Record<string, Record<string, number>>;
+    E2_Raw_Unharmonized_Audit?: Record<string, any>;
+    E2_Yield_Prediction_Without_Area?: Record<string, any>;
+    E2_Yield_Prediction_With_Area?: Record<string, any>;
+    E3_Weather_Integrated?: Record<string, any>;
+    E4_Temporal_Features?: Record<string, any>;
+    E5_Lag_History?: Record<string, any>;
+    E5_Spatial_CV_Random_Forest?: {
+      mae_mean: number;
+      mae_std: number;
+      rmse_mean: number;
+      r2_mean: number;
+    };
+    E6_Conformal_Calibration?: {
+      nominal_coverage: number;
+      empirical_picp: number;
+      mpiw: number;
+      winkler_score: number;
+      q_margin: number;
+    };
+    E6_Subgroup_Coverage?: {
+      by_year?: Record<string, SubgroupCoverageItem>;
+      by_crop?: Record<string, SubgroupCoverageItem>;
+      by_district?: Record<string, SubgroupCoverageItem>;
+    };
+    E7_Risk_Aware_Ranking?: {
+      profiles_evaluated: number;
+      stress_regime: {
+        temperature: number;
+        rainfall: number;
+        soil_moisture: number;
+      };
+      top_crop_reselection_rate: number;
+      mean_risk_reduction_when_reselected: number;
+      mean_conservative_floor_gain_t_ha: number;
+    };
+  } | null;
+}
+
 export const API_BASE = (
-  (import.meta as any).env?.VITE_API_BASE_URL || 'http://localhost:8000/api/v1'
+  (import.meta as unknown as { env?: { VITE_API_BASE_URL?: string } }).env?.VITE_API_BASE_URL ||
+  'http://localhost:8000/api/v1'
 ).replace(/\/+$/, '');
 
 async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
@@ -100,15 +234,24 @@ async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
   return res.json();
 }
 
-export async function fetchHealth() {
-  return requestJson<any>(`${API_BASE}/health`);
+export async function fetchHealth(): Promise<HealthResponse> {
+  return requestJson<HealthResponse>(`${API_BASE}/health`);
 }
 
-export async function fetchModelRegistry() {
-  return requestJson<any>(`${API_BASE}/models`);
+export async function fetchModelRegistry(): Promise<ModelRegistryResponse> {
+  return requestJson<ModelRegistryResponse>(`${API_BASE}/models`);
 }
 
-export async function rankCrops(input: SoilTestInput, posture: string = 'Balanced'): Promise<DecisionRankResponse> {
+export async function fetchDistrictWeather(district: string): Promise<DistrictWeatherResponse> {
+  return requestJson<DistrictWeatherResponse>(
+    `${API_BASE}/weather/${encodeURIComponent(district)}`
+  );
+}
+
+export async function rankCrops(
+  input: SoilTestInput,
+  posture: string = 'Balanced'
+): Promise<DecisionRankResponse> {
   return requestJson<DecisionRankResponse>(`${API_BASE}/decision/rank`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -129,7 +272,10 @@ export async function assessCropRisk(payload: {
   });
 }
 
-export async function explainCrop(soil: SoilTestInput, target_crop?: string): Promise<ExplainResponse> {
+export async function explainCrop(
+  soil: SoilTestInput,
+  target_crop?: string
+): Promise<ExplainResponse> {
   return requestJson<ExplainResponse>(`${API_BASE}/explain`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -157,6 +303,10 @@ export async function analyzeScenarios(
   });
 }
 
-export async function fetchPredictionHistory(limit: number = 10): Promise<any[]> {
-  return requestJson<any[]>(`${API_BASE}/predictions/history?limit=${limit}`);
+export async function fetchPredictionHistory(
+  limit: number = 10
+): Promise<PredictionAuditEntry[]> {
+  return requestJson<PredictionAuditEntry[]>(
+    `${API_BASE}/predictions/history?limit=${limit}`
+  );
 }
