@@ -87,7 +87,9 @@ export interface ScenarioOutcome {
   rank_shifts: Record<string, number>;
 }
 
-const API_BASE = 'http://localhost:8000/api/v1';
+export const API_BASE = (
+  (import.meta as any).env?.VITE_API_BASE_URL || 'http://localhost:8000/api/v1'
+).replace(/\/+$/, '');
 
 async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
   const res = await fetch(url, options);

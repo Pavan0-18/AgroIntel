@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
+  API_BASE,
   analyzeScenarios,
   assessCropRisk,
   ClimateRiskReport,
@@ -57,7 +58,7 @@ export default function App() {
         setHealthStatus(h);
         setApiError(null);
       })
-      .catch(() => setApiError('FastAPI backend offline at http://localhost:8000. Start uvicorn to run live predictions.'));
+      .catch(() => setApiError(`FastAPI backend offline at ${API_BASE}. Ensure the API service is running.`));
     fetchModelRegistry().then(setModelRegistry).catch(() => {});
   }, []);
 
