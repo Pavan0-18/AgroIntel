@@ -14,6 +14,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from AgroIntel.src import PROJECT_ROOT
 from AgroIntel.src.evaluation.splitters import AgriculturalSplitter
 from AgroIntel.src.models.crop_classifier import CropSuitabilityEngine
 from AgroIntel.src.preprocessing.cleaner import AgriculturalDataCleaner
@@ -22,7 +23,7 @@ from AgroIntel.src.uncertainty.conformal_calibrator import (
     ConformalYieldCalibrator,
 )
 
-ARTIFACTS_DIR = "AgroIntel/models"
+ARTIFACTS_DIR = str(PROJECT_ROOT / "models")
 
 # Alignment between 22-class crop recommendation labels and historical Indian yield dataset crops
 RECOMMENDATION_TO_YIELD_CROP_MAP: Dict[str, Optional[str]] = {
@@ -88,11 +89,11 @@ def train_and_save_artifacts(artifacts_dir: str = ARTIFACTS_DIR) -> dict:
 
     # 1. Crop Suitability Engine
     try:
-        cr_df = pd.read_csv("AgroIntel/data/silver/crop_recommendation_silver.csv")
+        cr_df = pd.read_csv(PROJECT_ROOT / "data" / "silver" / "crop_recommendation_silver.csv")
     except Exception:
         cleaner = AgriculturalDataCleaner()
         cr_df = cleaner.clean_crop_recommendation(
-            pd.read_csv("AgroIntel/data/bronze/crop_recommendation.csv")
+            pd.read_csv(PROJECT_ROOT / "data" / "bronze" / "crop_recommendation.csv")
         )
 
     crop_engine = CropSuitabilityEngine(random_state=42)
@@ -100,7 +101,7 @@ def train_and_save_artifacts(artifacts_dir: str = ARTIFACTS_DIR) -> dict:
     joblib.dump(crop_engine, os.path.join(artifacts_dir, "crop_classifier.joblib"))
 
     # 2. Gold dataset chronological train/calib split
-    gold_df = pd.read_csv("AgroIntel/data/gold/crop_features_gold.csv")
+    gold_df = pd.read_csv(PROJECT_ROOT / "data" / "gold" / "crop_features_gold.csv")
     splits = AgriculturalSplitter.chronological_split(
         gold_df, train_end_year=2010, calib_end_year=2012
     )
@@ -164,7 +165,7 @@ def train_and_save_artifacts(artifacts_dir: str = ARTIFACTS_DIR) -> dict:
 def load_or_build_artifacts(
     artifacts_dir: str = ARTIFACTS_DIR,
 ) -> Tuple[CropSuitabilityEngine, ConformalYieldCalibrator, dict, dict]:
-    """Loads saved artifacts if present, otherwise trains and saves them."""
+    """Loads saved artifacts if present, automatically rebuilding on version mismatch."""
     clf_path = os.path.join(artifacts_dir, "crop_classifier.joblib")
     cqr_path = os.path.join(artifacts_dir, "conformal_calibrator.joblib")
     ref_path = os.path.join(artifacts_dir, "crop_reference.json")
@@ -173,8 +174,15 @@ def load_or_build_artifacts(
     if not all(os.path.exists(p) for p in [clf_path, cqr_path, ref_path, ood_path]):
         train_and_save_artifacts(artifacts_dir)
 
-    crop_engine = joblib.load(clf_path)
-    calibrator = joblib.load(cqr_path)
+    try:
+        crop_engine = joblib.load(clf_path)
+        calibrator = joblib.load(cqr_path)
+    except Exception:
+        # Rebuild artifacts under the active runtime's scikit-learn/numpy version
+        train_and_save_artifacts(artifacts_dir)
+        crop_engine = joblib.load(clf_path)
+        calibrator = joblib.load(cqr_path)
+
     with open(ref_path, "r") as f:
         reference_data = json.load(f)
     with open(ood_path, "r") as f:

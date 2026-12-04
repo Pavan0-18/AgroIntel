@@ -9,6 +9,9 @@ from typing import Dict, List, Optional, Tuple
 import pandas as pd
 
 
+from AgroIntel.src import PROJECT_ROOT
+
+
 @dataclass
 class SeasonalWeatherSummary:
     latitude: float
@@ -27,8 +30,8 @@ class SeasonalWeatherSummary:
 class WeatherClient:
     """Client for retrieving historical daily weather with local cache and offline fallbacks."""
 
-    def __init__(self, cache_file: str = "AgroIntel/data/weather_cache.json"):
-        self.cache_file = cache_file
+    def __init__(self, cache_file: Optional[str] = None):
+        self.cache_file = cache_file or str(PROJECT_ROOT / "data" / "weather_cache.json")
         self.cache: Dict[str, dict] = self._load_cache()
 
     def _load_cache(self) -> Dict[str, dict]:

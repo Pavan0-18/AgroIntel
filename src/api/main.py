@@ -21,6 +21,7 @@ import numpy as np
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
+from AgroIntel.src import PROJECT_ROOT
 from AgroIntel.src.db.database import get_db, init_db
 from AgroIntel.src.db.models import PredictionAuditLog, ScenarioAuditLog
 from AgroIntel.src.decision.ranking_engine import (
@@ -123,7 +124,7 @@ def get_shap_explainer() -> AgroIntelExplainer:
 
 
 def _load_experiment_results() -> Optional[dict]:
-    path = "AgroIntel/experiments/results_e1_e7.json"
+    path = str(PROJECT_ROOT / "experiments" / "results_e1_e7.json")
     if os.path.exists(path):
         try:
             with open(path, "r") as f:
@@ -249,6 +250,12 @@ def _resolve_weather_context(soil: SoilTestInput) -> Tuple[float, float, float, 
 
 
 # --- API Routes ---
+
+@app.get("/", tags=["System"])
+def root_probe():
+    """Lightweight root probe for cloud platform health checks (e.g., Render)."""
+    return {"service": "AgroIntel API", "status": "ok", "docs": "/docs"}
+
 
 @app.get("/api/v1/health", tags=["System"])
 def health_check():

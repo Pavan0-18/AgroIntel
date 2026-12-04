@@ -4,10 +4,11 @@ import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 from sqlalchemy.pool import StaticPool
+from AgroIntel.src import PROJECT_ROOT
 from AgroIntel.src.db.models import Base
 
 # Default to persistent local SQLite database if writable, otherwise fall back to in-memory
-_DEFAULT_DB_PATH = os.path.abspath("AgroIntel/data/agrointel.db").replace("\\", "/")
+_DEFAULT_DB_PATH = str((PROJECT_ROOT / "data" / "agrointel.db").resolve()).replace("\\", "/")
 _DEFAULT_DB_URL = f"sqlite:///{_DEFAULT_DB_PATH}"
 DATABASE_URL = os.getenv("DATABASE_URL", _DEFAULT_DB_URL)
 
