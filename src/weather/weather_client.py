@@ -12,6 +12,9 @@ from typing import Dict, Optional, Tuple
 from AgroIntel.src import PROJECT_ROOT
 from AgroIntel.src.weather.geo_mapping import network_enabled
 
+# Upper bound on cached seasonal summaries (oldest evicted first)
+WEATHER_CACHE_MAX_ENTRIES = 2000
+
 # Open-Meteo's archive (ERA5) lags real time by a few days
 ARCHIVE_LAG_DAYS = 7
 
@@ -166,6 +169,8 @@ class WeatherClient:
                 )
                 
                 with self._lock:
+                    while len(self.cache) >= WEATHER_CACHE_MAX_ENTRIES:
+                        self.cache.pop(next(iter(self.cache)))
                     self.cache[cache_key] = asdict(summary)
                     self._save_cache()
                 return summary

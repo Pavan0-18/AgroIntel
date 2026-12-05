@@ -44,3 +44,28 @@ def test_weather_endpoint_offline_reports_source():
     assert res["geocoded"] is True
     assert res["location_source"] == "verified_table"
     assert res["weather"].source in ("cache", "offline_estimate", "open_meteo_archive")
+
+
+def test_live_geocoding_rejects_unknown_state_and_oversized_names(monkeypatch):
+    import AgroIntel.src.weather.geo_mapping as gm
+
+    def _fail(*_args, **_kwargs):
+        raise AssertionError("live geocoder must not be called for untrusted input")
+
+    monkeypatch.setenv("AGROINTEL_OFFLINE", "0")
+    monkeypatch.setattr(gm, "_geocode_online", _fail)
+    assert gm.resolve_district_location("Somewhere", "Not A State")[2] == "india_centroid"
+    assert gm.resolve_district_location("x" * 500, "Karnataka")[2] == "state_centroid"
+
+
+def test_geocode_cache_is_bounded(monkeypatch, tmp_path):
+    import AgroIntel.src.weather.geo_mapping as gm
+
+    monkeypatch.setenv("AGROINTEL_OFFLINE", "0")
+    monkeypatch.setattr(gm, "_GEOCODE_CACHE_FILE", str(tmp_path / "geo.json"))
+    monkeypatch.setattr(gm, "_geocode_cache", {})
+    monkeypatch.setattr(gm, "GEOCODE_CACHE_MAX_ENTRIES", 5)
+    monkeypatch.setattr(gm, "_geocode_online", lambda name, state: (10.0, 77.0))
+    for i in range(20):
+        gm._cached_geocode(f"place{i}", "Karnataka", use_network=True)
+    assert len(gm._geocode_cache) == 5

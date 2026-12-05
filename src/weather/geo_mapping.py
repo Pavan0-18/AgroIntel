@@ -161,6 +161,10 @@ GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search"
 _GEOCODE_CACHE_FILE = str(PROJECT_ROOT / "data" / "geocode_cache.json")
 _geocode_lock = threading.Lock()
 _geocode_cache: Optional[Dict[str, list]] = None
+# Bounds for live geocoding of names that are NOT in the reference list (public, unauthenticated input)
+MAX_GEOCODE_NAME_LEN = 80
+GEOCODE_CACHE_MAX_ENTRIES = 1000
+_negative_lookups: set = set()  # in-memory only, bounded, never persisted
 
 
 def network_enabled() -> bool:
@@ -221,9 +225,11 @@ def _cached_geocode(name: str, state: Optional[str], use_network: bool) -> Optio
     key = f"{_norm(state or '')}|{_norm(name)}"
     with _geocode_lock:
         cache = _load_geocode_cache()
-        if key in cache:
-            hit = cache[key]
-            return (hit[0], hit[1]) if hit else None
+        hit = cache.get(key)
+        if hit:
+            return hit[0], hit[1]
+        if key in _negative_lookups:
+            return None
     if not (use_network and network_enabled()):
         return None
     try:
@@ -231,8 +237,17 @@ def _cached_geocode(name: str, state: Optional[str], use_network: bool) -> Optio
     except Exception:
         return None  # Network failure: do not cache, retry next time
     with _geocode_lock:
-        _load_geocode_cache()[key] = list(coords) if coords else None
-        _save_geocode_cache()
+        if coords:
+            cache = _load_geocode_cache()
+            # Bounded: evict the oldest entries (dicts keep insertion order)
+            while len(cache) >= GEOCODE_CACHE_MAX_ENTRIES:
+                cache.pop(next(iter(cache)))
+            cache[key] = list(coords)
+            _save_geocode_cache()
+        else:
+            if len(_negative_lookups) >= GEOCODE_CACHE_MAX_ENTRIES:
+                _negative_lookups.clear()
+            _negative_lookups.add(key)
     return coords
 
 
@@ -302,8 +317,9 @@ def resolve_district_location(
     if d_entry and d_entry.get("lat") is not None:
         return d_entry["lat"], d_entry["lon"], "reference_list"
 
-    # 3. Live geocoding (cached), trying both the model spelling and the common label
-    if clean_dist:
+    # 3. Live geocoding (cached), trying both the model spelling and the common label.
+    # Only for a known state and a sane name length, since this input is public.
+    if clean_dist and len(clean_dist) <= MAX_GEOCODE_NAME_LEN and st_entry is not None:
         names = _name_variants(clean_dist)
         if d_entry and d_entry.get("label"):
             names += [n for n in _name_variants(d_entry["label"]) if n not in names]
