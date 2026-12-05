@@ -36,6 +36,8 @@ export interface SeasonalWeatherSummary {
   mean_humidity: number;
   heat_days_above_35: number;
   dry_spell_max_days: number;
+  /** Root-zone soil moisture as % of field capacity (null when unavailable) */
+  mean_soil_moisture: number | null;
   /** open_meteo_archive (live) | cache | offline_estimate */
   source: string;
 }
@@ -48,6 +50,18 @@ export interface DistrictWeatherResponse {
   /** verified_table | reference_list | geocoded | state_centroid | india_centroid */
   location_source: string;
   weather: SeasonalWeatherSummary;
+}
+
+export interface SoilEstimateResponse {
+  district: string;
+  state: string | null;
+  location_source: string;
+  /** Estimated topsoil pH (0-15 cm), null when unavailable */
+  ph: number | null;
+  /** soilgrids | cache | unavailable | rate_limited | offline | location_unknown */
+  ph_source: string;
+  depth: string;
+  note: string;
 }
 
 export interface DistrictOption {
@@ -267,6 +281,16 @@ export async function fetchModelRegistry(): Promise<ModelRegistryResponse> {
 
 export async function fetchLocations(): Promise<LocationsResponse> {
   return requestJson<LocationsResponse>(`${API_BASE}/locations`);
+}
+
+export async function fetchSoilEstimate(
+  district: string,
+  state?: string
+): Promise<SoilEstimateResponse> {
+  const qs = state ? `?${new URLSearchParams({ state }).toString()}` : '';
+  return requestJson<SoilEstimateResponse>(
+    `${API_BASE}/soil/${encodeURIComponent(district)}${qs}`
+  );
 }
 
 export async function fetchDistrictWeather(

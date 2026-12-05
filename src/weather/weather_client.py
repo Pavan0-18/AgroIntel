@@ -12,6 +12,10 @@ from typing import Dict, Optional, Tuple
 from AgroIntel.src import PROJECT_ROOT
 from AgroIntel.src.weather.geo_mapping import network_enabled
 
+# ERA5 field capacity for medium-texture soil (m3/m3); used to express volumetric soil
+# moisture as "% of field capacity", the scale of the climate-risk thresholds
+ERA5_FIELD_CAPACITY = 0.347
+
 # Upper bound on cached seasonal summaries (oldest evicted first)
 WEATHER_CACHE_MAX_ENTRIES = 2000
 
@@ -59,6 +63,8 @@ class SeasonalWeatherSummary:
     mean_humidity: float
     heat_days_above_35: int
     dry_spell_max_days: int
+    # Root-zone (0-28 cm) soil moisture as % of field capacity; None when unavailable
+    mean_soil_moisture: Optional[float] = None
     # open_meteo_archive (live) | cache | offline_estimate
     source: str = "open_meteo_archive"
 
@@ -112,7 +118,8 @@ class WeatherClient:
                     "longitude": round(longitude, 4),
                     "start_date": start_date,
                     "end_date": end_date,
-                    "daily": "temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,relative_humidity_2m_mean",
+                    "daily": "temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,relative_humidity_2m_mean,"
+                    "soil_moisture_0_to_7cm_mean,soil_moisture_7_to_28cm_mean",
                     "timezone": "auto"
                 }
                 query_string = urllib.parse.urlencode(params)
@@ -128,6 +135,13 @@ class WeatherClient:
                 t_min = daily.get("temperature_2m_min", [])
                 precip = daily.get("precipitation_sum", [])
                 humidity = [h for h in daily.get("relative_humidity_2m_mean", []) if h is not None]
+                sm_top = [v for v in daily.get("soil_moisture_0_to_7cm_mean", []) if v is not None]
+                sm_sub = [v for v in daily.get("soil_moisture_7_to_28cm_mean", []) if v is not None]
+                soil_moisture_pct = None
+                if sm_top and sm_sub:
+                    # Thickness-weighted 0-28 cm mean (7 cm + 21 cm layers), as % of field capacity
+                    theta = 0.25 * (sum(sm_top) / len(sm_top)) + 0.75 * (sum(sm_sub) / len(sm_sub))
+                    soil_moisture_pct = round(min(100.0, max(0.0, theta / ERA5_FIELD_CAPACITY * 100)), 1)
                 
                 # Compute seasonal statistics
                 valid_t_mean = [t for t in t_mean if t is not None]
@@ -165,7 +179,8 @@ class WeatherClient:
                     total_rainfall=round(total_rain, 2),
                     mean_humidity=round(sum(humidity) / len(humidity), 1) if humidity else 65.0,
                     heat_days_above_35=heat_days,
-                    dry_spell_max_days=max_dry
+                    dry_spell_max_days=max_dry,
+                    mean_soil_moisture=soil_moisture_pct,
                 )
                 
                 with self._lock:

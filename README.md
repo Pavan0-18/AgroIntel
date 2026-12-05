@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-1.0.0-green.svg)](https://fastapi.tiangolo.com/)
 [![React 18](https://img.shields.io/badge/React-18-61dafb.svg)](https://react.dev/)
-[![Tests](https://img.shields.io/badge/Tests-25%20Passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/Tests-33%20Passed-brightgreen.svg)]()
 
 AgroIntel is a decision-support system for Indian farmers and agronomists. You give it a **soil test** (N, P, K, pH), a **location** (state, district) and a **season**. It returns a **ranked list of crops** that balances three things:
 
@@ -89,14 +89,15 @@ The evaluation uses a **strict chronological split** (`src/evaluation/splitters.
 | Decision engine | `src/decision/ranking_engine.py` | Computes S(c), ranks the candidates, explains rank changes against a probability-only ranking, and runs a sensitivity analysis across all three postures. |
 | Explainer | `src/explainability/shap_explainer.py` | Local **TreeSHAP** attributions per feature, plus grouped soil and climate contributions with notes on collinearity. |
 | What-if simulator | `src/scenarios/whatif_simulator.py` | Applies climate perturbations (Δtemperature, Δrainfall %, Δsoil moisture %), re-ranks the crops and flags **out-of-distribution** inputs using Mahalanobis distance against the 99% training envelope. |
-| Weather client | `src/weather/weather_client.py` | Fetches **live** daily weather from the free Open-Meteo archive API (no key) for the **most recent completed season** you pick: Kharif (Jun–Oct), Rabi (Nov–Mar) or Summer (Mar–May). It summarises temperature, rainfall, humidity, heat days and the longest dry spell. Results are cached; if the network is unavailable it falls back to an offline agronomic estimate. Each summary carries a `source` field (`open_meteo_archive`, `cache` or `offline_estimate`). |
+| Weather client | `src/weather/weather_client.py` | Fetches **live** daily weather from the free Open-Meteo archive API (no key) for the **most recent completed season** you pick: Kharif (Jun–Oct), Rabi (Nov–Mar) or Summer (Mar–May). It summarises temperature, rainfall, humidity, heat days, the longest dry spell and **root-zone soil moisture** (0–28 cm, as % of field capacity). Results are cached; if the network is unavailable it falls back to an offline agronomic estimate. Each summary carries a `source` field (`open_meteo_archive`, `cache` or `offline_estimate`). |
+| Soil estimates | `src/soil/soilgrids_client.py` | **Estimated topsoil pH** (0–15 cm) from ISRIC SoilGrids (free, 250 m global model). Masked pixels (urban, water) are retried at nearby points. Results are cached and calls are throttled to SoilGrids' fair-use limit of 5 per minute. |
 | Locations | `src/weather/geo_mapping.py`, `data/reference/india_locations.json` | All **36 states/UTs and 725 districts** of India, with precomputed coordinates for 723 of them. A district is located from a verified table (looked up per state), then the bundled coordinates, then live Open-Meteo geocoding, then the state centre. 112 districts are flagged `has_yield_history` because they appear in the yield dataset. |
 | Database | `src/db/` | SQLAlchemy models for prediction and scenario audit logs. Defaults to `data/agrointel.db` (SQLite); set `DATABASE_URL` to use PostgreSQL. |
 
 ### 2.4 What happens when you click "Rank crops"
 
 1. The React UI sends `POST /api/v1/decision/rank` with the soil input and posture.
-2. The API takes temperature, rainfall and humidity from the user's input. Any value left blank comes from live Open-Meteo weather for that district and season. (In the UI, **Sync District Weather** fills these fields from the live data.)
+2. The API takes temperature, rainfall and humidity from the user's input. Any value left blank comes from live Open-Meteo weather for that district and season.
 3. The crop classifier returns the **top 5** candidate crops with calibrated probabilities.
 4. For each candidate:
    * the climate-risk engine computes the risk score and category;
@@ -105,7 +106,20 @@ The evaluation uses a **strict chronological split** (`src/evaluation/splitters.
 6. The top result is written to the **audit log**.
 7. The UI then calls `/explain` (SHAP), `/risk/assess` and `/predictions/history` to fill the other tabs.
 
-### 2.5 Frontends
+### 2.5 Online defaults in the form
+
+When you pick a **state, district or season**, the web app fetches defaults and fills in the form. You can edit every value.
+
+| Field | Default source | Refreshed when |
+| :--- | :--- | :--- |
+| Temperature, Rainfall, Humidity | Open-Meteo, latest completed season | location or season changes |
+| Soil Moisture | Open-Meteo root-zone soil moisture (% of field capacity) | location or season changes |
+| Soil pH | SoilGrids estimate, labelled *Estimated (SoilGrids)* | location changes (a season change keeps your pH) |
+| Nitrogen, Phosphorus, Potassium | Not available from any free API; enter your soil-test values | — |
+
+Your edits stay until you choose another location or season. **Reset to online defaults** restores every fetched value. If a service is unavailable, the form keeps its current values.
+
+### 2.6 Frontends
 
 * **React web app** (`frontend/web/`): the main user interface. Vite, React 18 and TypeScript, with tabs for Decision Ranking, Conformal Intervals, Climate Risk, the What-If Simulator and Research Ablations. It also has a district weather-sync card and an audit-history drawer. It reaches the backend **only through the REST API** (`src/api.ts`).
 * **Streamlit dashboard** (`frontend/app.py`): a research dashboard that imports the Python engines **directly**. It does not call the API.
@@ -176,7 +190,7 @@ streamlit run AgroIntel/frontend/app.py
 python -m pytest --rootdir=AgroIntel AgroIntel/tests/ -v -p no:django -p no:anyio
 ```
 
-There are 25 tests covering data cleaning, feature engineering, conformal calibration and splitters, climate risk, decision ranking, explainability and OOD detection, locations and season windows, and the API routes.
+There are 33 tests covering data cleaning, feature engineering, conformal calibration and splitters, climate risk, decision ranking, explainability and OOD detection, locations and season windows, SoilGrids and soil-moisture handling, and the API routes.
 
 ### 4.5 One-command launch
 
@@ -232,7 +246,8 @@ Base path: `/api/v1`
 | `/api/v1/health` | GET | Health, loaded-model status and version |
 | `/api/v1/models` | GET | Model registry, benchmark metrics and the full E1–E7 results |
 | `/api/v1/locations` | GET | All Indian states and districts (`name`, `label`, `has_yield_history`, coordinates) |
-| `/api/v1/weather/{district}?state=&season=` | GET | Live Open-Meteo weather for the district's latest completed season |
+| `/api/v1/weather/{district}?state=&season=` | GET | Live Open-Meteo weather and soil moisture for the district's latest completed season |
+| `/api/v1/soil/{district}?state=` | GET | Estimated topsoil pH from SoilGrids (`ph` is null when unavailable; `ph_source` says why) |
 | `/api/v1/crops/recommend` | POST | Calibrated top-5 crop suitability |
 | `/api/v1/yield/predict` | POST | Expected yield and 80% conformal interval for one crop |
 | `/api/v1/risk/assess` | POST | Crop-specific drought, heat, excess-rain and moisture risk |
@@ -279,7 +294,7 @@ AgroIntel/
 ├── data/                         # bronze / silver / gold datasets
 ├── models/                       # trained artifacts (.joblib, .json)
 ├── experiments/                  # E1–E7 runner, results JSON, figures
-├── tests/                        # pytest suite (25 tests)
+├── tests/                        # pytest suite (33 tests)
 ├── docker/, docker-compose.yml   # container setup
 ├── scripts/                      # one-command launch scripts
 └── docs/                         # thesis, methodology, model card, etc.

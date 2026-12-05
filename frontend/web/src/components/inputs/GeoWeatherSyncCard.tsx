@@ -55,7 +55,7 @@ export function GeoWeatherSyncCard({
         ) : (
           <Download size={13} strokeWidth={1.75} />
         )}
-        <span>{syncing ? `Syncing ${district}...` : `Sync District Weather (${district})`}</span>
+        <span>{syncing ? `Fetching ${district} data...` : `Reset to online defaults (${district})`}</span>
       </button>
 
       {syncError && (

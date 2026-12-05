@@ -38,6 +38,7 @@ from AgroIntel.src.models.artifact_manager import (
 from AgroIntel.src.models.crop_classifier import CropSuitabilityEngine
 from AgroIntel.src.risk.climate_risk_engine import ClimateRiskEngine
 from AgroIntel.src.scenarios.whatif_simulator import ScenarioInput, WhatIfSimulator
+from AgroIntel.src.soil.soilgrids_client import SoilGridsClient
 from AgroIntel.src.uncertainty.conformal_calibrator import ConformalYieldCalibrator
 from AgroIntel.src.weather.geo_mapping import get_reference_locations, resolve_district_location
 from AgroIntel.src.weather.weather_client import (
@@ -69,6 +70,7 @@ _risk_engine: Optional[ClimateRiskEngine] = None
 _decision_engine: Optional[RiskAwareDecisionEngine] = None
 _weather_client: Optional[WeatherClient] = None
 _explainer: Optional[AgroIntelExplainer] = None
+_soil_client: Optional[SoilGridsClient] = None
 
 
 _artifacts_lock = threading.Lock()
@@ -135,6 +137,13 @@ def get_weather_client() -> WeatherClient:
     if _weather_client is None:
         _weather_client = WeatherClient()
     return _weather_client
+
+
+def get_soil_client() -> SoilGridsClient:
+    global _soil_client
+    if _soil_client is None:
+        _soil_client = SoilGridsClient()
+    return _soil_client
 
 
 def get_shap_explainer() -> AgroIntelExplainer:
@@ -363,6 +372,35 @@ def get_district_weather(
         "geocoded": location_source in ("verified_table", "reference_list", "geocoded"),
         "location_source": location_source,
         "weather": summary,
+    }
+
+
+@app.get("/api/v1/soil/{district}", tags=["Weather"])
+def get_district_soil(
+    district: str,
+    state: Annotated[Optional[str], Query(description="State name")] = None,
+):
+    """Estimated topsoil pH (0-15 cm) from ISRIC SoilGrids for a district, to pre-fill the form.
+
+    Only looked up when the district itself is located (not a state/country centroid).
+    `ph` is null when unavailable; `source` explains why (unavailable, rate_limited, offline).
+    """
+    lat, lon, location_source = resolve_district_location(district, state)
+    if location_source not in ("verified_table", "reference_list", "geocoded"):
+        estimate_ph, source, s_lat, s_lon = None, "location_unknown", None, None
+    else:
+        est = get_soil_client().get_topsoil_ph(lat, lon)
+        estimate_ph, source, s_lat, s_lon = est.ph, est.source, est.sampled_latitude, est.sampled_longitude
+    return {
+        "district": district,
+        "state": state,
+        "location_source": location_source,
+        "ph": estimate_ph,
+        "ph_source": source,
+        "depth": "0-15 cm",
+        "sampled_latitude": s_lat,
+        "sampled_longitude": s_lon,
+        "note": "Modelled estimate (SoilGrids 250 m). Replace with your soil test value when available.",
     }
 
 

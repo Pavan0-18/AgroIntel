@@ -1,6 +1,12 @@
 import React from 'react';
 import { CloudSun, Compass, FlaskConical, Play } from 'lucide-react';
-import { DistrictOption, DistrictWeatherResponse, SoilTestInput, StateOption } from '../../api';
+import {
+  DistrictOption,
+  DistrictWeatherResponse,
+  SoilEstimateResponse,
+  SoilTestInput,
+  StateOption,
+} from '../../api';
 import { PostureId, SEASONS, STATE_DISTRICT_MAP } from '../../types/agronomy';
 import { GeoWeatherSyncCard } from './GeoWeatherSyncCard';
 import { PostureSwitcher } from './PostureSwitcher';
@@ -18,7 +24,11 @@ interface FarmContextPanelProps {
   onSyncWeather: () => void;
   /** Full state/district list from the API; falls back to the built-in list while loading/offline */
   locations: StateOption[] | null;
+  /** SoilGrids topsoil pH estimate used as the pH default */
+  soilEstimate: SoilEstimateResponse | null;
 }
+
+const autoHintStyle: React.CSSProperties = { fontSize: 10.5, color: 'var(--brand-accent)' };
 
 const FALLBACK_LOCATIONS: StateOption[] = Object.entries(STATE_DISTRICT_MAP).map(
   ([state, districts]) => ({
@@ -39,7 +49,11 @@ export function FarmContextPanel({
   weatherSyncError,
   onSyncWeather,
   locations,
+  soilEstimate,
 }: FarmContextPanelProps) {
+  const liveWeather =
+    weatherSync && weatherSync.weather.source !== 'offline_estimate' ? weatherSync.weather : null;
+  const estPh = soilEstimate?.ph ?? null;
   const allStates = locations && locations.length > 0 ? locations : FALLBACK_LOCATIONS;
   const districtsFor = (state: string): DistrictOption[] =>
     allStates.find((s) => s.state === state)?.districts ?? [];
@@ -245,6 +259,13 @@ export function FarmContextPanel({
               value={soil.ph}
               onChange={(e) => handleNumChange('ph', e.target.value, 7)}
             />
+            {estPh != null && (
+              <span className="field-hint" style={autoHintStyle}>
+                {soil.ph === estPh
+                  ? 'Estimated (SoilGrids). Edit with your soil test value.'
+                  : `Your value. SoilGrids estimate: ${estPh}`}
+              </span>
+            )}
           </div>
         </div>
       </div>
@@ -255,6 +276,12 @@ export function FarmContextPanel({
           <CloudSun size={13} strokeWidth={1.75} />
           <span>Seasonal Climate Parameters</span>
         </div>
+        {liveWeather && (
+          <p className="field-hint" style={{ ...autoHintStyle, margin: '-4px 0 8px' }}>
+            Defaults from Open-Meteo ({soil.season} {liveWeather.start_date.slice(0, 7)} to{' '}
+            {liveWeather.end_date.slice(0, 7)}). Edit any value.
+          </p>
+        )}
         <div className="form-grid-2" style={{ marginBottom: 10 }}>
           <div className="field-group">
             <label className="field-label" htmlFor="input-temp">
@@ -316,6 +343,11 @@ export function FarmContextPanel({
               value={soil.soil_moisture ?? 48}
               onChange={(e) => handleNumChange('soil_moisture', e.target.value, 45)}
             />
+            {liveWeather?.mean_soil_moisture != null && (
+              <span className="field-hint" style={autoHintStyle}>
+                % of field capacity (0-28 cm)
+              </span>
+            )}
           </div>
         </div>
 

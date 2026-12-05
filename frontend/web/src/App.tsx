@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import {
   API_BASE,
@@ -14,11 +14,13 @@ import {
   fetchLocations,
   fetchModelRegistry,
   fetchPredictionHistory,
+  fetchSoilEstimate,
   HealthResponse,
   ModelRegistryResponse,
   PredictionAuditEntry,
   rankCrops,
   ScenarioOutcome,
+  SoilEstimateResponse,
   SoilTestInput,
   StateOption,
 } from './api';
@@ -75,6 +77,7 @@ export default function App() {
 
   const [locations, setLocations] = useState<StateOption[] | null>(null);
   const [weatherSync, setWeatherSync] = useState<DistrictWeatherResponse | null>(null);
+  const [soilEstimate, setSoilEstimate] = useState<SoilEstimateResponse | null>(null);
   const [weatherSyncing, setWeatherSyncing] = useState(false);
   const [weatherSyncError, setWeatherSyncError] = useState<string | null>(null);
 
@@ -168,15 +171,94 @@ export default function App() {
       .catch(() => setLocations(null));
   }, []);
 
-  useEffect(() => {
-    // Synced weather belongs to one district + season; clear it when either changes
-    setWeatherSync(null);
-    setWeatherSyncError(null);
-  }, [soil.state, soil.district, soil.season]);
+  // --- Online defaults: weather + soil moisture (Open-Meteo) and topsoil pH (SoilGrids) ---
+  const soilRef = useRef(soil);
+  soilRef.current = soil;
+  const defaultsRequestId = useRef(0);
+  const initialRankingDone = useRef(false);
+  // pH depends on location only, so a season change must not overwrite the user's pH
+  const phDefaultLocation = useRef<string | null>(null);
+
+  /** Fetches online defaults for a location/season and returns the form fields to fill.
+   *  Returns null if a newer request superseded this one. */
+  const fetchOnlineDefaults = useCallback(
+    async (state: string, district: string, season: string): Promise<Partial<SoilTestInput> | null> => {
+      const id = ++defaultsRequestId.current;
+      setWeatherSyncing(true);
+      setWeatherSyncError(null);
+      const [weatherRes, soilRes] = await Promise.allSettled([
+        fetchDistrictWeather(district, state, season),
+        fetchSoilEstimate(district, state),
+      ]);
+      if (id !== defaultsRequestId.current) return null; // user moved on to another location
+
+      const patch: Partial<SoilTestInput> = {};
+      if (weatherRes.status === 'fulfilled') {
+        const res = weatherRes.value;
+        setWeatherSync(res);
+        // The offline estimate is a generic constant, so it never overrides the form
+        if (res.weather.source !== 'offline_estimate') {
+          patch.temperature = Number(res.weather.mean_temperature.toFixed(1));
+          patch.rainfall = Math.round(res.weather.total_rainfall);
+          patch.humidity = Math.round(res.weather.mean_humidity);
+          if (res.weather.mean_soil_moisture != null) {
+            patch.soil_moisture = Math.round(res.weather.mean_soil_moisture);
+          }
+        }
+      } else {
+        setWeatherSync(null);
+        const err = weatherRes.reason;
+        setWeatherSyncError(err instanceof Error ? err.message : 'Failed to fetch district weather.');
+      }
+      if (soilRes.status === 'fulfilled') {
+        setSoilEstimate(soilRes.value);
+        if (soilRes.value.ph != null) patch.ph = soilRes.value.ph;
+      } else {
+        setSoilEstimate(null);
+      }
+      setWeatherSyncing(false);
+      return patch;
+    },
+    []
+  );
+
+  const applyOnlineDefaults = useCallback(
+    async (rankAfter: boolean, resetAll: boolean = false) => {
+      const { state, district, season } = soilRef.current;
+      const patch = await fetchOnlineDefaults(state, district, season);
+      if (patch === null) return;
+      const locationKey = `${state}|${district}`;
+      if (!resetAll && phDefaultLocation.current === locationKey) delete patch.ph;
+      if (patch.ph !== undefined) phDefaultLocation.current = locationKey;
+      const next = { ...soilRef.current, ...patch };
+      setSoil(next);
+      if (rankAfter) await loadRecommendations(next, posture);
+    },
+    [fetchOnlineDefaults, loadRecommendations, posture]
+  );
 
   useEffect(() => {
+    // New location or season: load fresh online defaults (debounced). The first run also
+    // produces the initial ranking, so it uses real data instead of placeholder values.
+    setWeatherSync(null);
+    setSoilEstimate(null);
+    const timer = window.setTimeout(() => {
+      const first = !initialRankingDone.current;
+      initialRankingDone.current = true;
+      applyOnlineDefaults(first);
+    }, initialRankingDone.current ? 500 : 0);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [soil.state, soil.district, soil.season]);
+
+  const postureMounted = useRef(false);
+  useEffect(() => {
+    // Re-run ranking when posture changes (the initial ranking comes from the defaults effect)
+    if (!postureMounted.current) {
+      postureMounted.current = true;
+      return;
+    }
     loadRecommendations(soil, posture);
-    // Re-run ranking when posture changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [posture]);
 
@@ -219,25 +301,8 @@ export default function App() {
     }
   };
 
-  const handleSyncWeather = async () => {
-    setWeatherSyncing(true);
-    setWeatherSyncError(null);
-    try {
-      const res = await fetchDistrictWeather(soil.district, soil.state, soil.season);
-      setWeatherSync(res);
-      setSoil((prev) => ({
-        ...prev,
-        temperature: Number(res.weather.mean_temperature.toFixed(1)),
-        rainfall: Math.round(res.weather.total_rainfall),
-        humidity: Math.round(res.weather.mean_humidity),
-      }));
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Failed to sync district weather.';
-      setWeatherSyncError(msg);
-    } finally {
-      setWeatherSyncing(false);
-    }
-  };
+  // "Reset to online defaults": discards manual edits of the auto-filled fields
+  const handleSyncWeather = () => applyOnlineDefaults(false, true);
 
   const handleRunWhatIf = async (includeCustom: boolean = true) => {
     setWhatIfLoading(true);
@@ -265,7 +330,8 @@ export default function App() {
 
   const handleRetryConnection = async () => {
     await loadHealthAndRegistry();
-    await loadRecommendations(soil, posture);
+    // Backend may have just woken up: fetch online defaults, then rank with them
+    await applyOnlineDefaults(true);
   };
 
   const farmPanelElement = (
@@ -281,6 +347,7 @@ export default function App() {
       weatherSyncError={weatherSyncError}
       onSyncWeather={handleSyncWeather}
       locations={locations}
+      soilEstimate={soilEstimate}
     />
   );
 

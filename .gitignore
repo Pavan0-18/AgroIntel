@@ -29,3 +29,4 @@ Thumbs.db
 # Runtime caches written by the API
 data/weather_cache.json
 data/geocode_cache.json
+data/soil_cache.json
