@@ -177,8 +177,13 @@ def load_or_build_artifacts(
     try:
         crop_engine = joblib.load(clf_path)
         calibrator = joblib.load(cqr_path)
-    except Exception:
+    except Exception as exc:
         # Rebuild artifacts under the active runtime's scikit-learn/numpy version
+        print(
+            f"[AgroIntel] Could not load saved model artifacts ({type(exc).__name__}: {exc}); "
+            "retraining under the current runtime. This can take several minutes on small instances.",
+            flush=True,
+        )
         train_and_save_artifacts(artifacts_dir)
         crop_engine = joblib.load(clf_path)
         calibrator = joblib.load(cqr_path)

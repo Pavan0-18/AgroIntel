@@ -207,7 +207,8 @@ nginx proxies `/api/*` to the API container, so you can also build the web image
 **Backend on Render (Web Service):**
 
 * Root directory: the repo root
-* Build command: `pip install -r requirements.txt`
+* Build command: `pip install -r requirements.txt && python scripts/build_models.py`
+  (this checks that the saved models load with Render's library versions and retrains them **during the build** if they don't, so cold starts don't retrain)
 * Start command: `uvicorn src.api.main:app --host 0.0.0.0 --port $PORT`
 * Health check path: `/` or `/api/v1/health`
 * Optional: set `DATABASE_URL` to a PostgreSQL URL. Without it, the API uses SQLite, which is **wiped on every redeploy** on Render.
@@ -289,7 +290,7 @@ AgroIntel/
 | Symptom | Likely cause and fix |
 | :--- | :--- |
 | UI shows **"FastAPI backend offline"** | The API isn't running, or `VITE_API_BASE_URL` points to the wrong place. Open `<base>/health` in a browser. On Vercel, set the variable and **redeploy**. |
-| First request is very slow | Render's free tier sleeps when idle (about 50 s to wake), or the models are being rebuilt for a new scikit-learn version. Retry after a minute. |
+| First request is very slow | Render's free tier sleeps when idle (about 50 s to wake). If it takes **minutes**, the models are being retrained at runtime. Look for `Could not load saved model artifacts` in the Render logs, and make sure the build command includes `python scripts/build_models.py`. |
 | `ModuleNotFoundError: No module named 'AgroIntel'` | You ran pytest or Streamlit from inside the repo. Run them from the parent folder (see §4). |
 | Audit history disappears on Render | SQLite on Render's ephemeral disk is reset on redeploy. Set `DATABASE_URL` to PostgreSQL. |
 | Docker API can't reach PostgreSQL | Check that `psycopg2-binary` is installed (it is in `requirements.txt`) and that the `postgres` service is healthy. |

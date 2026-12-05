@@ -14,6 +14,7 @@ Exposes RESTful endpoints for:
 from datetime import datetime
 import json
 import os
+import threading
 from typing import Any, Dict, List, Optional, Tuple
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -66,11 +67,29 @@ _weather_client: Optional[WeatherClient] = None
 _explainer: Optional[AgroIntelExplainer] = None
 
 
+_artifacts_lock = threading.Lock()
+
+
 def _ensure_artifacts_loaded():
+    """Loads (or, on version mismatch, rebuilds) model artifacts exactly once.
+
+    Sync routes run in a threadpool, so the frontend's parallel first requests
+    (health, models, rank) would otherwise each trigger their own load/retrain.
+    """
     global _crop_engine, _calibrator, _crop_reference, _ood_stats
-    if _crop_engine is None or _calibrator is None:
-        init_db()
-        _crop_engine, _calibrator, _crop_reference, _ood_stats = load_or_build_artifacts()
+    if _crop_engine is not None and _calibrator is not None:
+        return
+    with _artifacts_lock:
+        if _crop_engine is None or _calibrator is None:
+            init_db()
+            _crop_engine, _calibrator, _crop_reference, _ood_stats = load_or_build_artifacts()
+
+
+@app.on_event("startup")
+def _warm_up_artifacts():
+    """Start loading models in the background as soon as the server boots,
+    without delaying port binding (important for Render cold starts)."""
+    threading.Thread(target=_ensure_artifacts_loaded, name="artifact-warmup", daemon=True).start()
 
 
 def get_crop_engine() -> CropSuitabilityEngine:
