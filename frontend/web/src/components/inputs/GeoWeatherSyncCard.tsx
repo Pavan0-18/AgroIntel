@@ -19,6 +19,12 @@ export function GeoWeatherSyncCard({
   onSyncWeather,
 }: GeoWeatherSyncCardProps) {
   const w = weatherSync?.weather;
+  const weatherBadge =
+    w?.source === 'open_meteo_archive'
+      ? { variant: 'ok' as const, text: 'Live: Open-Meteo' }
+      : w?.source === 'cache'
+        ? { variant: 'info' as const, text: 'Open-Meteo (cached)' }
+        : { variant: 'warn' as const, text: 'Offline estimate' };
 
   return (
     <div className="surface-card-muted" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -28,9 +34,12 @@ export function GeoWeatherSyncCard({
           <span>Geo-Weather Context</span>
         </div>
         {weatherSync && (
-          <Badge variant={weatherSync.geocoded ? 'info' : 'warn'}>
-            {weatherSync.geocoded ? 'Geocoded' : 'Centroid Fallback'}
-          </Badge>
+          <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+            <Badge variant={weatherBadge.variant}>{weatherBadge.text}</Badge>
+            <Badge variant={weatherSync.geocoded ? 'info' : 'warn'}>
+              {weatherSync.geocoded ? 'District located' : 'Approx. location'}
+            </Badge>
+          </div>
         )}
       </div>
 
@@ -73,7 +82,7 @@ export function GeoWeatherSyncCard({
           <div>
             <span style={{ color: 'var(--text-muted)', display: 'block' }}>Window</span>
             <span className="mono-num" style={{ fontWeight: 600 }}>
-              {w.start_date.slice(0, 7)}..{w.end_date.slice(5, 7)}
+              {w.start_date.slice(0, 7)} → {w.end_date.slice(0, 7)}
             </span>
           </div>
           <div>

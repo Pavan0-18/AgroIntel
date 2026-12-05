@@ -11,6 +11,7 @@ import {
   ExplainResponse,
   fetchDistrictWeather,
   fetchHealth,
+  fetchLocations,
   fetchModelRegistry,
   fetchPredictionHistory,
   HealthResponse,
@@ -19,6 +20,7 @@ import {
   rankCrops,
   ScenarioOutcome,
   SoilTestInput,
+  StateOption,
 } from './api';
 import { FarmContextPanel } from './components/inputs/FarmContextPanel';
 import { ApiErrorBanner } from './components/layout/ApiErrorBanner';
@@ -71,6 +73,7 @@ export default function App() {
   const [historyLoading, setHistoryLoading] = useState(false);
   const [historyDrawerOpen, setHistoryDrawerOpen] = useState(false);
 
+  const [locations, setLocations] = useState<StateOption[] | null>(null);
   const [weatherSync, setWeatherSync] = useState<DistrictWeatherResponse | null>(null);
   const [weatherSyncing, setWeatherSyncing] = useState(false);
   const [weatherSyncError, setWeatherSyncError] = useState<string | null>(null);
@@ -159,6 +162,19 @@ export default function App() {
   }, [loadHealthAndRegistry]);
 
   useEffect(() => {
+    // Full India state/district list; the panel keeps its built-in list if this fails
+    fetchLocations()
+      .then((res) => setLocations(res.states))
+      .catch(() => setLocations(null));
+  }, []);
+
+  useEffect(() => {
+    // Synced weather belongs to one district + season; clear it when either changes
+    setWeatherSync(null);
+    setWeatherSyncError(null);
+  }, [soil.state, soil.district, soil.season]);
+
+  useEffect(() => {
     loadRecommendations(soil, posture);
     // Re-run ranking when posture changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -207,7 +223,7 @@ export default function App() {
     setWeatherSyncing(true);
     setWeatherSyncError(null);
     try {
-      const res = await fetchDistrictWeather(soil.district);
+      const res = await fetchDistrictWeather(soil.district, soil.state, soil.season);
       setWeatherSync(res);
       setSoil((prev) => ({
         ...prev,
@@ -264,6 +280,7 @@ export default function App() {
       weatherSyncing={weatherSyncing}
       weatherSyncError={weatherSyncError}
       onSyncWeather={handleSyncWeather}
+      locations={locations}
     />
   );
 

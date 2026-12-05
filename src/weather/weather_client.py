@@ -1,15 +1,46 @@
 """Open-Meteo Historical Weather Client with Local Caching and Offline Fallback."""
 
+from dataclasses import asdict, dataclass, replace
+from datetime import date, timedelta
 import json
 import os
+import threading
 import urllib.parse
 import urllib.request
-from dataclasses import asdict, dataclass
-from typing import Dict, List, Optional, Tuple
-import pandas as pd
-
+from typing import Dict, Optional, Tuple
 
 from AgroIntel.src import PROJECT_ROOT
+from AgroIntel.src.weather.geo_mapping import network_enabled
+
+# Open-Meteo's archive (ERA5) lags real time by a few days
+ARCHIVE_LAG_DAYS = 7
+
+# Indian cropping seasons as (start_month, start_day, end_month, end_day); end may fall in the next year
+SEASON_WINDOWS: Dict[str, Tuple[int, int, int, int]] = {
+    "kharif": (6, 1, 10, 31),
+    "rabi": (11, 1, 3, 31),
+    "summer": (3, 1, 5, 31),
+    "zaid": (3, 1, 5, 31),
+    "autumn": (9, 1, 11, 30),
+    "winter": (12, 1, 2, 28),
+}
+
+
+def latest_season_window(season: str, today: Optional[date] = None) -> Tuple[str, str]:
+    """Returns (start, end) ISO dates of the most recent *completed* occurrence of a season
+    that the weather archive already covers. Unknown seasons (e.g. 'Whole Year') use the last 365 days."""
+    cutoff = (today or date.today()) - timedelta(days=ARCHIVE_LAG_DAYS)
+    window = SEASON_WINDOWS.get((season or "").strip().lower())
+    if window is None:
+        return (cutoff - timedelta(days=364)).isoformat(), cutoff.isoformat()
+
+    sm, sd, em, ed = window
+    for start_year in range(cutoff.year, cutoff.year - 3, -1):
+        end_year = start_year + 1 if (em, ed) < (sm, sd) else start_year
+        start, end = date(start_year, sm, sd), date(end_year, em, ed)
+        if end <= cutoff:
+            return start.isoformat(), end.isoformat()
+    raise ValueError(f"No completed window found for season {season!r}")
 
 
 @dataclass
@@ -25,6 +56,8 @@ class SeasonalWeatherSummary:
     mean_humidity: float
     heat_days_above_35: int
     dry_spell_max_days: int
+    # open_meteo_archive (live) | cache | offline_estimate
+    source: str = "open_meteo_archive"
 
 
 class WeatherClient:
@@ -33,6 +66,7 @@ class WeatherClient:
     def __init__(self, cache_file: Optional[str] = None):
         self.cache_file = cache_file or str(PROJECT_ROOT / "data" / "weather_cache.json")
         self.cache: Dict[str, dict] = self._load_cache()
+        self._lock = threading.Lock()
 
     def _load_cache(self) -> Dict[str, dict]:
         if os.path.exists(self.cache_file):
@@ -49,7 +83,7 @@ class WeatherClient:
             with open(self.cache_file, "w") as f:
                 json.dump(self.cache, f, indent=2)
         except Exception:
-            pass
+            pass  # Read-only filesystems just skip persistence
 
     def get_seasonal_weather(
         self,
@@ -62,19 +96,20 @@ class WeatherClient:
     ) -> SeasonalWeatherSummary:
         """Retrieves seasonal weather summary, querying cache first, then API, then fallback."""
         cache_key = f"{round(latitude, 2)}_{round(longitude, 2)}_{start_date}_{end_date}"
-        
-        if cache_key in self.cache:
-            data = self.cache[cache_key]
-            return SeasonalWeatherSummary(**data)
 
-        if use_network:
+        if cache_key in self.cache:
+            data = dict(self.cache[cache_key])
+            data.pop("source", None)
+            return replace(SeasonalWeatherSummary(**data), source="cache")
+
+        if use_network and network_enabled():
             try:
                 params = {
                     "latitude": round(latitude, 4),
                     "longitude": round(longitude, 4),
                     "start_date": start_date,
                     "end_date": end_date,
-                    "daily": "temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum",
+                    "daily": "temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,relative_humidity_2m_mean",
                     "timezone": "auto"
                 }
                 query_string = urllib.parse.urlencode(params)
@@ -89,6 +124,7 @@ class WeatherClient:
                 t_max = daily.get("temperature_2m_max", [])
                 t_min = daily.get("temperature_2m_min", [])
                 precip = daily.get("precipitation_sum", [])
+                humidity = [h for h in daily.get("relative_humidity_2m_mean", []) if h is not None]
                 
                 # Compute seasonal statistics
                 valid_t_mean = [t for t in t_mean if t is not None]
@@ -96,6 +132,8 @@ class WeatherClient:
                 valid_t_min = [t for t in t_min if t is not None]
                 valid_precip = [p for p in precip if p is not None]
                 
+                if not valid_t_mean or not valid_precip:
+                    raise ValueError("Open-Meteo returned no daily data for this window")
                 mean_temp = float(sum(valid_t_mean) / len(valid_t_mean)) if valid_t_mean else 27.5
                 max_temp = float(max(valid_t_max)) if valid_t_max else 36.0
                 min_temp = float(min(valid_t_min)) if valid_t_min else 18.0
@@ -122,13 +160,14 @@ class WeatherClient:
                     min_temperature=round(min_temp, 2),
                     max_temperature=round(max_temp, 2),
                     total_rainfall=round(total_rain, 2),
-                    mean_humidity=65.0,
+                    mean_humidity=round(sum(humidity) / len(humidity), 1) if humidity else 65.0,
                     heat_days_above_35=heat_days,
                     dry_spell_max_days=max_dry
                 )
                 
-                self.cache[cache_key] = asdict(summary)
-                self._save_cache()
+                with self._lock:
+                    self.cache[cache_key] = asdict(summary)
+                    self._save_cache()
                 return summary
             except Exception:
                 pass  # Fall back to agronomic regional estimate
@@ -145,5 +184,6 @@ class WeatherClient:
             total_rainfall=742.0,
             mean_humidity=62.5,
             heat_days_above_35=14,
-            dry_spell_max_days=18
+            dry_spell_max_days=18,
+            source="offline_estimate",
         )

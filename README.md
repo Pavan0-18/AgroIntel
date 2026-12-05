@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-1.0.0-green.svg)](https://fastapi.tiangolo.com/)
 [![React 18](https://img.shields.io/badge/React-18-61dafb.svg)](https://react.dev/)
-[![Tests](https://img.shields.io/badge/Tests-20%20Passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/Tests-25%20Passed-brightgreen.svg)]()
 
 AgroIntel is a decision-support system for Indian farmers and agronomists. You give it a **soil test** (N, P, K, pH), a **location** (state, district) and a **season**. It returns a **ranked list of crops** that balances three things:
 
@@ -89,13 +89,14 @@ The evaluation uses a **strict chronological split** (`src/evaluation/splitters.
 | Decision engine | `src/decision/ranking_engine.py` | Computes S(c), ranks the candidates, explains rank changes against a probability-only ranking, and runs a sensitivity analysis across all three postures. |
 | Explainer | `src/explainability/shap_explainer.py` | Local **TreeSHAP** attributions per feature, plus grouped soil and climate contributions with notes on collinearity. |
 | What-if simulator | `src/scenarios/whatif_simulator.py` | Applies climate perturbations (Δtemperature, Δrainfall %, Δsoil moisture %), re-ranks the crops and flags **out-of-distribution** inputs using Mahalanobis distance against the 99% training envelope. |
-| Weather client | `src/weather/weather_client.py`, `geo_mapping.py` | Geocodes the district and returns a seasonal weather summary. It checks a local cache first, then the Open-Meteo archive API, then a regional agronomic fallback. The API runs it **offline-safe** (`use_network=False`). |
+| Weather client | `src/weather/weather_client.py` | Fetches **live** daily weather from the free Open-Meteo archive API (no key) for the **most recent completed season** you pick: Kharif (Jun–Oct), Rabi (Nov–Mar) or Summer (Mar–May). It summarises temperature, rainfall, humidity, heat days and the longest dry spell. Results are cached; if the network is unavailable it falls back to an offline agronomic estimate. Each summary carries a `source` field (`open_meteo_archive`, `cache` or `offline_estimate`). |
+| Locations | `src/weather/geo_mapping.py`, `data/reference/india_locations.json` | All **36 states/UTs and 725 districts** of India, with precomputed coordinates for 723 of them. A district is located from a verified table (looked up per state), then the bundled coordinates, then live Open-Meteo geocoding, then the state centre. 112 districts are flagged `has_yield_history` because they appear in the yield dataset. |
 | Database | `src/db/` | SQLAlchemy models for prediction and scenario audit logs. Defaults to `data/agrointel.db` (SQLite); set `DATABASE_URL` to use PostgreSQL. |
 
 ### 2.4 What happens when you click "Rank crops"
 
 1. The React UI sends `POST /api/v1/decision/rank` with the soil input and posture.
-2. The API takes temperature, rainfall and humidity from the user's input, or from the WeatherClient if the user left them blank.
+2. The API takes temperature, rainfall and humidity from the user's input. Any value left blank comes from live Open-Meteo weather for that district and season. (In the UI, **Sync District Weather** fills these fields from the live data.)
 3. The crop classifier returns the **top 5** candidate crops with calibrated probabilities.
 4. For each candidate:
    * the climate-risk engine computes the risk score and category;
@@ -175,7 +176,7 @@ streamlit run AgroIntel/frontend/app.py
 python -m pytest --rootdir=AgroIntel AgroIntel/tests/ -v -p no:django -p no:anyio
 ```
 
-There are 20 tests covering data cleaning, feature engineering, conformal calibration and splitters, climate risk, decision ranking, explainability and OOD detection, and the API routes.
+There are 25 tests covering data cleaning, feature engineering, conformal calibration and splitters, climate risk, decision ranking, explainability and OOD detection, locations and season windows, and the API routes.
 
 ### 4.5 One-command launch
 
@@ -230,7 +231,8 @@ Base path: `/api/v1`
 | `/` | GET | Lightweight probe for platform health checks |
 | `/api/v1/health` | GET | Health, loaded-model status and version |
 | `/api/v1/models` | GET | Model registry, benchmark metrics and the full E1–E7 results |
-| `/api/v1/weather/{district}` | GET | Geocoded seasonal weather summary for a district |
+| `/api/v1/locations` | GET | All Indian states and districts (`name`, `label`, `has_yield_history`, coordinates) |
+| `/api/v1/weather/{district}?state=&season=` | GET | Live Open-Meteo weather for the district's latest completed season |
 | `/api/v1/crops/recommend` | POST | Calibrated top-5 crop suitability |
 | `/api/v1/yield/predict` | POST | Expected yield and 80% conformal interval for one crop |
 | `/api/v1/risk/assess` | POST | Crop-specific drought, heat, excess-rain and moisture risk |
@@ -277,11 +279,25 @@ AgroIntel/
 ├── data/                         # bronze / silver / gold datasets
 ├── models/                       # trained artifacts (.joblib, .json)
 ├── experiments/                  # E1–E7 runner, results JSON, figures
-├── tests/                        # pytest suite (20 tests)
+├── tests/                        # pytest suite (25 tests)
 ├── docker/, docker-compose.yml   # container setup
 ├── scripts/                      # one-command launch scripts
 └── docs/                         # thesis, methodology, model card, etc.
 ```
+
+---
+
+### Rebuilding the location list
+
+`data/reference/india_locations.json` is generated once and committed. To regenerate it, download `states-and-districts.json` from <https://github.com/sab99r/Indian-States-And-Districts>, then run:
+
+```bash
+python scripts/build_locations.py states-and-districts.json geocode-cache.json
+```
+
+This takes about 15 minutes, because OpenStreetMap Nominatim allows 1 request per second. The cache file lets you resume an interrupted run.
+
+Set `AGROINTEL_OFFLINE=1` to disable all online lookups. The test suite sets this automatically.
 
 ---
 
@@ -292,6 +308,7 @@ AgroIntel/
 | UI shows **"FastAPI backend offline"** | The API isn't running, or `VITE_API_BASE_URL` points to the wrong place. Open `<base>/health` in a browser. On Vercel, set the variable and **redeploy**. |
 | First request is very slow | Render's free tier sleeps when idle (about 50 s to wake). If it takes **minutes**, the models are being retrained at runtime. Look for `Could not load saved model artifacts` in the Render logs, and make sure the build command includes `python scripts/build_models.py`. |
 | `ModuleNotFoundError: No module named 'AgroIntel'` | You ran pytest or Streamlit from inside the repo. Run them from the parent folder (see §4). |
+| Weather card shows **Offline estimate** | The server couldn't reach `archive-api.open-meteo.com`. Check outbound internet access and that `AGROINTEL_OFFLINE` isn't set. |
 | Audit history disappears on Render | SQLite on Render's ephemeral disk is reset on redeploy. Set `DATABASE_URL` to PostgreSQL. |
 | Docker API can't reach PostgreSQL | Check that `psycopg2-binary` is installed (it is in `requirements.txt`) and that the `postgres` service is healthy. |
 

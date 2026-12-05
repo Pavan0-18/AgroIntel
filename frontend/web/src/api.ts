@@ -36,12 +36,35 @@ export interface SeasonalWeatherSummary {
   mean_humidity: number;
   heat_days_above_35: number;
   dry_spell_max_days: number;
+  /** open_meteo_archive (live) | cache | offline_estimate */
+  source: string;
 }
 
 export interface DistrictWeatherResponse {
   district: string;
+  state: string | null;
+  season: string;
   geocoded: boolean;
+  /** verified_table | reference_list | geocoded | state_centroid | india_centroid */
+  location_source: string;
   weather: SeasonalWeatherSummary;
+}
+
+export interface DistrictOption {
+  /** Value to send to the API (matches the yield model's spelling) */
+  name: string;
+  /** Human-friendly display name */
+  label: string;
+  has_yield_history: boolean;
+}
+
+export interface StateOption {
+  state: string;
+  districts: DistrictOption[];
+}
+
+export interface LocationsResponse {
+  states: StateOption[];
 }
 
 export interface RankedCropResult {
@@ -242,9 +265,21 @@ export async function fetchModelRegistry(): Promise<ModelRegistryResponse> {
   return requestJson<ModelRegistryResponse>(`${API_BASE}/models`);
 }
 
-export async function fetchDistrictWeather(district: string): Promise<DistrictWeatherResponse> {
+export async function fetchLocations(): Promise<LocationsResponse> {
+  return requestJson<LocationsResponse>(`${API_BASE}/locations`);
+}
+
+export async function fetchDistrictWeather(
+  district: string,
+  state?: string,
+  season?: string
+): Promise<DistrictWeatherResponse> {
+  const params = new URLSearchParams();
+  if (state) params.set('state', state);
+  if (season) params.set('season', season);
+  const qs = params.toString();
   return requestJson<DistrictWeatherResponse>(
-    `${API_BASE}/weather/${encodeURIComponent(district)}`
+    `${API_BASE}/weather/${encodeURIComponent(district)}${qs ? `?${qs}` : ''}`
   );
 }
 

@@ -1,0 +1,6058 @@
+{
+ "source": "https://github.com/sab99r/Indian-States-And-Districts",
+ "coordinates": "verified table, Open-Meteo geocoding, OpenStreetMap Nominatim (ODbL)",
+ "states": [
+  {
+   "state": "Andaman and Nicobar Islands",
+   "lat": 10.1056,
+   "lon": 93.0434,
+   "districts": [
+    {
+     "name": "Nicobars",
+     "label": "Nicobars",
+     "has_yield_history": true,
+     "lat": 7.0,
+     "lon": 93.8111,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "North And Middle Andaman",
+     "label": "North And Middle Andaman",
+     "has_yield_history": true,
+     "lat": 12.6112,
+     "lon": 92.8317,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "South Andamans",
+     "label": "South Andamans",
+     "has_yield_history": true,
+     "lat": 10.7057,
+     "lon": 92.4875,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Andhra Pradesh",
+   "lat": 16.0327,
+   "lon": 80.6942,
+   "districts": [
+    {
+     "name": "Anantapur",
+     "label": "Anantapur",
+     "has_yield_history": true,
+     "lat": 14.6819,
+     "lon": 77.6006,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Chittoor",
+     "label": "Chittoor",
+     "has_yield_history": true,
+     "lat": 13.2172,
+     "lon": 79.1003,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "East Godavari",
+     "label": "East Godavari",
+     "has_yield_history": true,
+     "lat": 16.9891,
+     "lon": 82.2475,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Guntur",
+     "label": "Guntur",
+     "has_yield_history": true,
+     "lat": 16.3067,
+     "lon": 80.4365,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Krishna",
+     "label": "Krishna",
+     "has_yield_history": true,
+     "lat": 16.1875,
+     "lon": 81.1389,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Kurnool",
+     "label": "Kurnool",
+     "has_yield_history": true,
+     "lat": 15.8281,
+     "lon": 78.0373,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Spsr Nellore",
+     "label": "Nellore",
+     "has_yield_history": true,
+     "lat": 14.4426,
+     "lon": 79.9865,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Prakasam",
+     "label": "Prakasam",
+     "has_yield_history": true,
+     "lat": 15.5057,
+     "lon": 80.0499,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Srikakulam",
+     "label": "Srikakulam",
+     "has_yield_history": true,
+     "lat": 18.2949,
+     "lon": 83.8938,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Visakhapatanam",
+     "label": "Visakhapatnam",
+     "has_yield_history": true,
+     "lat": 17.6868,
+     "lon": 83.2185,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Vizianagaram",
+     "label": "Vizianagaram",
+     "has_yield_history": true,
+     "lat": 18.1067,
+     "lon": 83.3956,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "West Godavari",
+     "label": "West Godavari",
+     "has_yield_history": true,
+     "lat": 16.7107,
+     "lon": 81.0952,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Kadapa",
+     "label": "YSR Kadapa",
+     "has_yield_history": true,
+     "lat": 14.4673,
+     "lon": 78.8242,
+     "coord_source": "verified_table"
+    }
+   ]
+  },
+  {
+   "state": "Arunachal Pradesh",
+   "lat": 27.8459,
+   "lon": 94.6396,
+   "districts": [
+    {
+     "name": "Anjaw",
+     "label": "Anjaw",
+     "has_yield_history": true,
+     "lat": 28.1562,
+     "lon": 96.8409,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Changlang",
+     "label": "Changlang",
+     "has_yield_history": true,
+     "lat": 27.1318,
+     "lon": 95.7349,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dibang Valley",
+     "label": "Dibang Valley",
+     "has_yield_history": true,
+     "lat": 28.8291,
+     "lon": 95.9554,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "East Kameng",
+     "label": "East Kameng",
+     "has_yield_history": true,
+     "lat": 27.5578,
+     "lon": 93.0753,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "East Siang",
+     "label": "East Siang",
+     "has_yield_history": true,
+     "lat": 28.0742,
+     "lon": 95.4178,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kra Daadi",
+     "label": "Kra Daadi",
+     "has_yield_history": false,
+     "lat": 27.9635,
+     "lon": 93.7666,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kurung Kumey",
+     "label": "Kurung Kumey",
+     "has_yield_history": true,
+     "lat": 27.9864,
+     "lon": 93.1578,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Lohit",
+     "label": "Lohit",
+     "has_yield_history": true,
+     "lat": 28.035,
+     "lon": 96.1714,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Longding",
+     "label": "Longding",
+     "has_yield_history": true,
+     "lat": 26.8841,
+     "lon": 95.3195,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Lower Dibang Valley",
+     "label": "Lower Dibang Valley",
+     "has_yield_history": true,
+     "lat": 28.215,
+     "lon": 95.8788,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Lower Siang",
+     "label": "Lower Siang",
+     "has_yield_history": false,
+     "lat": 27.8007,
+     "lon": 94.565,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Lower Subansiri",
+     "label": "Lower Subansiri",
+     "has_yield_history": true,
+     "lat": 27.606,
+     "lon": 93.867,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Namsai",
+     "label": "Namsai",
+     "has_yield_history": true,
+     "lat": 27.669,
+     "lon": 95.864,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Papum Pare",
+     "label": "Papum Pare",
+     "has_yield_history": true,
+     "lat": 27.2864,
+     "lon": 93.6188,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Siang",
+     "label": "Siang",
+     "has_yield_history": false,
+     "lat": 28.4775,
+     "lon": 94.8166,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Tawang",
+     "label": "Tawang",
+     "has_yield_history": true,
+     "lat": 27.5742,
+     "lon": 91.795,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Tirap",
+     "label": "Tirap",
+     "has_yield_history": true,
+     "lat": 27.0302,
+     "lon": 95.4979,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Upper Siang",
+     "label": "Upper Siang",
+     "has_yield_history": true,
+     "lat": 28.7312,
+     "lon": 95.0377,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Upper Subansiri",
+     "label": "Upper Subansiri",
+     "has_yield_history": true,
+     "lat": 28.2596,
+     "lon": 94.0938,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "West Kameng",
+     "label": "West Kameng",
+     "has_yield_history": true,
+     "lat": 27.2987,
+     "lon": 92.4741,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "West Siang",
+     "label": "West Siang",
+     "has_yield_history": true,
+     "lat": 28.1971,
+     "lon": 94.4841,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Assam",
+   "lat": 26.3473,
+   "lon": 92.5569,
+   "districts": [
+    {
+     "name": "Baksa",
+     "label": "Baksa",
+     "has_yield_history": true,
+     "lat": 26.6276,
+     "lon": 91.3389,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Barpeta",
+     "label": "Barpeta",
+     "has_yield_history": true,
+     "lat": 26.3229,
+     "lon": 91.0063,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Biswanath",
+     "label": "Biswanath",
+     "has_yield_history": false,
+     "lat": 26.7258,
+     "lon": 93.1466,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Bongaigaon",
+     "label": "Bongaigaon",
+     "has_yield_history": true,
+     "lat": 26.477,
+     "lon": 90.5581,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Cachar",
+     "label": "Cachar",
+     "has_yield_history": true,
+     "lat": 24.7586,
+     "lon": 92.8817,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Charaideo",
+     "label": "Charaideo",
+     "has_yield_history": false,
+     "lat": 27.0697,
+     "lon": 95.0642,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Chirang",
+     "label": "Chirang",
+     "has_yield_history": true,
+     "lat": 26.6464,
+     "lon": 90.6242,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Darrang",
+     "label": "Darrang",
+     "has_yield_history": true,
+     "lat": 26.4373,
+     "lon": 92.0047,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Dhemaji",
+     "label": "Dhemaji",
+     "has_yield_history": true,
+     "lat": 27.4833,
+     "lon": 94.5833,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dhubri",
+     "label": "Dhubri",
+     "has_yield_history": true,
+     "lat": 26.0186,
+     "lon": 89.9856,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dibrugarh",
+     "label": "Dibrugarh",
+     "has_yield_history": true,
+     "lat": 27.4799,
+     "lon": 94.9084,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dima Hasao",
+     "label": "Dima Hasao",
+     "has_yield_history": true,
+     "lat": 25.4004,
+     "lon": 93.0752,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Goalpara",
+     "label": "Goalpara",
+     "has_yield_history": true,
+     "lat": 26.0492,
+     "lon": 90.6002,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Golaghat",
+     "label": "Golaghat",
+     "has_yield_history": true,
+     "lat": 26.5117,
+     "lon": 93.9595,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Hailakandi",
+     "label": "Hailakandi",
+     "has_yield_history": true,
+     "lat": 24.6839,
+     "lon": 92.561,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Hojai",
+     "label": "Hojai",
+     "has_yield_history": false,
+     "lat": 26.0028,
+     "lon": 92.856,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jorhat",
+     "label": "Jorhat",
+     "has_yield_history": true,
+     "lat": 26.6501,
+     "lon": 94.2701,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kamrup",
+     "label": "Kamrup",
+     "has_yield_history": true,
+     "lat": 26.1469,
+     "lon": 91.2227,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kamrup Metro",
+     "label": "Kamrup Metropolitan",
+     "has_yield_history": true,
+     "lat": 26.1162,
+     "lon": 91.7972,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Karbi Anglong",
+     "label": "Karbi Anglong",
+     "has_yield_history": true,
+     "lat": 26.0713,
+     "lon": 93.4553,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Karimganj",
+     "label": "Karimganj",
+     "has_yield_history": true,
+     "lat": 24.5828,
+     "lon": 92.3725,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kokrajhar",
+     "label": "Kokrajhar",
+     "has_yield_history": true,
+     "lat": 26.4011,
+     "lon": 90.2729,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Lakhimpur",
+     "label": "Lakhimpur",
+     "has_yield_history": true,
+     "lat": 27.1763,
+     "lon": 94.1993,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Majuli",
+     "label": "Majuli",
+     "has_yield_history": false,
+     "lat": 26.95,
+     "lon": 94.1667,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Marigaon",
+     "label": "Morigaon",
+     "has_yield_history": true,
+     "lat": 26.2491,
+     "lon": 92.3476,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Nagaon",
+     "label": "Nagaon",
+     "has_yield_history": true,
+     "lat": 26.35,
+     "lon": 92.6667,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Nalbari",
+     "label": "Nalbari",
+     "has_yield_history": true,
+     "lat": 26.4394,
+     "lon": 91.4404,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sivasagar",
+     "label": "Sivasagar",
+     "has_yield_history": true,
+     "lat": 26.994,
+     "lon": 94.6204,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Sonitpur",
+     "label": "Sonitpur",
+     "has_yield_history": true,
+     "lat": 26.782,
+     "lon": 92.4491,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "South Salmara-Mankachar",
+     "label": "South Salmara-Mankachar",
+     "has_yield_history": false,
+     "lat": 25.7604,
+     "lon": 89.8928,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Tinsukia",
+     "label": "Tinsukia",
+     "has_yield_history": true,
+     "lat": 27.489,
+     "lon": 95.3599,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Udalguri",
+     "label": "Udalguri",
+     "has_yield_history": true,
+     "lat": 26.7537,
+     "lon": 92.1021,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "West Karbi Anglong",
+     "label": "West Karbi Anglong",
+     "has_yield_history": false,
+     "lat": 25.8529,
+     "lon": 92.5876,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Bihar",
+   "lat": 25.659,
+   "lon": 85.676,
+   "districts": [
+    {
+     "name": "Araria",
+     "label": "Araria",
+     "has_yield_history": true,
+     "lat": 26.1493,
+     "lon": 87.5132,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Arwal",
+     "label": "Arwal",
+     "has_yield_history": true,
+     "lat": 25.2428,
+     "lon": 84.6657,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Aurangabad",
+     "label": "Aurangabad",
+     "has_yield_history": true,
+     "lat": 24.752,
+     "lon": 84.3742,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Banka",
+     "label": "Banka",
+     "has_yield_history": true,
+     "lat": 24.8809,
+     "lon": 86.9226,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Begusarai",
+     "label": "Begusarai",
+     "has_yield_history": true,
+     "lat": 25.4185,
+     "lon": 86.1339,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Bhagalpur",
+     "label": "Bhagalpur",
+     "has_yield_history": true,
+     "lat": 25.2861,
+     "lon": 87.1304,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bhojpur",
+     "label": "Bhojpur",
+     "has_yield_history": true,
+     "lat": 25.4501,
+     "lon": 84.5635,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Buxar",
+     "label": "Buxar",
+     "has_yield_history": true,
+     "lat": 25.5755,
+     "lon": 83.9804,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Darbhanga",
+     "label": "Darbhanga",
+     "has_yield_history": true,
+     "lat": 26.083,
+     "lon": 86.0325,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Purbi Champaran",
+     "label": "East Champaran (Motihari)",
+     "has_yield_history": true,
+     "lat": 26.6466,
+     "lon": 84.9092,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Gaya",
+     "label": "Gaya",
+     "has_yield_history": true,
+     "lat": 24.6794,
+     "lon": 85.0116,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Gopalganj",
+     "label": "Gopalganj",
+     "has_yield_history": true,
+     "lat": 26.4673,
+     "lon": 84.4404,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jamui",
+     "label": "Jamui",
+     "has_yield_history": true,
+     "lat": 24.9261,
+     "lon": 86.2253,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jehanabad",
+     "label": "Jehanabad",
+     "has_yield_history": true,
+     "lat": 25.2137,
+     "lon": 84.9871,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kaimur (Bhabua)",
+     "label": "Kaimur (Bhabua)",
+     "has_yield_history": true,
+     "lat": 25.0399,
+     "lon": 83.6086,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Katihar",
+     "label": "Katihar",
+     "has_yield_history": true,
+     "lat": 25.5385,
+     "lon": 87.5704,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Khagaria",
+     "label": "Khagaria",
+     "has_yield_history": true,
+     "lat": 25.5022,
+     "lon": 86.4671,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kishanganj",
+     "label": "Kishanganj",
+     "has_yield_history": true,
+     "lat": 26.1022,
+     "lon": 87.9553,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Lakhisarai",
+     "label": "Lakhisarai",
+     "has_yield_history": true,
+     "lat": 25.1544,
+     "lon": 86.1745,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Madhepura",
+     "label": "Madhepura",
+     "has_yield_history": true,
+     "lat": 25.9213,
+     "lon": 86.7927,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Madhubani",
+     "label": "Madhubani",
+     "has_yield_history": true,
+     "lat": 26.3537,
+     "lon": 86.0717,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Munger",
+     "label": "Munger (Monghyr)",
+     "has_yield_history": true,
+     "lat": 25.2203,
+     "lon": 86.5161,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Muzaffarpur",
+     "label": "Muzaffarpur",
+     "has_yield_history": true,
+     "lat": 26.1483,
+     "lon": 85.3316,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Nalanda",
+     "label": "Nalanda",
+     "has_yield_history": true,
+     "lat": 25.2116,
+     "lon": 85.4485,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Nawada",
+     "label": "Nawada",
+     "has_yield_history": true,
+     "lat": 24.8173,
+     "lon": 85.5179,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Patna",
+     "label": "Patna",
+     "has_yield_history": true,
+     "lat": 25.5941,
+     "lon": 85.1356,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Purnia",
+     "label": "Purnia (Purnea)",
+     "has_yield_history": true,
+     "lat": 25.7789,
+     "lon": 87.4742,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Rohtas",
+     "label": "Rohtas",
+     "has_yield_history": true,
+     "lat": 24.9394,
+     "lon": 84.0197,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Saharsa",
+     "label": "Saharsa",
+     "has_yield_history": true,
+     "lat": 25.875,
+     "lon": 86.5961,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Samastipur",
+     "label": "Samastipur",
+     "has_yield_history": true,
+     "lat": 25.8622,
+     "lon": 85.7795,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Saran",
+     "label": "Saran",
+     "has_yield_history": true,
+     "lat": 25.9214,
+     "lon": 84.776,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Sheikhpura",
+     "label": "Sheikhpura",
+     "has_yield_history": true,
+     "lat": 25.1399,
+     "lon": 85.841,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sheohar",
+     "label": "Sheohar",
+     "has_yield_history": true,
+     "lat": 26.4934,
+     "lon": 85.2718,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Sitamarhi",
+     "label": "Sitamarhi",
+     "has_yield_history": true,
+     "lat": 26.5713,
+     "lon": 85.6002,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Siwan",
+     "label": "Siwan",
+     "has_yield_history": true,
+     "lat": 26.221,
+     "lon": 84.3561,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Supaul",
+     "label": "Supaul",
+     "has_yield_history": true,
+     "lat": 26.1153,
+     "lon": 86.5951,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Vaishali",
+     "label": "Vaishali",
+     "has_yield_history": true,
+     "lat": 25.7492,
+     "lon": 85.3972,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Pashchim Champaran",
+     "label": "West Champaran",
+     "has_yield_history": true,
+     "lat": 27.0,
+     "lon": 84.5,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Chandigarh",
+   "lat": 30.7363,
+   "lon": 76.7884,
+   "districts": [
+    {
+     "name": "Chandigarh",
+     "label": "Chandigarh",
+     "has_yield_history": true,
+     "lat": 30.7363,
+     "lon": 76.7884,
+     "coord_source": "open_meteo"
+    }
+   ]
+  },
+  {
+   "state": "Chhattisgarh",
+   "lat": 21.2489,
+   "lon": 82.0249,
+   "districts": [
+    {
+     "name": "Balod",
+     "label": "Balod",
+     "has_yield_history": true,
+     "lat": 20.7308,
+     "lon": 81.2058,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Baloda Bazar",
+     "label": "Baloda Bazar",
+     "has_yield_history": true,
+     "lat": 21.6568,
+     "lon": 82.1606,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Balrampur",
+     "label": "Balrampur",
+     "has_yield_history": true,
+     "lat": 23.6122,
+     "lon": 83.6111,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Bastar",
+     "label": "Bastar",
+     "has_yield_history": true,
+     "lat": 19.2031,
+     "lon": 81.9296,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Bemetara",
+     "label": "Bemetara",
+     "has_yield_history": true,
+     "lat": 21.7156,
+     "lon": 81.5342,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Bijapur",
+     "label": "Bijapur",
+     "has_yield_history": true,
+     "lat": 18.7936,
+     "lon": 80.8159,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bilaspur",
+     "label": "Bilaspur",
+     "has_yield_history": true,
+     "lat": 22.1638,
+     "lon": 82.1366,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Dantewada",
+     "label": "Dantewada (South Bastar)",
+     "has_yield_history": true,
+     "lat": 18.8641,
+     "lon": 81.3834,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Dhamtari",
+     "label": "Dhamtari",
+     "has_yield_history": true,
+     "lat": 20.7072,
+     "lon": 81.5487,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Durg",
+     "label": "Durg",
+     "has_yield_history": true,
+     "lat": 21.1983,
+     "lon": 81.4008,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Gariyaband",
+     "label": "Gariyaband",
+     "has_yield_history": true,
+     "lat": 20.5268,
+     "lon": 82.1917,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Janjgir-Champa",
+     "label": "Janjgir-Champa",
+     "has_yield_history": true,
+     "lat": 21.9864,
+     "lon": 82.5537,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Jashpur",
+     "label": "Jashpur",
+     "has_yield_history": false,
+     "lat": 22.8878,
+     "lon": 84.1386,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kawardha",
+     "label": "Kabirdham (Kawardha)",
+     "has_yield_history": false,
+     "lat": 22.0085,
+     "lon": 81.2315,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "North Bastar",
+     "label": "Kanker (North Bastar)",
+     "has_yield_history": false,
+     "lat": 20.2719,
+     "lon": 81.4918,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kondagaon",
+     "label": "Kondagaon",
+     "has_yield_history": false,
+     "lat": 19.5908,
+     "lon": 81.664,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Korba",
+     "label": "Korba",
+     "has_yield_history": false,
+     "lat": 22.3458,
+     "lon": 82.6963,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Koriya",
+     "label": "Korea (Koriya)",
+     "has_yield_history": false,
+     "lat": 23.4763,
+     "lon": 82.4776,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mahasamund",
+     "label": "Mahasamund",
+     "has_yield_history": false,
+     "lat": 21.1074,
+     "lon": 82.0948,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Mungeli",
+     "label": "Mungeli",
+     "has_yield_history": false,
+     "lat": 22.0657,
+     "lon": 81.6854,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Narayanpur",
+     "label": "Narayanpur",
+     "has_yield_history": false,
+     "lat": 19.7179,
+     "lon": 81.2444,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Raigarh",
+     "label": "Raigarh",
+     "has_yield_history": false,
+     "lat": 22.2362,
+     "lon": 83.353,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Raipur",
+     "label": "Raipur",
+     "has_yield_history": false,
+     "lat": 21.2333,
+     "lon": 81.6333,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Rajnandgaon",
+     "label": "Rajnandgaon",
+     "has_yield_history": false,
+     "lat": 21.0684,
+     "lon": 80.7971,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Sukma",
+     "label": "Sukma",
+     "has_yield_history": false,
+     "lat": 18.3901,
+     "lon": 81.6594,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Surajpur",
+     "label": "Surajpur",
+     "has_yield_history": false,
+     "lat": 23.2135,
+     "lon": 82.8684,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Surguja",
+     "label": "Surguja",
+     "has_yield_history": false,
+     "lat": 22.947,
+     "lon": 83.1657,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Dadra and Nagar Haveli",
+   "lat": 20.2338,
+   "lon": 73.0495,
+   "districts": [
+    {
+     "name": "Dadra & Nagar Haveli",
+     "label": "Dadra & Nagar Haveli",
+     "has_yield_history": false,
+     "lat": 20.2338,
+     "lon": 73.0495,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Daman and Diu",
+   "lat": 20.5748,
+   "lon": 71.9049,
+   "districts": [
+    {
+     "name": "Daman",
+     "label": "Daman",
+     "has_yield_history": false,
+     "lat": 20.4335,
+     "lon": 72.8314,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Diu",
+     "label": "Diu",
+     "has_yield_history": false,
+     "lat": 20.716,
+     "lon": 70.9785,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Delhi",
+   "lat": 28.6336,
+   "lon": 77.1764,
+   "districts": [
+    {
+     "name": "Central Delhi",
+     "label": "Central Delhi",
+     "has_yield_history": false,
+     "lat": 28.6389,
+     "lon": 77.1617,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "East Delhi",
+     "label": "East Delhi",
+     "has_yield_history": false,
+     "lat": 28.6252,
+     "lon": 77.296,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "New Delhi",
+     "label": "New Delhi",
+     "has_yield_history": false,
+     "lat": 28.5916,
+     "lon": 77.1321,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "North Delhi",
+     "label": "North Delhi",
+     "has_yield_history": false,
+     "lat": 28.732,
+     "lon": 77.1853,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "North East  Delhi",
+     "label": "North East  Delhi",
+     "has_yield_history": false,
+     "lat": 28.7185,
+     "lon": 77.2645,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "North West  Delhi",
+     "label": "North West  Delhi",
+     "has_yield_history": false,
+     "lat": 28.7063,
+     "lon": 77.1088,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Shahdara",
+     "label": "Shahdara",
+     "has_yield_history": false,
+     "lat": 28.6646,
+     "lon": 77.2863,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "South Delhi",
+     "label": "South Delhi",
+     "has_yield_history": false,
+     "lat": 28.4993,
+     "lon": 77.1744,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "South East Delhi",
+     "label": "South East Delhi",
+     "has_yield_history": false,
+     "lat": 28.5658,
+     "lon": 77.2571,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "South West  Delhi",
+     "label": "South West  Delhi",
+     "has_yield_history": false,
+     "lat": 28.5864,
+     "lon": 76.9794,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "West Delhi",
+     "label": "West Delhi",
+     "has_yield_history": false,
+     "lat": 28.641,
+     "lon": 77.095,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Goa",
+   "lat": 15.4707,
+   "lon": 73.9952,
+   "districts": [
+    {
+     "name": "North Goa",
+     "label": "North Goa",
+     "has_yield_history": false,
+     "lat": 15.6039,
+     "lon": 73.9967,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "South Goa",
+     "label": "South Goa",
+     "has_yield_history": false,
+     "lat": 15.3376,
+     "lon": 73.9937,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Gujarat",
+   "lat": 22.3226,
+   "lon": 72.2096,
+   "districts": [
+    {
+     "name": "Ahmedabad",
+     "label": "Ahmedabad",
+     "has_yield_history": false,
+     "lat": 22.7455,
+     "lon": 72.2975,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Amreli",
+     "label": "Amreli",
+     "has_yield_history": false,
+     "lat": 21.5998,
+     "lon": 71.2117,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Anand",
+     "label": "Anand",
+     "has_yield_history": false,
+     "lat": 22.5525,
+     "lon": 72.9552,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Aravalli",
+     "label": "Aravalli",
+     "has_yield_history": false,
+     "lat": 23.4843,
+     "lon": 73.3986,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Palanpur",
+     "label": "Banaskantha (Palanpur)",
+     "has_yield_history": false,
+     "lat": 24.1857,
+     "lon": 72.4347,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bharuch",
+     "label": "Bharuch",
+     "has_yield_history": false,
+     "lat": 21.8357,
+     "lon": 72.8821,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bhavnagar",
+     "label": "Bhavnagar",
+     "has_yield_history": false,
+     "lat": 21.7629,
+     "lon": 72.1533,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Botad",
+     "label": "Botad",
+     "has_yield_history": false,
+     "lat": 22.1692,
+     "lon": 71.6667,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Chhota Udepur",
+     "label": "Chhota Udepur",
+     "has_yield_history": false,
+     "lat": 22.304,
+     "lon": 74.0158,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dahod",
+     "label": "Dahod",
+     "has_yield_history": false,
+     "lat": 22.9194,
+     "lon": 74.1343,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Ahwa",
+     "label": "Dangs (Ahwa)",
+     "has_yield_history": false,
+     "lat": 20.7587,
+     "lon": 73.6874,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Devbhoomi Dwarka",
+     "label": "Devbhoomi Dwarka",
+     "has_yield_history": false,
+     "lat": 22.236,
+     "lon": 68.9659,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Gandhinagar",
+     "label": "Gandhinagar",
+     "has_yield_history": false,
+     "lat": 23.2167,
+     "lon": 72.6833,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Gir Somnath",
+     "label": "Gir Somnath",
+     "has_yield_history": false,
+     "lat": 20.9298,
+     "lon": 70.7628,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Jamnagar",
+     "label": "Jamnagar",
+     "has_yield_history": false,
+     "lat": 22.4729,
+     "lon": 70.0667,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Junagadh",
+     "label": "Junagadh",
+     "has_yield_history": false,
+     "lat": 21.3365,
+     "lon": 70.425,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kachchh",
+     "label": "Kachchh",
+     "has_yield_history": false,
+     "lat": 23.0991,
+     "lon": 69.6154,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Nadiad",
+     "label": "Kheda (Nadiad)",
+     "has_yield_history": false,
+     "lat": 22.6943,
+     "lon": 72.8591,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mahisagar",
+     "label": "Mahisagar",
+     "has_yield_history": false,
+     "lat": 23.1912,
+     "lon": 73.6644,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mehsana",
+     "label": "Mehsana",
+     "has_yield_history": false,
+     "lat": 23.6013,
+     "lon": 72.39,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Morbi",
+     "label": "Morbi",
+     "has_yield_history": false,
+     "lat": 22.8004,
+     "lon": 70.8862,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Rajpipla",
+     "label": "Narmada (Rajpipla)",
+     "has_yield_history": false,
+     "lat": 21.8781,
+     "lon": 73.504,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Navsari",
+     "label": "Navsari",
+     "has_yield_history": false,
+     "lat": 20.9424,
+     "lon": 72.9247,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Godhra",
+     "label": "Panchmahal (Godhra)",
+     "has_yield_history": false,
+     "lat": 22.7785,
+     "lon": 73.6245,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Patan",
+     "label": "Patan",
+     "has_yield_history": false,
+     "lat": 23.8507,
+     "lon": 72.1296,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Porbandar",
+     "label": "Porbandar",
+     "has_yield_history": false,
+     "lat": 21.6422,
+     "lon": 69.6093,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Rajkot",
+     "label": "Rajkot",
+     "has_yield_history": false,
+     "lat": 22.2916,
+     "lon": 70.7932,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Himmatnagar",
+     "label": "Sabarkantha (Himmatnagar)",
+     "has_yield_history": false,
+     "lat": 23.5949,
+     "lon": 72.9606,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Surat",
+     "label": "Surat",
+     "has_yield_history": false,
+     "lat": 21.1959,
+     "lon": 72.8302,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Surendranagar",
+     "label": "Surendranagar",
+     "has_yield_history": false,
+     "lat": 22.7271,
+     "lon": 71.6486,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Vyara",
+     "label": "Tapi (Vyara)",
+     "has_yield_history": false,
+     "lat": 21.1177,
+     "lon": 73.3858,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Vadodara",
+     "label": "Vadodara",
+     "has_yield_history": false,
+     "lat": 22.2994,
+     "lon": 73.2081,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Valsad",
+     "label": "Valsad",
+     "has_yield_history": false,
+     "lat": 20.4322,
+     "lon": 73.141,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Haryana",
+   "lat": 29.1269,
+   "lon": 76.5723,
+   "districts": [
+    {
+     "name": "Ambala",
+     "label": "Ambala",
+     "has_yield_history": false,
+     "lat": 30.361,
+     "lon": 76.7978,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Bhiwani",
+     "label": "Bhiwani",
+     "has_yield_history": false,
+     "lat": 28.793,
+     "lon": 76.1397,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Charkhi Dadri",
+     "label": "Charkhi Dadri",
+     "has_yield_history": false,
+     "lat": 28.6001,
+     "lon": 76.1124,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Faridabad",
+     "label": "Faridabad",
+     "has_yield_history": false,
+     "lat": 28.4112,
+     "lon": 77.3132,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Fatehabad",
+     "label": "Fatehabad",
+     "has_yield_history": false,
+     "lat": 29.5153,
+     "lon": 75.4555,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Gurgaon",
+     "label": "Gurgaon",
+     "has_yield_history": false,
+     "lat": 28.4517,
+     "lon": 77.0298,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Hisar",
+     "label": "Hisar",
+     "has_yield_history": false,
+     "lat": 29.2397,
+     "lon": 75.8175,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Jhajjar",
+     "label": "Jhajjar",
+     "has_yield_history": false,
+     "lat": 28.6063,
+     "lon": 76.6565,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jind",
+     "label": "Jind",
+     "has_yield_history": false,
+     "lat": 29.3158,
+     "lon": 76.315,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kaithal",
+     "label": "Kaithal",
+     "has_yield_history": false,
+     "lat": 29.8015,
+     "lon": 76.3996,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Karnal",
+     "label": "Karnal",
+     "has_yield_history": false,
+     "lat": 29.7256,
+     "lon": 76.9107,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kurukshetra",
+     "label": "Kurukshetra",
+     "has_yield_history": false,
+     "lat": 29.9657,
+     "lon": 76.837,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Mahendragarh",
+     "label": "Mahendragarh",
+     "has_yield_history": false,
+     "lat": 28.2693,
+     "lon": 76.1525,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Mewat",
+     "label": "Mewat",
+     "has_yield_history": false,
+     "lat": 27.794,
+     "lon": 77.0121,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Palwal",
+     "label": "Palwal",
+     "has_yield_history": false,
+     "lat": 28.0599,
+     "lon": 77.3223,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Panchkula",
+     "label": "Panchkula",
+     "has_yield_history": false,
+     "lat": 30.6946,
+     "lon": 76.8504,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Panipat",
+     "label": "Panipat",
+     "has_yield_history": false,
+     "lat": 29.3473,
+     "lon": 76.8872,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Rewari",
+     "label": "Rewari",
+     "has_yield_history": false,
+     "lat": 28.199,
+     "lon": 76.6183,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Rohtak",
+     "label": "Rohtak",
+     "has_yield_history": false,
+     "lat": 28.8945,
+     "lon": 76.5892,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sirsa",
+     "label": "Sirsa",
+     "has_yield_history": false,
+     "lat": 29.5349,
+     "lon": 75.029,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sonipat",
+     "label": "Sonipat",
+     "has_yield_history": false,
+     "lat": 28.9948,
+     "lon": 77.0194,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Yamunanagar",
+     "label": "Yamunanagar",
+     "has_yield_history": false,
+     "lat": 30.2159,
+     "lon": 77.3257,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Himachal Pradesh",
+   "lat": 31.6165,
+   "lon": 76.9266,
+   "districts": [
+    {
+     "name": "Bilaspur",
+     "label": "Bilaspur",
+     "has_yield_history": false,
+     "lat": 31.3381,
+     "lon": 76.7612,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Chamba",
+     "label": "Chamba",
+     "has_yield_history": false,
+     "lat": 32.5553,
+     "lon": 76.1265,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Hamirpur",
+     "label": "Hamirpur",
+     "has_yield_history": false,
+     "lat": 31.6841,
+     "lon": 76.5251,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kangra",
+     "label": "Kangra",
+     "has_yield_history": false,
+     "lat": 32.0769,
+     "lon": 76.2986,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kinnaur",
+     "label": "Kinnaur",
+     "has_yield_history": false,
+     "lat": 31.593,
+     "lon": 78.3281,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kullu",
+     "label": "Kullu",
+     "has_yield_history": false,
+     "lat": 31.9583,
+     "lon": 77.1082,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Lahaul & Spiti",
+     "label": "Lahaul & Spiti",
+     "has_yield_history": false,
+     "lat": 32.5099,
+     "lon": 77.0244,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mandi",
+     "label": "Mandi",
+     "has_yield_history": false,
+     "lat": 31.7119,
+     "lon": 76.9327,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Shimla",
+     "label": "Shimla",
+     "has_yield_history": false,
+     "lat": 31.1044,
+     "lon": 77.1666,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sirmour",
+     "label": "Sirmaur (Sirmour)",
+     "has_yield_history": false,
+     "lat": 30.4915,
+     "lon": 77.4695,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Solan",
+     "label": "Solan",
+     "has_yield_history": false,
+     "lat": 30.9091,
+     "lon": 77.1087,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Una",
+     "label": "Una",
+     "has_yield_history": false,
+     "lat": 31.4649,
+     "lon": 76.2691,
+     "coord_source": "open_meteo"
+    }
+   ]
+  },
+  {
+   "state": "Jammu and Kashmir",
+   "lat": 33.5412,
+   "lon": 74.9158,
+   "districts": [
+    {
+     "name": "Anantnag",
+     "label": "Anantnag",
+     "has_yield_history": false,
+     "lat": 33.7307,
+     "lon": 75.1542,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Bandipore",
+     "label": "Bandipore",
+     "has_yield_history": false,
+     "lat": 34.4563,
+     "lon": 74.6825,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Baramulla",
+     "label": "Baramulla",
+     "has_yield_history": false,
+     "lat": 34.1774,
+     "lon": 74.315,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Budgam",
+     "label": "Budgam",
+     "has_yield_history": false,
+     "lat": 33.9099,
+     "lon": 74.627,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Doda",
+     "label": "Doda",
+     "has_yield_history": false,
+     "lat": 33.1341,
+     "lon": 75.5879,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Ganderbal",
+     "label": "Ganderbal",
+     "has_yield_history": false,
+     "lat": 34.2889,
+     "lon": 75.0408,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Jammu",
+     "label": "Jammu",
+     "has_yield_history": false,
+     "lat": 32.7353,
+     "lon": 74.8617,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kargil",
+     "label": "Kargil",
+     "has_yield_history": false,
+     "lat": 32.7045,
+     "lon": 74.8712,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kathua",
+     "label": "Kathua",
+     "has_yield_history": false,
+     "lat": 32.5826,
+     "lon": 75.6105,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kishtwar",
+     "label": "Kishtwar",
+     "has_yield_history": false,
+     "lat": 33.3135,
+     "lon": 75.7673,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kulgam",
+     "label": "Kulgam",
+     "has_yield_history": false,
+     "lat": 33.6446,
+     "lon": 75.0192,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kupwara",
+     "label": "Kupwara",
+     "has_yield_history": false,
+     "lat": 34.5141,
+     "lon": 74.1914,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Leh",
+     "label": "Leh",
+     "has_yield_history": false,
+     "lat": 34.1664,
+     "lon": 74.8084,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Poonch",
+     "label": "Poonch",
+     "has_yield_history": false,
+     "lat": 33.7029,
+     "lon": 74.2499,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Pulwama",
+     "label": "Pulwama",
+     "has_yield_history": false,
+     "lat": 33.874,
+     "lon": 74.8996,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Rajouri",
+     "label": "Rajouri",
+     "has_yield_history": false,
+     "lat": 33.2664,
+     "lon": 74.3438,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Ramban",
+     "label": "Ramban",
+     "has_yield_history": false,
+     "lat": 33.3333,
+     "lon": 75.1985,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Reasi",
+     "label": "Reasi",
+     "has_yield_history": false,
+     "lat": 33.0812,
+     "lon": 74.8324,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Samba",
+     "label": "Samba",
+     "has_yield_history": false,
+     "lat": 32.5759,
+     "lon": 75.1203,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Shopian",
+     "label": "Shopian",
+     "has_yield_history": false,
+     "lat": 33.7172,
+     "lon": 74.8341,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Srinagar",
+     "label": "Srinagar",
+     "has_yield_history": false,
+     "lat": 34.0857,
+     "lon": 74.8055,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Udhampur",
+     "label": "Udhampur",
+     "has_yield_history": false,
+     "lat": 32.912,
+     "lon": 75.3266,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Jharkhand",
+   "lat": 23.7777,
+   "lon": 85.76,
+   "districts": [
+    {
+     "name": "Bokaro",
+     "label": "Bokaro",
+     "has_yield_history": false,
+     "lat": 23.6693,
+     "lon": 86.1516,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Chatra",
+     "label": "Chatra",
+     "has_yield_history": false,
+     "lat": 24.2065,
+     "lon": 84.8709,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Deoghar",
+     "label": "Deoghar",
+     "has_yield_history": false,
+     "lat": 24.4898,
+     "lon": 86.699,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dhanbad",
+     "label": "Dhanbad",
+     "has_yield_history": false,
+     "lat": 23.7976,
+     "lon": 86.4299,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dumka",
+     "label": "Dumka",
+     "has_yield_history": false,
+     "lat": 24.3159,
+     "lon": 87.2721,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "East Singhbhum",
+     "label": "East Singhbhum",
+     "has_yield_history": false,
+     "lat": 22.6132,
+     "lon": 86.3819,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Garhwa",
+     "label": "Garhwa",
+     "has_yield_history": false,
+     "lat": 24.16,
+     "lon": 83.8076,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Giridih",
+     "label": "Giridih",
+     "has_yield_history": false,
+     "lat": 24.1862,
+     "lon": 86.3088,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Godda",
+     "label": "Godda",
+     "has_yield_history": false,
+     "lat": 24.827,
+     "lon": 87.2125,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Gumla",
+     "label": "Gumla",
+     "has_yield_history": false,
+     "lat": 23.0427,
+     "lon": 84.5443,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Hazaribag",
+     "label": "Hazaribag",
+     "has_yield_history": false,
+     "lat": 24.0,
+     "lon": 85.25,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Jamtara",
+     "label": "Jamtara",
+     "has_yield_history": false,
+     "lat": 23.963,
+     "lon": 86.8029,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Khunti",
+     "label": "Khunti",
+     "has_yield_history": false,
+     "lat": 22.9282,
+     "lon": 85.2814,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Koderma",
+     "label": "Koderma",
+     "has_yield_history": false,
+     "lat": 24.4931,
+     "lon": 85.5561,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Latehar",
+     "label": "Latehar",
+     "has_yield_history": false,
+     "lat": 23.7442,
+     "lon": 84.4998,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Lohardaga",
+     "label": "Lohardaga",
+     "has_yield_history": false,
+     "lat": 23.4331,
+     "lon": 84.6799,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Pakur",
+     "label": "Pakur",
+     "has_yield_history": false,
+     "lat": 24.6393,
+     "lon": 87.8424,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Palamu",
+     "label": "Palamu",
+     "has_yield_history": false,
+     "lat": 24.2213,
+     "lon": 84.1726,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Ramgarh",
+     "label": "Ramgarh",
+     "has_yield_history": false,
+     "lat": 23.6935,
+     "lon": 85.5216,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Ranchi",
+     "label": "Ranchi",
+     "has_yield_history": false,
+     "lat": 23.3432,
+     "lon": 85.3094,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sahibganj",
+     "label": "Sahibganj",
+     "has_yield_history": false,
+     "lat": 25.032,
+     "lon": 87.6918,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Seraikela-Kharsawan",
+     "label": "Seraikela-Kharsawan",
+     "has_yield_history": false,
+     "lat": 22.8232,
+     "lon": 85.9197,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Simdega",
+     "label": "Simdega",
+     "has_yield_history": false,
+     "lat": 22.6152,
+     "lon": 84.5021,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "West Singhbhum",
+     "label": "West Singhbhum",
+     "has_yield_history": false,
+     "lat": 22.4283,
+     "lon": 85.5317,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Karnataka",
+   "lat": 14.3693,
+   "lon": 76.3267,
+   "districts": [
+    {
+     "name": "Bagalkot",
+     "label": "Bagalkot",
+     "has_yield_history": false,
+     "lat": 16.1691,
+     "lon": 75.6615,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Bellary",
+     "label": "Ballari (Bellary)",
+     "has_yield_history": false,
+     "lat": 15.1394,
+     "lon": 76.9214,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Belgaum",
+     "label": "Belagavi (Belgaum)",
+     "has_yield_history": false,
+     "lat": 15.8497,
+     "lon": 74.4977,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Bangalore Rural",
+     "label": "Bengaluru (Bangalore) Rural",
+     "has_yield_history": false,
+     "lat": 13.2382,
+     "lon": 77.5753,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Bangalore Urban",
+     "label": "Bengaluru (Bangalore) Urban",
+     "has_yield_history": false,
+     "lat": 12.9462,
+     "lon": 77.5504,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bidar",
+     "label": "Bidar",
+     "has_yield_history": false,
+     "lat": 17.9104,
+     "lon": 77.5199,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Chamarajanagar",
+     "label": "Chamarajanagar",
+     "has_yield_history": false,
+     "lat": 11.9261,
+     "lon": 76.9437,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Chikballapur",
+     "label": "Chikballapur",
+     "has_yield_history": false,
+     "lat": 13.4325,
+     "lon": 77.7275,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Chikmagalur",
+     "label": "Chikkamagaluru (Chikmagalur)",
+     "has_yield_history": false,
+     "lat": 13.3153,
+     "lon": 75.7754,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Chitradurga",
+     "label": "Chitradurga",
+     "has_yield_history": false,
+     "lat": 14.2251,
+     "lon": 76.398,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Dakshina Kannada",
+     "label": "Dakshina Kannada",
+     "has_yield_history": false,
+     "lat": 12.8703,
+     "lon": 75.2479,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Davangere",
+     "label": "Davangere",
+     "has_yield_history": false,
+     "lat": 14.4669,
+     "lon": 75.9269,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dharwad",
+     "label": "Dharwad",
+     "has_yield_history": false,
+     "lat": 15.4589,
+     "lon": 75.0078,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Gadag",
+     "label": "Gadag",
+     "has_yield_history": false,
+     "lat": 15.4319,
+     "lon": 75.6355,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Hassan",
+     "label": "Hassan",
+     "has_yield_history": false,
+     "lat": 13.0072,
+     "lon": 76.1032,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Haveri",
+     "label": "Haveri",
+     "has_yield_history": false,
+     "lat": 14.7954,
+     "lon": 75.3991,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Gulbarga",
+     "label": "Kalaburagi (Gulbarga)",
+     "has_yield_history": false,
+     "lat": 17.3297,
+     "lon": 76.8343,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Kodagu",
+     "label": "Kodagu",
+     "has_yield_history": false,
+     "lat": 12.3375,
+     "lon": 75.8069,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Kolar",
+     "label": "Kolar",
+     "has_yield_history": false,
+     "lat": 13.1367,
+     "lon": 78.1291,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Koppal",
+     "label": "Koppal",
+     "has_yield_history": false,
+     "lat": 15.3456,
+     "lon": 76.1558,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Mandya",
+     "label": "Mandya",
+     "has_yield_history": false,
+     "lat": 12.5242,
+     "lon": 76.8958,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Mysore",
+     "label": "Mysuru (Mysore)",
+     "has_yield_history": false,
+     "lat": 12.2958,
+     "lon": 76.6394,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Raichur",
+     "label": "Raichur",
+     "has_yield_history": false,
+     "lat": 16.212,
+     "lon": 77.3439,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Ramanagara",
+     "label": "Ramanagara",
+     "has_yield_history": false,
+     "lat": 12.7159,
+     "lon": 77.2814,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Shimoga",
+     "label": "Shivamogga (Shimoga)",
+     "has_yield_history": false,
+     "lat": 13.9299,
+     "lon": 75.5681,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Tumkur",
+     "label": "Tumakuru (Tumkur)",
+     "has_yield_history": false,
+     "lat": 13.3392,
+     "lon": 77.1017,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Udupi",
+     "label": "Udupi",
+     "has_yield_history": false,
+     "lat": 13.3409,
+     "lon": 74.7421,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Uttara Kannada",
+     "label": "Uttara Kannada (Karwar)",
+     "has_yield_history": false,
+     "lat": 14.7953,
+     "lon": 74.5574,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Bijapur",
+     "label": "Vijayapura (Bijapur)",
+     "has_yield_history": false,
+     "lat": 16.8302,
+     "lon": 75.71,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Yadgir",
+     "label": "Yadgir",
+     "has_yield_history": false,
+     "lat": 16.7621,
+     "lon": 77.1442,
+     "coord_source": "verified_table"
+    }
+   ]
+  },
+  {
+   "state": "Kerala",
+   "lat": 10.3763,
+   "lon": 76.3049,
+   "districts": [
+    {
+     "name": "Alappuzha",
+     "label": "Alappuzha",
+     "has_yield_history": false,
+     "lat": 9.49,
+     "lon": 76.3264,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Ernakulam",
+     "label": "Ernakulam",
+     "has_yield_history": false,
+     "lat": 10.0384,
+     "lon": 76.5074,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Idukki",
+     "label": "Idukki",
+     "has_yield_history": false,
+     "lat": 9.8155,
+     "lon": 76.9992,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kannur",
+     "label": "Kannur",
+     "has_yield_history": false,
+     "lat": 11.9863,
+     "lon": 75.548,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kasaragod",
+     "label": "Kasaragod",
+     "has_yield_history": false,
+     "lat": 12.4222,
+     "lon": 75.1904,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kollam",
+     "label": "Kollam",
+     "has_yield_history": false,
+     "lat": 8.8811,
+     "lon": 76.5847,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kottayam",
+     "label": "Kottayam",
+     "has_yield_history": false,
+     "lat": 9.5869,
+     "lon": 76.5213,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kozhikode",
+     "label": "Kozhikode",
+     "has_yield_history": false,
+     "lat": 11.248,
+     "lon": 75.7804,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Malappuram",
+     "label": "Malappuram",
+     "has_yield_history": false,
+     "lat": 11.042,
+     "lon": 76.0815,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Palakkad",
+     "label": "Palakkad",
+     "has_yield_history": false,
+     "lat": 10.7732,
+     "lon": 76.6537,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Pathanamthitta",
+     "label": "Pathanamthitta",
+     "has_yield_history": false,
+     "lat": 9.2667,
+     "lon": 76.7833,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Thiruvananthapuram",
+     "label": "Thiruvananthapuram",
+     "has_yield_history": false,
+     "lat": 8.4855,
+     "lon": 76.9492,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Thrissur",
+     "label": "Thrissur",
+     "has_yield_history": false,
+     "lat": 10.5167,
+     "lon": 76.2167,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Wayanad",
+     "label": "Wayanad",
+     "has_yield_history": false,
+     "lat": 11.7151,
+     "lon": 76.1271,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Lakshadweep",
+   "lat": 10.5827,
+   "lon": 72.9307,
+   "districts": [
+    {
+     "name": "Agatti",
+     "label": "Agatti",
+     "has_yield_history": false,
+     "lat": 10.8668,
+     "lon": 72.2007,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Amini",
+     "label": "Amini",
+     "has_yield_history": false,
+     "lat": 11.1239,
+     "lon": 72.7233,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Androth",
+     "label": "Androth",
+     "has_yield_history": false,
+     "lat": 10.8132,
+     "lon": 73.6805,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bithra",
+     "label": "Bithra",
+     "has_yield_history": false,
+     "lat": null,
+     "lon": null,
+     "coord_source": null
+    },
+    {
+     "name": "Chethlath",
+     "label": "Chethlath",
+     "has_yield_history": false,
+     "lat": 11.6985,
+     "lon": 72.7157,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kadmath",
+     "label": "Kadmath",
+     "has_yield_history": false,
+     "lat": 11.2248,
+     "lon": 72.7752,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kalpeni",
+     "label": "Kalpeni",
+     "has_yield_history": false,
+     "lat": 10.0726,
+     "lon": 73.6436,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kavaratti",
+     "label": "Kavaratti",
+     "has_yield_history": false,
+     "lat": 10.5669,
+     "lon": 72.642,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kilthan",
+     "label": "Kilthan",
+     "has_yield_history": false,
+     "lat": null,
+     "lon": null,
+     "coord_source": null
+    },
+    {
+     "name": "Minicoy",
+     "label": "Minicoy",
+     "has_yield_history": false,
+     "lat": 8.2952,
+     "lon": 73.0648,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Madhya Pradesh",
+   "lat": 23.6017,
+   "lon": 78.1038,
+   "districts": [
+    {
+     "name": "Agar Malwa",
+     "label": "Agar Malwa",
+     "has_yield_history": false,
+     "lat": 23.9351,
+     "lon": 76.145,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Alirajpur",
+     "label": "Alirajpur",
+     "has_yield_history": false,
+     "lat": 22.3039,
+     "lon": 74.3557,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Anuppur",
+     "label": "Anuppur",
+     "has_yield_history": false,
+     "lat": 23.1034,
+     "lon": 81.6908,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Ashoknagar",
+     "label": "Ashoknagar",
+     "has_yield_history": false,
+     "lat": 24.6186,
+     "lon": 77.8787,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Balaghat",
+     "label": "Balaghat",
+     "has_yield_history": false,
+     "lat": 21.8612,
+     "lon": 80.3237,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Barwani",
+     "label": "Barwani",
+     "has_yield_history": false,
+     "lat": 22.0323,
+     "lon": 74.8998,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Betul",
+     "label": "Betul",
+     "has_yield_history": false,
+     "lat": 21.8797,
+     "lon": 77.8754,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bhind",
+     "label": "Bhind",
+     "has_yield_history": false,
+     "lat": 26.5667,
+     "lon": 78.7873,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Bhopal",
+     "label": "Bhopal",
+     "has_yield_history": false,
+     "lat": 23.2547,
+     "lon": 77.4029,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Burhanpur",
+     "label": "Burhanpur",
+     "has_yield_history": false,
+     "lat": 21.3087,
+     "lon": 76.2303,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Chhatarpur",
+     "label": "Chhatarpur",
+     "has_yield_history": false,
+     "lat": 24.9177,
+     "lon": 79.5887,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Chhindwara",
+     "label": "Chhindwara",
+     "has_yield_history": false,
+     "lat": 22.057,
+     "lon": 78.9396,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Damoh",
+     "label": "Damoh",
+     "has_yield_history": false,
+     "lat": 23.8331,
+     "lon": 79.4419,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Datia",
+     "label": "Datia",
+     "has_yield_history": false,
+     "lat": 25.6731,
+     "lon": 78.4591,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dewas",
+     "label": "Dewas",
+     "has_yield_history": false,
+     "lat": 22.8057,
+     "lon": 76.294,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Dhar",
+     "label": "Dhar",
+     "has_yield_history": false,
+     "lat": 22.5937,
+     "lon": 75.2977,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dindori",
+     "label": "Dindori",
+     "has_yield_history": false,
+     "lat": 22.9414,
+     "lon": 81.0798,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Guna",
+     "label": "Guna",
+     "has_yield_history": false,
+     "lat": 24.6469,
+     "lon": 77.3113,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Gwalior",
+     "label": "Gwalior",
+     "has_yield_history": false,
+     "lat": 26.0287,
+     "lon": 78.1571,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Harda",
+     "label": "Harda",
+     "has_yield_history": false,
+     "lat": 22.3441,
+     "lon": 77.0954,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Hoshangabad",
+     "label": "Hoshangabad",
+     "has_yield_history": false,
+     "lat": 22.6503,
+     "lon": 77.7509,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Indore",
+     "label": "Indore",
+     "has_yield_history": false,
+     "lat": 22.7108,
+     "lon": 75.8077,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Jabalpur",
+     "label": "Jabalpur",
+     "has_yield_history": false,
+     "lat": 23.223,
+     "lon": 79.9826,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Jhabua",
+     "label": "Jhabua",
+     "has_yield_history": false,
+     "lat": 22.7677,
+     "lon": 74.5909,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Katni",
+     "label": "Katni",
+     "has_yield_history": false,
+     "lat": 23.8378,
+     "lon": 80.394,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Khandwa",
+     "label": "Khandwa",
+     "has_yield_history": false,
+     "lat": 21.8243,
+     "lon": 76.3509,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Khargone",
+     "label": "Khargone",
+     "has_yield_history": false,
+     "lat": 21.8229,
+     "lon": 75.6139,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Mandla",
+     "label": "Mandla",
+     "has_yield_history": false,
+     "lat": 22.6871,
+     "lon": 80.5816,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mandsaur",
+     "label": "Mandsaur",
+     "has_yield_history": false,
+     "lat": 24.2628,
+     "lon": 75.3857,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Morena",
+     "label": "Morena",
+     "has_yield_history": false,
+     "lat": 26.4989,
+     "lon": 77.9953,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Narsinghpur",
+     "label": "Narsinghpur",
+     "has_yield_history": false,
+     "lat": 22.9494,
+     "lon": 79.1836,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Neemuch",
+     "label": "Neemuch",
+     "has_yield_history": false,
+     "lat": 24.6306,
+     "lon": 75.1829,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Panna",
+     "label": "Panna",
+     "has_yield_history": false,
+     "lat": 24.7209,
+     "lon": 80.1877,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Raisen",
+     "label": "Raisen",
+     "has_yield_history": false,
+     "lat": 23.3303,
+     "lon": 77.7811,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Rajgarh",
+     "label": "Rajgarh",
+     "has_yield_history": false,
+     "lat": 24.0083,
+     "lon": 76.7325,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Ratlam",
+     "label": "Ratlam",
+     "has_yield_history": false,
+     "lat": 23.3303,
+     "lon": 75.0403,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Rewa",
+     "label": "Rewa",
+     "has_yield_history": false,
+     "lat": 24.5326,
+     "lon": 81.2923,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sagar",
+     "label": "Sagar",
+     "has_yield_history": false,
+     "lat": 23.8388,
+     "lon": 78.7387,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Satna",
+     "label": "Satna",
+     "has_yield_history": false,
+     "lat": 24.5773,
+     "lon": 80.8272,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sehore",
+     "label": "Sehore",
+     "has_yield_history": false,
+     "lat": 23.2,
+     "lon": 77.0833,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Seoni",
+     "label": "Seoni",
+     "has_yield_history": false,
+     "lat": 22.085,
+     "lon": 79.5504,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Shahdol",
+     "label": "Shahdol",
+     "has_yield_history": false,
+     "lat": 23.2936,
+     "lon": 81.3619,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Shajapur",
+     "label": "Shajapur",
+     "has_yield_history": false,
+     "lat": 23.4171,
+     "lon": 76.6075,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Sheopur",
+     "label": "Sheopur",
+     "has_yield_history": false,
+     "lat": 25.6647,
+     "lon": 76.6962,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Shivpuri",
+     "label": "Shivpuri",
+     "has_yield_history": false,
+     "lat": 25.4238,
+     "lon": 77.6622,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sidhi",
+     "label": "Sidhi",
+     "has_yield_history": false,
+     "lat": 24.4038,
+     "lon": 81.8795,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Singrauli",
+     "label": "Singrauli",
+     "has_yield_history": false,
+     "lat": 24.1997,
+     "lon": 82.6753,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Tikamgarh",
+     "label": "Tikamgarh",
+     "has_yield_history": false,
+     "lat": 24.7433,
+     "lon": 78.8306,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Ujjain",
+     "label": "Ujjain",
+     "has_yield_history": false,
+     "lat": 23.2933,
+     "lon": 75.6263,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Umaria",
+     "label": "Umaria",
+     "has_yield_history": false,
+     "lat": 23.5247,
+     "lon": 80.8372,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Vidisha",
+     "label": "Vidisha",
+     "has_yield_history": false,
+     "lat": 23.526,
+     "lon": 77.8109,
+     "coord_source": "open_meteo"
+    }
+   ]
+  },
+  {
+   "state": "Maharashtra",
+   "lat": 19.4219,
+   "lon": 75.8685,
+   "districts": [
+    {
+     "name": "Ahmednagar",
+     "label": "Ahmednagar",
+     "has_yield_history": false,
+     "lat": 19.0952,
+     "lon": 74.7496,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Akola",
+     "label": "Akola",
+     "has_yield_history": false,
+     "lat": 20.7002,
+     "lon": 77.0082,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Amravati",
+     "label": "Amravati",
+     "has_yield_history": false,
+     "lat": 20.9374,
+     "lon": 77.7796,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Aurangabad",
+     "label": "Aurangabad",
+     "has_yield_history": false,
+     "lat": 19.8762,
+     "lon": 75.3433,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Beed",
+     "label": "Beed",
+     "has_yield_history": false,
+     "lat": 18.9891,
+     "lon": 75.7601,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Bhandara",
+     "label": "Bhandara",
+     "has_yield_history": false,
+     "lat": 21.1711,
+     "lon": 79.6543,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Buldhana",
+     "label": "Buldhana",
+     "has_yield_history": false,
+     "lat": 20.5312,
+     "lon": 76.1843,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Chandrapur",
+     "label": "Chandrapur",
+     "has_yield_history": false,
+     "lat": 19.9615,
+     "lon": 79.2961,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Dhule",
+     "label": "Dhule",
+     "has_yield_history": false,
+     "lat": 20.9042,
+     "lon": 74.7749,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Gadchiroli",
+     "label": "Gadchiroli",
+     "has_yield_history": false,
+     "lat": 20.1809,
+     "lon": 80.0039,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Gondia",
+     "label": "Gondia",
+     "has_yield_history": false,
+     "lat": 21.4598,
+     "lon": 80.1961,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Hingoli",
+     "label": "Hingoli",
+     "has_yield_history": false,
+     "lat": 19.7196,
+     "lon": 77.1491,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Jalgaon",
+     "label": "Jalgaon",
+     "has_yield_history": false,
+     "lat": 21.0077,
+     "lon": 75.5626,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Jalna",
+     "label": "Jalna",
+     "has_yield_history": false,
+     "lat": 19.841,
+     "lon": 75.8864,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Kolhapur",
+     "label": "Kolhapur",
+     "has_yield_history": false,
+     "lat": 16.705,
+     "lon": 74.2433,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Latur",
+     "label": "Latur",
+     "has_yield_history": false,
+     "lat": 18.4088,
+     "lon": 76.5604,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Mumbai City",
+     "label": "Mumbai City",
+     "has_yield_history": false,
+     "lat": 18.9724,
+     "lon": 72.8259,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mumbai Suburban",
+     "label": "Mumbai Suburban",
+     "has_yield_history": false,
+     "lat": 19.131,
+     "lon": 72.8895,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Nagpur",
+     "label": "Nagpur",
+     "has_yield_history": false,
+     "lat": 21.1458,
+     "lon": 79.0882,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Nanded",
+     "label": "Nanded",
+     "has_yield_history": false,
+     "lat": 19.1383,
+     "lon": 77.321,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Nandurbar",
+     "label": "Nandurbar",
+     "has_yield_history": false,
+     "lat": 21.3697,
+     "lon": 74.2389,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Nashik",
+     "label": "Nashik",
+     "has_yield_history": false,
+     "lat": 19.9975,
+     "lon": 73.7898,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Osmanabad",
+     "label": "Osmanabad",
+     "has_yield_history": false,
+     "lat": 18.1856,
+     "lon": 76.0419,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Palghar",
+     "label": "Palghar",
+     "has_yield_history": false,
+     "lat": 19.6967,
+     "lon": 72.7699,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Parbhani",
+     "label": "Parbhani",
+     "has_yield_history": false,
+     "lat": 19.2611,
+     "lon": 76.7767,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Pune",
+     "label": "Pune",
+     "has_yield_history": false,
+     "lat": 18.5204,
+     "lon": 73.8567,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Raigad",
+     "label": "Raigad",
+     "has_yield_history": false,
+     "lat": 18.5158,
+     "lon": 73.1822,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Ratnagiri",
+     "label": "Ratnagiri",
+     "has_yield_history": false,
+     "lat": 16.9902,
+     "lon": 73.312,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Sangli",
+     "label": "Sangli",
+     "has_yield_history": false,
+     "lat": 16.8524,
+     "lon": 74.5815,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Satara",
+     "label": "Satara",
+     "has_yield_history": false,
+     "lat": 17.6805,
+     "lon": 73.9997,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Sindhudurg",
+     "label": "Sindhudurg",
+     "has_yield_history": false,
+     "lat": 16.1189,
+     "lon": 73.6993,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Solapur",
+     "label": "Solapur",
+     "has_yield_history": false,
+     "lat": 17.6599,
+     "lon": 75.9064,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Thane",
+     "label": "Thane",
+     "has_yield_history": false,
+     "lat": 19.2183,
+     "lon": 72.9781,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Wardha",
+     "label": "Wardha",
+     "has_yield_history": false,
+     "lat": 20.7453,
+     "lon": 78.6022,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Washim",
+     "label": "Washim",
+     "has_yield_history": false,
+     "lat": 20.111,
+     "lon": 77.135,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Yavatmal",
+     "label": "Yavatmal",
+     "has_yield_history": false,
+     "lat": 20.3888,
+     "lon": 78.1204,
+     "coord_source": "verified_table"
+    }
+   ]
+  },
+  {
+   "state": "Manipur",
+   "lat": 24.737,
+   "lon": 93.8591,
+   "districts": [
+    {
+     "name": "Bishnupur",
+     "label": "Bishnupur",
+     "has_yield_history": false,
+     "lat": 24.6285,
+     "lon": 93.7618,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Chandel",
+     "label": "Chandel",
+     "has_yield_history": false,
+     "lat": 24.3299,
+     "lon": 94.0038,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Churachandpur",
+     "label": "Churachandpur",
+     "has_yield_history": false,
+     "lat": 24.3335,
+     "lon": 93.67,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Imphal East",
+     "label": "Imphal East",
+     "has_yield_history": false,
+     "lat": 24.8327,
+     "lon": 94.0169,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Imphal West",
+     "label": "Imphal West",
+     "has_yield_history": false,
+     "lat": 24.7591,
+     "lon": 93.8617,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Jiribam",
+     "label": "Jiribam",
+     "has_yield_history": false,
+     "lat": 24.8043,
+     "lon": 93.1215,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kakching",
+     "label": "Kakching",
+     "has_yield_history": false,
+     "lat": 24.4982,
+     "lon": 93.9813,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kamjong",
+     "label": "Kamjong",
+     "has_yield_history": false,
+     "lat": 24.8585,
+     "lon": 94.5155,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kangpokpi",
+     "label": "Kangpokpi",
+     "has_yield_history": false,
+     "lat": 25.1527,
+     "lon": 93.9717,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Noney",
+     "label": "Noney",
+     "has_yield_history": false,
+     "lat": 24.7787,
+     "lon": 93.5091,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Pherzawl",
+     "label": "Pherzawl",
+     "has_yield_history": false,
+     "lat": 24.2623,
+     "lon": 93.1887,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Senapati",
+     "label": "Senapati",
+     "has_yield_history": false,
+     "lat": 25.3934,
+     "lon": 94.1502,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Tamenglong",
+     "label": "Tamenglong",
+     "has_yield_history": false,
+     "lat": 25.0164,
+     "lon": 93.4855,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Tengnoupal",
+     "label": "Tengnoupal",
+     "has_yield_history": false,
+     "lat": 24.3855,
+     "lon": 94.1472,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Thoubal",
+     "label": "Thoubal",
+     "has_yield_history": false,
+     "lat": 24.6388,
+     "lon": 93.9964,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Ukhrul",
+     "label": "Ukhrul",
+     "has_yield_history": false,
+     "lat": 25.1196,
+     "lon": 94.3642,
+     "coord_source": "open_meteo"
+    }
+   ]
+  },
+  {
+   "state": "Meghalaya",
+   "lat": 25.5241,
+   "lon": 91.1801,
+   "districts": [
+    {
+     "name": "East Garo Hills",
+     "label": "East Garo Hills",
+     "has_yield_history": false,
+     "lat": 25.6185,
+     "lon": 90.6342,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "East Jaintia Hills",
+     "label": "East Jaintia Hills",
+     "has_yield_history": false,
+     "lat": 25.2516,
+     "lon": 92.4841,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "East Khasi Hills",
+     "label": "East Khasi Hills",
+     "has_yield_history": false,
+     "lat": 25.4024,
+     "lon": 91.8317,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "North Garo Hills",
+     "label": "North Garo Hills",
+     "has_yield_history": false,
+     "lat": 25.862,
+     "lon": 90.7018,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Ri Bhoi",
+     "label": "Ri Bhoi",
+     "has_yield_history": false,
+     "lat": 25.8764,
+     "lon": 91.8568,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "South Garo Hills",
+     "label": "South Garo Hills",
+     "has_yield_history": false,
+     "lat": 25.348,
+     "lon": 90.5658,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "South West Garo Hills",
+     "label": "South West Garo Hills",
+     "has_yield_history": false,
+     "lat": 25.4446,
+     "lon": 89.997,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "South West Khasi Hills",
+     "label": "South West Khasi Hills",
+     "has_yield_history": false,
+     "lat": 25.3307,
+     "lon": 91.3217,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "West Garo Hills",
+     "label": "West Garo Hills",
+     "has_yield_history": false,
+     "lat": 25.6065,
+     "lon": 90.2038,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "West Jaintia Hills",
+     "label": "West Jaintia Hills",
+     "has_yield_history": false,
+     "lat": 25.4426,
+     "lon": 92.2988,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "West Khasi Hills",
+     "label": "West Khasi Hills",
+     "has_yield_history": false,
+     "lat": 25.5814,
+     "lon": 91.0851,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Mizoram",
+   "lat": 23.2872,
+   "lon": 92.8278,
+   "districts": [
+    {
+     "name": "Aizawl",
+     "label": "Aizawl",
+     "has_yield_history": false,
+     "lat": 23.7289,
+     "lon": 92.7179,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Champhai",
+     "label": "Champhai",
+     "has_yield_history": false,
+     "lat": 23.5444,
+     "lon": 93.348,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kolasib",
+     "label": "Kolasib",
+     "has_yield_history": false,
+     "lat": 24.1905,
+     "lon": 92.7137,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Lawngtlai",
+     "label": "Lawngtlai",
+     "has_yield_history": false,
+     "lat": 22.5325,
+     "lon": 92.899,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Lunglei",
+     "label": "Lunglei",
+     "has_yield_history": false,
+     "lat": 22.952,
+     "lon": 92.6336,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mamit",
+     "label": "Mamit",
+     "has_yield_history": false,
+     "lat": 23.7564,
+     "lon": 92.4515,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Saiha",
+     "label": "Saiha",
+     "has_yield_history": false,
+     "lat": 22.2877,
+     "lon": 93.0134,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Serchhip",
+     "label": "Serchhip",
+     "has_yield_history": false,
+     "lat": 23.3053,
+     "lon": 92.8455,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Nagaland",
+   "lat": 26.0504,
+   "lon": 94.4228,
+   "districts": [
+    {
+     "name": "Dimapur",
+     "label": "Dimapur",
+     "has_yield_history": false,
+     "lat": 25.9117,
+     "lon": 93.7217,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kiphire",
+     "label": "Kiphire",
+     "has_yield_history": false,
+     "lat": 25.8117,
+     "lon": 94.8474,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kohima",
+     "label": "Kohima",
+     "has_yield_history": false,
+     "lat": 25.6747,
+     "lon": 94.111,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Longleng",
+     "label": "Longleng",
+     "has_yield_history": false,
+     "lat": 26.4899,
+     "lon": 94.8177,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Mokokchung",
+     "label": "Mokokchung",
+     "has_yield_history": false,
+     "lat": 26.4796,
+     "lon": 94.5105,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mon",
+     "label": "Mon",
+     "has_yield_history": false,
+     "lat": 26.7358,
+     "lon": 95.0584,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Peren",
+     "label": "Peren",
+     "has_yield_history": false,
+     "lat": 25.45,
+     "lon": 93.6002,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Phek",
+     "label": "Phek",
+     "has_yield_history": false,
+     "lat": 25.6701,
+     "lon": 94.3844,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Tuensang",
+     "label": "Tuensang",
+     "has_yield_history": false,
+     "lat": 26.267,
+     "lon": 94.8242,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Wokha",
+     "label": "Wokha",
+     "has_yield_history": false,
+     "lat": 26.0972,
+     "lon": 94.2582,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Zunheboto",
+     "label": "Zunheboto",
+     "has_yield_history": false,
+     "lat": 25.9667,
+     "lon": 94.5167,
+     "coord_source": "open_meteo"
+    }
+   ]
+  },
+  {
+   "state": "Odisha",
+   "lat": 20.5082,
+   "lon": 84.5992,
+   "districts": [
+    {
+     "name": "Angul",
+     "label": "Angul",
+     "has_yield_history": false,
+     "lat": 21.1025,
+     "lon": 84.9537,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Balangir",
+     "label": "Balangir",
+     "has_yield_history": false,
+     "lat": 20.7042,
+     "lon": 83.4903,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Balasore",
+     "label": "Balasore",
+     "has_yield_history": false,
+     "lat": 21.5045,
+     "lon": 86.9191,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bargarh",
+     "label": "Bargarh",
+     "has_yield_history": false,
+     "lat": 21.3335,
+     "lon": 83.6191,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Bhadrak",
+     "label": "Bhadrak",
+     "has_yield_history": false,
+     "lat": 21.0545,
+     "lon": 86.5156,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Boudh",
+     "label": "Boudh",
+     "has_yield_history": false,
+     "lat": 20.6407,
+     "lon": 83.997,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Cuttack",
+     "label": "Cuttack",
+     "has_yield_history": false,
+     "lat": 20.3701,
+     "lon": 85.4697,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Deogarh",
+     "label": "Deogarh",
+     "has_yield_history": false,
+     "lat": 21.5383,
+     "lon": 84.7334,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dhenkanal",
+     "label": "Dhenkanal",
+     "has_yield_history": false,
+     "lat": 20.8351,
+     "lon": 85.6022,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Gajapati",
+     "label": "Gajapati",
+     "has_yield_history": false,
+     "lat": 19.1966,
+     "lon": 84.1931,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Ganjam",
+     "label": "Ganjam",
+     "has_yield_history": false,
+     "lat": 19.3115,
+     "lon": 84.7929,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jagatsinghapur",
+     "label": "Jagatsinghapur",
+     "has_yield_history": false,
+     "lat": 20.2557,
+     "lon": 86.1711,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jajpur",
+     "label": "Jajpur",
+     "has_yield_history": false,
+     "lat": 20.8747,
+     "lon": 86.1215,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Jharsuguda",
+     "label": "Jharsuguda",
+     "has_yield_history": false,
+     "lat": 21.8553,
+     "lon": 84.007,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kalahandi",
+     "label": "Kalahandi",
+     "has_yield_history": false,
+     "lat": 19.8266,
+     "lon": 83.0409,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kandhamal",
+     "label": "Kandhamal",
+     "has_yield_history": false,
+     "lat": 20.1307,
+     "lon": 84.079,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kendrapara",
+     "label": "Kendrapara",
+     "has_yield_history": false,
+     "lat": 20.5017,
+     "lon": 86.4223,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Keonjhar",
+     "label": "Kendujhar (Keonjhar)",
+     "has_yield_history": false,
+     "lat": 21.5,
+     "lon": 85.5,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Khordha",
+     "label": "Khordha",
+     "has_yield_history": false,
+     "lat": 20.1827,
+     "lon": 85.6163,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Koraput",
+     "label": "Koraput",
+     "has_yield_history": false,
+     "lat": 18.7232,
+     "lon": 82.6101,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Malkangiri",
+     "label": "Malkangiri",
+     "has_yield_history": false,
+     "lat": 18.2745,
+     "lon": 81.952,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mayurbhanj",
+     "label": "Mayurbhanj",
+     "has_yield_history": false,
+     "lat": 21.9346,
+     "lon": 86.7285,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Nabarangpur",
+     "label": "Nabarangpur",
+     "has_yield_history": false,
+     "lat": 19.2288,
+     "lon": 82.5668,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Nayagarh",
+     "label": "Nayagarh",
+     "has_yield_history": false,
+     "lat": 20.1288,
+     "lon": 85.0963,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Nuapada",
+     "label": "Nuapada",
+     "has_yield_history": false,
+     "lat": 20.8167,
+     "lon": 82.5333,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Puri",
+     "label": "Puri",
+     "has_yield_history": false,
+     "lat": 19.7982,
+     "lon": 85.8249,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Rayagada",
+     "label": "Rayagada",
+     "has_yield_history": false,
+     "lat": 19.1713,
+     "lon": 83.4143,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sambalpur",
+     "label": "Sambalpur",
+     "has_yield_history": false,
+     "lat": 21.5571,
+     "lon": 84.1529,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Sonepur",
+     "label": "Sonepur",
+     "has_yield_history": false,
+     "lat": 20.8333,
+     "lon": 83.9167,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sundargarh",
+     "label": "Sundargarh",
+     "has_yield_history": false,
+     "lat": 22.0605,
+     "lon": 83.9359,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Puducherry",
+   "lat": 12.8476,
+   "lon": 79.3597,
+   "districts": [
+    {
+     "name": "Karaikal",
+     "label": "Karaikal",
+     "has_yield_history": false,
+     "lat": 10.9167,
+     "lon": 79.8333,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Mahe",
+     "label": "Mahe",
+     "has_yield_history": false,
+     "lat": 11.7022,
+     "lon": 75.5365,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Pondicherry",
+     "label": "Pondicherry",
+     "has_yield_history": false,
+     "lat": 12.0329,
+     "lon": 79.8584,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Yanam",
+     "label": "Yanam",
+     "has_yield_history": false,
+     "lat": 16.7385,
+     "lon": 82.2106,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Punjab",
+   "lat": 30.9124,
+   "lon": 75.5164,
+   "districts": [
+    {
+     "name": "Amritsar",
+     "label": "Amritsar",
+     "has_yield_history": false,
+     "lat": 31.6223,
+     "lon": 74.8753,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Barnala",
+     "label": "Barnala",
+     "has_yield_history": false,
+     "lat": 30.3745,
+     "lon": 75.5487,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Bathinda",
+     "label": "Bathinda",
+     "has_yield_history": false,
+     "lat": 30.2075,
+     "lon": 74.9389,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Faridkot",
+     "label": "Faridkot",
+     "has_yield_history": false,
+     "lat": 30.674,
+     "lon": 74.7558,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Fatehgarh Sahib",
+     "label": "Fatehgarh Sahib",
+     "has_yield_history": false,
+     "lat": 30.6634,
+     "lon": 76.3803,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Fazilka",
+     "label": "Fazilka",
+     "has_yield_history": false,
+     "lat": 30.4021,
+     "lon": 74.0284,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Ferozepur",
+     "label": "Ferozepur",
+     "has_yield_history": false,
+     "lat": 30.8979,
+     "lon": 75.8161,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Gurdaspur",
+     "label": "Gurdaspur",
+     "has_yield_history": false,
+     "lat": 31.9037,
+     "lon": 75.2276,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Hoshiarpur",
+     "label": "Hoshiarpur",
+     "has_yield_history": false,
+     "lat": 31.6093,
+     "lon": 75.846,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Jalandhar",
+     "label": "Jalandhar",
+     "has_yield_history": false,
+     "lat": 31.2922,
+     "lon": 75.5679,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kapurthala",
+     "label": "Kapurthala",
+     "has_yield_history": false,
+     "lat": 31.3856,
+     "lon": 75.3053,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Ludhiana",
+     "label": "Ludhiana",
+     "has_yield_history": false,
+     "lat": 30.7894,
+     "lon": 75.827,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mansa",
+     "label": "Mansa",
+     "has_yield_history": false,
+     "lat": 29.9884,
+     "lon": 75.4017,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Moga",
+     "label": "Moga",
+     "has_yield_history": false,
+     "lat": 30.7878,
+     "lon": 75.1594,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Muktsar",
+     "label": "Muktsar",
+     "has_yield_history": false,
+     "lat": 30.4656,
+     "lon": 74.521,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Shahid Bhagat Singh Nagar",
+     "label": "Nawanshahr (Shahid Bhagat Singh Nagar)",
+     "has_yield_history": false,
+     "lat": 31.127,
+     "lon": 76.1599,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Pathankot",
+     "label": "Pathankot",
+     "has_yield_history": false,
+     "lat": 32.2748,
+     "lon": 75.6529,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Patiala",
+     "label": "Patiala",
+     "has_yield_history": false,
+     "lat": 30.2093,
+     "lon": 76.3397,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Rupnagar",
+     "label": "Rupnagar",
+     "has_yield_history": false,
+     "lat": 31.0917,
+     "lon": 76.529,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mohali",
+     "label": "Sahibzada Ajit Singh Nagar (Mohali)",
+     "has_yield_history": false,
+     "lat": 30.7178,
+     "lon": 76.6985,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Sangrur",
+     "label": "Sangrur",
+     "has_yield_history": false,
+     "lat": 30.1357,
+     "lon": 75.8533,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Tarn Taran",
+     "label": "Tarn Taran",
+     "has_yield_history": false,
+     "lat": 31.4519,
+     "lon": 74.9278,
+     "coord_source": "open_meteo"
+    }
+   ]
+  },
+  {
+   "state": "Rajasthan",
+   "lat": 26.2297,
+   "lon": 74.7336,
+   "districts": [
+    {
+     "name": "Ajmer",
+     "label": "Ajmer",
+     "has_yield_history": false,
+     "lat": 26.4521,
+     "lon": 74.6387,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Alwar",
+     "label": "Alwar",
+     "has_yield_history": false,
+     "lat": 27.5625,
+     "lon": 76.625,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Banswara",
+     "label": "Banswara",
+     "has_yield_history": false,
+     "lat": 23.5411,
+     "lon": 74.4425,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Baran",
+     "label": "Baran",
+     "has_yield_history": false,
+     "lat": 25.1,
+     "lon": 76.5167,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Barmer",
+     "label": "Barmer",
+     "has_yield_history": false,
+     "lat": 25.5815,
+     "lon": 71.1925,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bharatpur",
+     "label": "Bharatpur",
+     "has_yield_history": false,
+     "lat": 27.2173,
+     "lon": 77.4901,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Bhilwara",
+     "label": "Bhilwara",
+     "has_yield_history": false,
+     "lat": 25.471,
+     "lon": 74.6961,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bikaner",
+     "label": "Bikaner",
+     "has_yield_history": false,
+     "lat": 28.1162,
+     "lon": 73.1106,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bundi",
+     "label": "Bundi",
+     "has_yield_history": false,
+     "lat": 25.4368,
+     "lon": 75.7361,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Chittorgarh",
+     "label": "Chittorgarh",
+     "has_yield_history": false,
+     "lat": 24.8896,
+     "lon": 74.624,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Churu",
+     "label": "Churu",
+     "has_yield_history": false,
+     "lat": 28.3041,
+     "lon": 74.9672,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dausa",
+     "label": "Dausa",
+     "has_yield_history": false,
+     "lat": 26.89,
+     "lon": 76.3358,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dholpur",
+     "label": "Dholpur",
+     "has_yield_history": false,
+     "lat": 26.6929,
+     "lon": 77.8797,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dungarpur",
+     "label": "Dungarpur",
+     "has_yield_history": false,
+     "lat": 23.8431,
+     "lon": 73.7147,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Hanumangarh",
+     "label": "Hanumangarh",
+     "has_yield_history": false,
+     "lat": 29.5818,
+     "lon": 74.3294,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jaipur",
+     "label": "Jaipur",
+     "has_yield_history": false,
+     "lat": 26.9196,
+     "lon": 75.7878,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jaisalmer",
+     "label": "Jaisalmer",
+     "has_yield_history": false,
+     "lat": 26.9176,
+     "lon": 70.9039,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jalore",
+     "label": "Jalore",
+     "has_yield_history": false,
+     "lat": 25.3456,
+     "lon": 72.6156,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jhalawar",
+     "label": "Jhalawar",
+     "has_yield_history": false,
+     "lat": 24.5963,
+     "lon": 76.165,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jhunjhunu",
+     "label": "Jhunjhunu",
+     "has_yield_history": false,
+     "lat": 28.1256,
+     "lon": 75.398,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jodhpur",
+     "label": "Jodhpur",
+     "has_yield_history": false,
+     "lat": 26.2684,
+     "lon": 73.0059,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Karauli",
+     "label": "Karauli",
+     "has_yield_history": false,
+     "lat": 26.4983,
+     "lon": 77.0276,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kota",
+     "label": "Kota",
+     "has_yield_history": false,
+     "lat": 25.1967,
+     "lon": 76.001,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Nagaur",
+     "label": "Nagaur",
+     "has_yield_history": false,
+     "lat": 27.202,
+     "lon": 73.7339,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Pali",
+     "label": "Pali",
+     "has_yield_history": false,
+     "lat": 25.4552,
+     "lon": 73.4194,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Pratapgarh",
+     "label": "Pratapgarh",
+     "has_yield_history": false,
+     "lat": 24.0232,
+     "lon": 74.625,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Rajsamand",
+     "label": "Rajsamand",
+     "has_yield_history": false,
+     "lat": 25.2892,
+     "lon": 73.8241,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Sawai Madhopur",
+     "label": "Sawai Madhopur",
+     "has_yield_history": false,
+     "lat": 26.023,
+     "lon": 76.3441,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sikar",
+     "label": "Sikar",
+     "has_yield_history": false,
+     "lat": 27.6121,
+     "lon": 75.14,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sirohi",
+     "label": "Sirohi",
+     "has_yield_history": false,
+     "lat": 24.8884,
+     "lon": 72.8479,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sri Ganganagar",
+     "label": "Sri Ganganagar",
+     "has_yield_history": false,
+     "lat": 29.9201,
+     "lon": 73.875,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Tonk",
+     "label": "Tonk",
+     "has_yield_history": false,
+     "lat": 26.1664,
+     "lon": 75.7882,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Udaipur",
+     "label": "Udaipur",
+     "has_yield_history": false,
+     "lat": 24.4535,
+     "lon": 73.407,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Sikkim",
+   "lat": 27.6289,
+   "lon": 88.3953,
+   "districts": [
+    {
+     "name": "East Sikkim",
+     "label": "East Sikkim",
+     "has_yield_history": false,
+     "lat": 27.5858,
+     "lon": 88.1101,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "North Sikkim",
+     "label": "North Sikkim",
+     "has_yield_history": false,
+     "lat": 27.6667,
+     "lon": 88.5,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "South Sikkim",
+     "label": "South Sikkim",
+     "has_yield_history": false,
+     "lat": 27.2812,
+     "lon": 88.2863,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "West Sikkim",
+     "label": "West Sikkim",
+     "has_yield_history": false,
+     "lat": 27.9821,
+     "lon": 88.6848,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Tamil Nadu",
+   "lat": 11.0006,
+   "lon": 78.5227,
+   "districts": [
+    {
+     "name": "Ariyalur",
+     "label": "Ariyalur",
+     "has_yield_history": false,
+     "lat": 11.1531,
+     "lon": 79.2586,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Chennai",
+     "label": "Chennai",
+     "has_yield_history": false,
+     "lat": 13.0878,
+     "lon": 80.2785,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Coimbatore",
+     "label": "Coimbatore",
+     "has_yield_history": false,
+     "lat": 11.0168,
+     "lon": 76.9558,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Cuddalore",
+     "label": "Cuddalore",
+     "has_yield_history": false,
+     "lat": 11.748,
+     "lon": 79.7714,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Dharmapuri",
+     "label": "Dharmapuri",
+     "has_yield_history": false,
+     "lat": 12.1211,
+     "lon": 78.1582,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Dindigul",
+     "label": "Dindigul",
+     "has_yield_history": false,
+     "lat": 10.3673,
+     "lon": 77.9803,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Erode",
+     "label": "Erode",
+     "has_yield_history": false,
+     "lat": 11.341,
+     "lon": 77.7172,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Kanchipuram",
+     "label": "Kanchipuram",
+     "has_yield_history": false,
+     "lat": 12.8352,
+     "lon": 79.7001,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kanyakumari",
+     "label": "Kanyakumari",
+     "has_yield_history": false,
+     "lat": 8.25,
+     "lon": 77.25,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Karur",
+     "label": "Karur",
+     "has_yield_history": false,
+     "lat": 10.9577,
+     "lon": 78.081,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Krishnagiri",
+     "label": "Krishnagiri",
+     "has_yield_history": false,
+     "lat": 12.5192,
+     "lon": 78.2138,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Madurai",
+     "label": "Madurai",
+     "has_yield_history": false,
+     "lat": 9.9252,
+     "lon": 78.1198,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Nagapattinam",
+     "label": "Nagapattinam",
+     "has_yield_history": false,
+     "lat": 10.7656,
+     "lon": 79.8424,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Namakkal",
+     "label": "Namakkal",
+     "has_yield_history": false,
+     "lat": 11.2213,
+     "lon": 78.1652,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Nilgiris",
+     "label": "Nilgiris",
+     "has_yield_history": false,
+     "lat": 11.445,
+     "lon": 76.6975,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Perambalur",
+     "label": "Perambalur",
+     "has_yield_history": false,
+     "lat": 11.2333,
+     "lon": 78.8833,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Pudukkottai",
+     "label": "Pudukkottai",
+     "has_yield_history": false,
+     "lat": 10.3813,
+     "lon": 78.8214,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Ramanathapuram",
+     "label": "Ramanathapuram",
+     "has_yield_history": false,
+     "lat": 9.3716,
+     "lon": 78.8308,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Salem",
+     "label": "Salem",
+     "has_yield_history": false,
+     "lat": 11.6643,
+     "lon": 78.146,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Sivaganga",
+     "label": "Sivaganga",
+     "has_yield_history": false,
+     "lat": 9.847,
+     "lon": 78.4836,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Thanjavur",
+     "label": "Thanjavur",
+     "has_yield_history": false,
+     "lat": 10.787,
+     "lon": 79.1378,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Theni",
+     "label": "Theni",
+     "has_yield_history": false,
+     "lat": 9.8693,
+     "lon": 77.4223,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Tuticorin",
+     "label": "Thoothukudi (Tuticorin)",
+     "has_yield_history": false,
+     "lat": 8.7231,
+     "lon": 78.0273,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Tiruchirappalli",
+     "label": "Tiruchirappalli",
+     "has_yield_history": false,
+     "lat": 10.7905,
+     "lon": 78.7047,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Tirunelveli",
+     "label": "Tirunelveli",
+     "has_yield_history": false,
+     "lat": 8.7274,
+     "lon": 77.6838,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Tiruppur",
+     "label": "Tiruppur",
+     "has_yield_history": false,
+     "lat": 11.1154,
+     "lon": 77.3546,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Tiruvallur",
+     "label": "Tiruvallur",
+     "has_yield_history": false,
+     "lat": 13.1271,
+     "lon": 79.9111,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Tiruvannamalai",
+     "label": "Tiruvannamalai",
+     "has_yield_history": false,
+     "lat": 12.2266,
+     "lon": 79.0746,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Tiruvarur",
+     "label": "Tiruvarur",
+     "has_yield_history": false,
+     "lat": 10.8738,
+     "lon": 79.4608,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Vellore",
+     "label": "Vellore",
+     "has_yield_history": false,
+     "lat": 12.9165,
+     "lon": 79.1325,
+     "coord_source": "verified_table"
+    },
+    {
+     "name": "Viluppuram",
+     "label": "Viluppuram",
+     "has_yield_history": false,
+     "lat": 12.1167,
+     "lon": 79.5989,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Virudhunagar",
+     "label": "Virudhunagar",
+     "has_yield_history": false,
+     "lat": 9.4926,
+     "lon": 77.8632,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Telangana",
+   "lat": 17.8517,
+   "lon": 78.91,
+   "districts": [
+    {
+     "name": "Adilabad",
+     "label": "Adilabad",
+     "has_yield_history": false,
+     "lat": 19.5457,
+     "lon": 78.6087,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bhadradri Kothagudem",
+     "label": "Bhadradri Kothagudem",
+     "has_yield_history": false,
+     "lat": 17.7167,
+     "lon": 80.5713,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Hyderabad",
+     "label": "Hyderabad",
+     "has_yield_history": false,
+     "lat": 17.384,
+     "lon": 78.4564,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jagtial",
+     "label": "Jagtial",
+     "has_yield_history": false,
+     "lat": 18.8214,
+     "lon": 78.9151,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Jangaon",
+     "label": "Jangaon",
+     "has_yield_history": false,
+     "lat": 17.726,
+     "lon": 79.1524,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jayashankar Bhoopalpally",
+     "label": "Jayashankar Bhoopalpally",
+     "has_yield_history": false,
+     "lat": 18.3598,
+     "lon": 79.9311,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Jogulamba Gadwal",
+     "label": "Jogulamba Gadwal",
+     "has_yield_history": false,
+     "lat": 16.0999,
+     "lon": 77.7342,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kamareddy",
+     "label": "Kamareddy",
+     "has_yield_history": false,
+     "lat": 18.3166,
+     "lon": 78.0539,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Karimnagar",
+     "label": "Karimnagar",
+     "has_yield_history": false,
+     "lat": 18.4076,
+     "lon": 79.2183,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Khammam",
+     "label": "Khammam",
+     "has_yield_history": false,
+     "lat": 17.1729,
+     "lon": 80.4058,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Komaram Bheem Asifabad",
+     "label": "Komaram Bheem Asifabad",
+     "has_yield_history": false,
+     "lat": 19.3614,
+     "lon": 79.2946,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mahabubabad",
+     "label": "Mahabubabad",
+     "has_yield_history": false,
+     "lat": 17.7139,
+     "lon": 80.0413,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mahabubnagar",
+     "label": "Mahabubnagar",
+     "has_yield_history": false,
+     "lat": 16.6966,
+     "lon": 77.9591,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mancherial",
+     "label": "Mancherial",
+     "has_yield_history": false,
+     "lat": 18.8707,
+     "lon": 79.4286,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Medak",
+     "label": "Medak",
+     "has_yield_history": false,
+     "lat": 17.9375,
+     "lon": 78.2117,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Medchal",
+     "label": "Medchal",
+     "has_yield_history": false,
+     "lat": 17.535,
+     "lon": 78.5246,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Nagarkurnool",
+     "label": "Nagarkurnool",
+     "has_yield_history": false,
+     "lat": 16.4158,
+     "lon": 78.683,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Nalgonda",
+     "label": "Nalgonda",
+     "has_yield_history": false,
+     "lat": 16.858,
+     "lon": 79.2175,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Nirmal",
+     "label": "Nirmal",
+     "has_yield_history": false,
+     "lat": 19.0968,
+     "lon": 78.3441,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Nizamabad",
+     "label": "Nizamabad",
+     "has_yield_history": false,
+     "lat": 18.7248,
+     "lon": 78.1922,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Peddapalli",
+     "label": "Peddapalli",
+     "has_yield_history": false,
+     "lat": 18.6136,
+     "lon": 79.3744,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Rajanna Sircilla",
+     "label": "Rajanna Sircilla",
+     "has_yield_history": false,
+     "lat": 18.4521,
+     "lon": 78.7646,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Rangareddy",
+     "label": "Rangareddy",
+     "has_yield_history": false,
+     "lat": 17.3278,
+     "lon": 78.6053,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Sangareddy",
+     "label": "Sangareddy",
+     "has_yield_history": false,
+     "lat": 17.8684,
+     "lon": 77.8227,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Siddipet",
+     "label": "Siddipet",
+     "has_yield_history": false,
+     "lat": 18.1048,
+     "lon": 78.8486,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Suryapet",
+     "label": "Suryapet",
+     "has_yield_history": false,
+     "lat": 17.1405,
+     "lon": 79.6205,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Vikarabad",
+     "label": "Vikarabad",
+     "has_yield_history": false,
+     "lat": 17.3381,
+     "lon": 77.9044,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Wanaparthy",
+     "label": "Wanaparthy",
+     "has_yield_history": false,
+     "lat": 16.3674,
+     "lon": 78.0689,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Rural",
+     "label": "Warangal (Rural)",
+     "has_yield_history": false,
+     "lat": 18.0,
+     "lon": 79.5833,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Urban",
+     "label": "Warangal (Urban)",
+     "has_yield_history": false,
+     "lat": 18.0,
+     "lon": 79.5833,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Yadadri Bhuvanagiri",
+     "label": "Yadadri Bhuvanagiri",
+     "has_yield_history": false,
+     "lat": 17.4282,
+     "lon": 79.0905,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Tripura",
+   "lat": 23.796,
+   "lon": 91.7282,
+   "districts": [
+    {
+     "name": "Dhalai",
+     "label": "Dhalai",
+     "has_yield_history": false,
+     "lat": 23.8253,
+     "lon": 91.9732,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Gomati",
+     "label": "Gomati",
+     "has_yield_history": false,
+     "lat": 23.4278,
+     "lon": 91.615,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Khowai",
+     "label": "Khowai",
+     "has_yield_history": false,
+     "lat": 24.0796,
+     "lon": 91.5997,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "North Tripura",
+     "label": "North Tripura",
+     "has_yield_history": false,
+     "lat": 24.0921,
+     "lon": 92.2451,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Sepahijala",
+     "label": "Sepahijala",
+     "has_yield_history": false,
+     "lat": 23.6658,
+     "lon": 91.32,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "South Tripura",
+     "label": "South Tripura",
+     "has_yield_history": false,
+     "lat": 23.1708,
+     "lon": 91.6388,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Unakoti",
+     "label": "Unakoti",
+     "has_yield_history": false,
+     "lat": 24.191,
+     "lon": 92.046,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "West Tripura",
+     "label": "West Tripura",
+     "has_yield_history": false,
+     "lat": 23.9153,
+     "lon": 91.3879,
+     "coord_source": "nominatim"
+    }
+   ]
+  },
+  {
+   "state": "Uttar Pradesh",
+   "lat": 27.0124,
+   "lon": 80.4637,
+   "districts": [
+    {
+     "name": "Agra",
+     "label": "Agra",
+     "has_yield_history": false,
+     "lat": 27.1833,
+     "lon": 78.0167,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Aligarh",
+     "label": "Aligarh",
+     "has_yield_history": false,
+     "lat": 27.8761,
+     "lon": 78.1358,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Allahabad",
+     "label": "Allahabad",
+     "has_yield_history": false,
+     "lat": 25.4742,
+     "lon": 81.8495,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Ambedkar Nagar",
+     "label": "Ambedkar Nagar",
+     "has_yield_history": false,
+     "lat": 26.4046,
+     "lon": 82.6065,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Chatrapati Sahuji Mahraj Nagar",
+     "label": "Amethi (Chatrapati Sahuji Mahraj Nagar)",
+     "has_yield_history": false,
+     "lat": 26.157,
+     "lon": 81.8052,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "J.P. Nagar",
+     "label": "Amroha (J.P. Nagar)",
+     "has_yield_history": false,
+     "lat": 27.2142,
+     "lon": 77.9884,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Auraiya",
+     "label": "Auraiya",
+     "has_yield_history": false,
+     "lat": 26.4652,
+     "lon": 79.5092,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Azamgarh",
+     "label": "Azamgarh",
+     "has_yield_history": false,
+     "lat": 26.0683,
+     "lon": 83.1836,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Baghpat",
+     "label": "Baghpat",
+     "has_yield_history": false,
+     "lat": 29.0375,
+     "lon": 77.3063,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bahraich",
+     "label": "Bahraich",
+     "has_yield_history": false,
+     "lat": 27.7344,
+     "lon": 81.4765,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Ballia",
+     "label": "Ballia",
+     "has_yield_history": false,
+     "lat": 25.7567,
+     "lon": 84.1488,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Balrampur",
+     "label": "Balrampur",
+     "has_yield_history": false,
+     "lat": 27.4295,
+     "lon": 82.1855,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Banda",
+     "label": "Banda",
+     "has_yield_history": false,
+     "lat": 25.4439,
+     "lon": 80.5595,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Barabanki",
+     "label": "Barabanki",
+     "has_yield_history": false,
+     "lat": 26.9421,
+     "lon": 81.3856,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bareilly",
+     "label": "Bareilly",
+     "has_yield_history": false,
+     "lat": 28.4582,
+     "lon": 79.4047,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Basti",
+     "label": "Basti",
+     "has_yield_history": false,
+     "lat": 26.8387,
+     "lon": 82.5351,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bhadohi",
+     "label": "Bhadohi",
+     "has_yield_history": false,
+     "lat": 25.3628,
+     "lon": 82.6847,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bijnor",
+     "label": "Bijnor",
+     "has_yield_history": false,
+     "lat": 29.4074,
+     "lon": 78.4821,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Budaun",
+     "label": "Budaun",
+     "has_yield_history": false,
+     "lat": 28.1167,
+     "lon": 78.9833,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bulandshahr",
+     "label": "Bulandshahr",
+     "has_yield_history": false,
+     "lat": 28.3874,
+     "lon": 77.9744,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Chandauli",
+     "label": "Chandauli",
+     "has_yield_history": false,
+     "lat": 25.258,
+     "lon": 83.2682,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Chitrakoot",
+     "label": "Chitrakoot",
+     "has_yield_history": false,
+     "lat": 25.2147,
+     "lon": 80.9164,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Deoria",
+     "label": "Deoria",
+     "has_yield_history": false,
+     "lat": 26.5017,
+     "lon": 83.7794,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Etah",
+     "label": "Etah",
+     "has_yield_history": false,
+     "lat": 27.555,
+     "lon": 78.5992,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Etawah",
+     "label": "Etawah",
+     "has_yield_history": false,
+     "lat": 26.7156,
+     "lon": 79.0917,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Faizabad",
+     "label": "Faizabad",
+     "has_yield_history": false,
+     "lat": 26.75,
+     "lon": 82.0,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Farrukhabad",
+     "label": "Farrukhabad",
+     "has_yield_history": false,
+     "lat": 27.4362,
+     "lon": 79.4895,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Fatehpur",
+     "label": "Fatehpur",
+     "has_yield_history": false,
+     "lat": 25.8348,
+     "lon": 80.9155,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Firozabad",
+     "label": "Firozabad",
+     "has_yield_history": false,
+     "lat": 27.1509,
+     "lon": 78.3978,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Gautam Buddha Nagar",
+     "label": "Gautam Buddha Nagar",
+     "has_yield_history": false,
+     "lat": 28.3687,
+     "lon": 77.597,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Ghaziabad",
+     "label": "Ghaziabad",
+     "has_yield_history": false,
+     "lat": 28.6654,
+     "lon": 77.4391,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Ghazipur",
+     "label": "Ghazipur",
+     "has_yield_history": false,
+     "lat": 25.5833,
+     "lon": 83.5853,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Gonda",
+     "label": "Gonda",
+     "has_yield_history": false,
+     "lat": 27.1104,
+     "lon": 81.9239,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Gorakhpur",
+     "label": "Gorakhpur",
+     "has_yield_history": false,
+     "lat": 26.6678,
+     "lon": 83.3642,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Hamirpur",
+     "label": "Hamirpur",
+     "has_yield_history": false,
+     "lat": 25.9553,
+     "lon": 80.1484,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Panchsheel Nagar",
+     "label": "Hapur (Panchsheel Nagar)",
+     "has_yield_history": false,
+     "lat": 28.7298,
+     "lon": 77.7807,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Hardoi",
+     "label": "Hardoi",
+     "has_yield_history": false,
+     "lat": 27.337,
+     "lon": 80.0998,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Hathras",
+     "label": "Hathras",
+     "has_yield_history": false,
+     "lat": 27.5955,
+     "lon": 78.052,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jalaun",
+     "label": "Jalaun",
+     "has_yield_history": false,
+     "lat": 26.1451,
+     "lon": 79.3366,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jaunpur",
+     "label": "Jaunpur",
+     "has_yield_history": false,
+     "lat": 25.7967,
+     "lon": 82.4889,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Jhansi",
+     "label": "Jhansi",
+     "has_yield_history": false,
+     "lat": 25.5299,
+     "lon": 78.6528,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kannauj",
+     "label": "Kannauj",
+     "has_yield_history": false,
+     "lat": 27.0552,
+     "lon": 79.9188,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kanpur Dehat",
+     "label": "Kanpur Dehat",
+     "has_yield_history": false,
+     "lat": 26.4586,
+     "lon": 79.8548,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kanpur Nagar",
+     "label": "Kanpur Nagar",
+     "has_yield_history": false,
+     "lat": 26.441,
+     "lon": 80.2653,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kasganj",
+     "label": "Kanshiram Nagar (Kasganj)",
+     "has_yield_history": false,
+     "lat": 27.7889,
+     "lon": 78.823,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kaushambi",
+     "label": "Kaushambi",
+     "has_yield_history": false,
+     "lat": 25.5342,
+     "lon": 81.4494,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Padrauna",
+     "label": "Kushinagar (Padrauna)",
+     "has_yield_history": false,
+     "lat": 26.7413,
+     "lon": 83.8869,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Lakhimpur - Kheri",
+     "label": "Lakhimpur - Kheri",
+     "has_yield_history": false,
+     "lat": 28.1834,
+     "lon": 80.7131,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Lalitpur",
+     "label": "Lalitpur",
+     "has_yield_history": false,
+     "lat": 24.6901,
+     "lon": 78.4192,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Lucknow",
+     "label": "Lucknow",
+     "has_yield_history": false,
+     "lat": 26.8393,
+     "lon": 80.9231,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Maharajganj",
+     "label": "Maharajganj",
+     "has_yield_history": false,
+     "lat": 27.1424,
+     "lon": 83.539,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mahoba",
+     "label": "Mahoba",
+     "has_yield_history": false,
+     "lat": 25.3616,
+     "lon": 79.706,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mainpuri",
+     "label": "Mainpuri",
+     "has_yield_history": false,
+     "lat": 27.2093,
+     "lon": 79.0625,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mathura",
+     "label": "Mathura",
+     "has_yield_history": false,
+     "lat": 27.6333,
+     "lon": 77.5833,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Mau",
+     "label": "Mau",
+     "has_yield_history": false,
+     "lat": 25.9417,
+     "lon": 83.5611,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Meerut",
+     "label": "Meerut",
+     "has_yield_history": false,
+     "lat": 28.98,
+     "lon": 77.7064,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Mirzapur",
+     "label": "Mirzapur",
+     "has_yield_history": false,
+     "lat": 25.1449,
+     "lon": 82.5653,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Moradabad",
+     "label": "Moradabad",
+     "has_yield_history": false,
+     "lat": 28.8389,
+     "lon": 78.7768,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Muzaffarnagar",
+     "label": "Muzaffarnagar",
+     "has_yield_history": false,
+     "lat": 29.4709,
+     "lon": 77.7033,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Pilibhit",
+     "label": "Pilibhit",
+     "has_yield_history": false,
+     "lat": 28.4947,
+     "lon": 80.1076,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Pratapgarh",
+     "label": "Pratapgarh",
+     "has_yield_history": false,
+     "lat": 25.75,
+     "lon": 81.75,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "RaeBareli",
+     "label": "RaeBareli",
+     "has_yield_history": false,
+     "lat": 26.2309,
+     "lon": 81.2331,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Rampur",
+     "label": "Rampur",
+     "has_yield_history": false,
+     "lat": 28.8101,
+     "lon": 79.027,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Saharanpur",
+     "label": "Saharanpur",
+     "has_yield_history": false,
+     "lat": 29.9857,
+     "lon": 77.5041,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bhim Nagar",
+     "label": "Sambhal (Bhim Nagar)",
+     "has_yield_history": false,
+     "lat": 28.585,
+     "lon": 78.5696,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Sant Kabir Nagar",
+     "label": "Sant Kabir Nagar",
+     "has_yield_history": false,
+     "lat": 26.7551,
+     "lon": 83.0399,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Shahjahanpur",
+     "label": "Shahjahanpur",
+     "has_yield_history": false,
+     "lat": 27.9129,
+     "lon": 79.7476,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Prabuddh Nagar",
+     "label": "Shamali (Prabuddh Nagar)",
+     "has_yield_history": false,
+     "lat": 29.4497,
+     "lon": 77.3096,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Shravasti",
+     "label": "Shravasti",
+     "has_yield_history": false,
+     "lat": 27.502,
+     "lon": 82.0268,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Siddharth Nagar",
+     "label": "Siddharth Nagar",
+     "has_yield_history": false,
+     "lat": 27.2755,
+     "lon": 83.0881,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Sitapur",
+     "label": "Sitapur",
+     "has_yield_history": false,
+     "lat": 27.5027,
+     "lon": 80.8335,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Sonbhadra",
+     "label": "Sonbhadra",
+     "has_yield_history": false,
+     "lat": 24.4148,
+     "lon": 83.0638,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Sultanpur",
+     "label": "Sultanpur",
+     "has_yield_history": false,
+     "lat": 26.2605,
+     "lon": 82.2381,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Unnao",
+     "label": "Unnao",
+     "has_yield_history": false,
+     "lat": 26.5673,
+     "lon": 80.6198,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Varanasi",
+     "label": "Varanasi",
+     "has_yield_history": false,
+     "lat": 25.3167,
+     "lon": 83.0104,
+     "coord_source": "open_meteo"
+    }
+   ]
+  },
+  {
+   "state": "Uttarakhand",
+   "lat": 29.9175,
+   "lon": 79.1383,
+   "districts": [
+    {
+     "name": "Almora",
+     "label": "Almora",
+     "has_yield_history": false,
+     "lat": 29.7027,
+     "lon": 79.4326,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bageshwar",
+     "label": "Bageshwar",
+     "has_yield_history": false,
+     "lat": 29.8374,
+     "lon": 79.7716,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Chamoli",
+     "label": "Chamoli",
+     "has_yield_history": false,
+     "lat": 30.4986,
+     "lon": 79.6191,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Champawat",
+     "label": "Champawat",
+     "has_yield_history": false,
+     "lat": 29.335,
+     "lon": 80.0778,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Dehradun",
+     "label": "Dehradun",
+     "has_yield_history": false,
+     "lat": 30.3244,
+     "lon": 78.0339,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Haridwar",
+     "label": "Haridwar",
+     "has_yield_history": false,
+     "lat": 29.9479,
+     "lon": 78.1603,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Nainital",
+     "label": "Nainital",
+     "has_yield_history": false,
+     "lat": 29.3974,
+     "lon": 79.4469,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Pauri Garhwal",
+     "label": "Pauri Garhwal",
+     "has_yield_history": false,
+     "lat": 29.8473,
+     "lon": 78.707,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Pithoragarh",
+     "label": "Pithoragarh",
+     "has_yield_history": false,
+     "lat": 29.5835,
+     "lon": 80.2095,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Rudraprayag",
+     "label": "Rudraprayag",
+     "has_yield_history": false,
+     "lat": 30.2847,
+     "lon": 78.9835,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Tehri Garhwal",
+     "label": "Tehri Garhwal",
+     "has_yield_history": false,
+     "lat": 30.3909,
+     "lon": 78.4803,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Udham Singh Nagar",
+     "label": "Udham Singh Nagar",
+     "has_yield_history": false,
+     "lat": 29.0478,
+     "lon": 79.4326,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Uttarkashi",
+     "label": "Uttarkashi",
+     "has_yield_history": false,
+     "lat": 30.7299,
+     "lon": 78.4434,
+     "coord_source": "open_meteo"
+    }
+   ]
+  },
+  {
+   "state": "West Bengal",
+   "lat": 24.2807,
+   "lon": 88.2655,
+   "districts": [
+    {
+     "name": "Alipurduar",
+     "label": "Alipurduar",
+     "has_yield_history": false,
+     "lat": 26.6288,
+     "lon": 89.4538,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bankura",
+     "label": "Bankura",
+     "has_yield_history": false,
+     "lat": 23.1324,
+     "lon": 87.2082,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Birbhum",
+     "label": "Birbhum",
+     "has_yield_history": false,
+     "lat": 24.0622,
+     "lon": 87.6983,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Bardhaman",
+     "label": "Burdwan (Bardhaman)",
+     "has_yield_history": false,
+     "lat": 23.3885,
+     "lon": 87.9068,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Cooch Behar",
+     "label": "Cooch Behar",
+     "has_yield_history": false,
+     "lat": 26.3254,
+     "lon": 89.4451,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "South Dinajpur",
+     "label": "Dakshin Dinajpur (South Dinajpur)",
+     "has_yield_history": false,
+     "lat": 26.2597,
+     "lon": 88.1869,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Darjeeling",
+     "label": "Darjeeling",
+     "has_yield_history": false,
+     "lat": 27.0333,
+     "lon": 88.2667,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Hooghly",
+     "label": "Hooghly",
+     "has_yield_history": false,
+     "lat": 22.9088,
+     "lon": 88.3967,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Howrah",
+     "label": "Howrah",
+     "has_yield_history": false,
+     "lat": 22.5769,
+     "lon": 88.3186,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Jalpaiguri",
+     "label": "Jalpaiguri",
+     "has_yield_history": false,
+     "lat": 26.6263,
+     "lon": 88.7334,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Kalimpong",
+     "label": "Kalimpong",
+     "has_yield_history": false,
+     "lat": 27.0346,
+     "lon": 88.6308,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Kolkata",
+     "label": "Kolkata",
+     "has_yield_history": false,
+     "lat": 22.5626,
+     "lon": 88.363,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Malda",
+     "label": "Malda",
+     "has_yield_history": false,
+     "lat": 25.0045,
+     "lon": 88.1457,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "Murshidabad",
+     "label": "Murshidabad",
+     "has_yield_history": false,
+     "lat": 24.2904,
+     "lon": 88.3664,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Nadia",
+     "label": "Nadia",
+     "has_yield_history": false,
+     "lat": 23.4847,
+     "lon": 88.5567,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "North 24 Parganas",
+     "label": "North 24 Parganas",
+     "has_yield_history": false,
+     "lat": 22.6927,
+     "lon": 88.6626,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "West Medinipur",
+     "label": "Paschim Medinipur (West Medinipur)",
+     "has_yield_history": false,
+     "lat": 22.0618,
+     "lon": 88.0812,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "East Medinipur",
+     "label": "Purba Medinipur (East Medinipur)",
+     "has_yield_history": false,
+     "lat": 22.0521,
+     "lon": 88.0712,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "Purulia",
+     "label": "Purulia",
+     "has_yield_history": false,
+     "lat": 23.3306,
+     "lon": 86.363,
+     "coord_source": "open_meteo"
+    },
+    {
+     "name": "South 24 Parganas",
+     "label": "South 24 Parganas",
+     "has_yield_history": false,
+     "lat": 22.1777,
+     "lon": 88.5308,
+     "coord_source": "nominatim"
+    },
+    {
+     "name": "North Dinajpur",
+     "label": "Uttar Dinajpur (North Dinajpur)",
+     "has_yield_history": false,
+     "lat": 26.2617,
+     "lon": 88.1892,
+     "coord_source": "nominatim"
+    }
+   ]
+  }
+ ]
+}

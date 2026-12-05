@@ -15,8 +15,8 @@ from datetime import datetime
 import json
 import os
 import threading
-from typing import Any, Dict, List, Optional, Tuple
-from fastapi import Depends, FastAPI, HTTPException
+from typing import Annotated, Any, Dict, List, Optional, Tuple
+from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 import numpy as np
 from pydantic import BaseModel, Field
@@ -39,8 +39,12 @@ from AgroIntel.src.models.crop_classifier import CropSuitabilityEngine
 from AgroIntel.src.risk.climate_risk_engine import ClimateRiskEngine
 from AgroIntel.src.scenarios.whatif_simulator import ScenarioInput, WhatIfSimulator
 from AgroIntel.src.uncertainty.conformal_calibrator import ConformalYieldCalibrator
-from AgroIntel.src.weather.geo_mapping import get_district_coordinates
-from AgroIntel.src.weather.weather_client import WeatherClient
+from AgroIntel.src.weather.geo_mapping import get_reference_locations, resolve_district_location
+from AgroIntel.src.weather.weather_client import (
+    SeasonalWeatherSummary,
+    WeatherClient,
+    latest_season_window,
+)
 
 app = FastAPI(
     title="AgroIntel Decision Support API",
@@ -142,6 +146,25 @@ def get_shap_explainer() -> AgroIntelExplainer:
     return _explainer
 
 
+def _district_weather(district: str, state: Optional[str], season: str) -> Tuple[SeasonalWeatherSummary, str]:
+    """Geocodes the district and fetches live Open-Meteo weather for the latest completed season.
+
+    Falls back to the local cache, then to an offline agronomic estimate, if the network is unavailable.
+    Returns (summary, location_source).
+    """
+    lat, lon, location_source = resolve_district_location(district, state)
+    start, end = latest_season_window(season)
+    summary = get_weather_client().get_seasonal_weather(
+        latitude=lat,
+        longitude=lon,
+        start_date=start,
+        end_date=end,
+        district_name=district,
+        use_network=True,
+    )
+    return summary, location_source
+
+
 def _load_experiment_results() -> Optional[dict]:
     path = str(PROJECT_ROOT / "experiments" / "results_e1_e7.json")
     if os.path.exists(path):
@@ -166,7 +189,7 @@ class SoilTestInput(BaseModel):
     soil_moisture: Optional[float] = Field(default=45.0, ge=0, le=100)
     temperature: Optional[float] = Field(default=None, description="Optional override; otherwise resolved via WeatherClient")
     rainfall: Optional[float] = Field(default=None, description="Optional override; otherwise resolved via WeatherClient")
-    humidity: Optional[float] = Field(default=65.0, ge=0, le=100)
+    humidity: Optional[float] = Field(default=None, ge=0, le=100, description="Optional override; otherwise resolved via WeatherClient")
     plot_area_ha: Optional[float] = Field(default=2.5, gt=0)
 
 
@@ -250,22 +273,16 @@ def _resolve_weather_context(soil: SoilTestInput) -> Tuple[float, float, float, 
             "User_Input_Override",
         )
 
-    coords = get_district_coordinates(soil.district)
-    wc = get_weather_client()
-    # Offline-safe seasonal weather resolution (uses cache -> API -> agronomic fallback)
-    lat, lon = coords if coords else (16.17, 75.66)
-    summary = wc.get_seasonal_weather(
-        latitude=lat,
-        longitude=lon,
-        start_date="2014-06-01",
-        end_date="2014-09-30",
-        district_name=soil.district,
-        use_network=False,
-    )
+    # Live seasonal weather (Open-Meteo -> cache -> offline agronomic estimate)
+    summary, _ = _district_weather(soil.district, soil.state, soil.season)
     temp = float(soil.temperature if soil.temperature is not None else summary.mean_temperature)
     rain = float(soil.rainfall if soil.rainfall is not None else summary.total_rainfall)
     hum = float(soil.humidity if soil.humidity is not None else summary.mean_humidity)
-    return temp, rain, hum, summary.dry_spell_max_days, summary.heat_days_above_35, "WeatherClient_GeoFallback"
+    source = {
+        "open_meteo_archive": "Open-Meteo_Live",
+        "cache": "Open-Meteo_Cached",
+    }.get(summary.source, "Offline_Agronomic_Estimate")
+    return temp, rain, hum, summary.dry_spell_max_days, summary.heat_days_above_35, source
 
 
 # --- API Routes ---
@@ -324,22 +341,27 @@ def get_model_registry(db: Session = Depends(get_db)):
     }
 
 
+@app.get("/api/v1/locations", tags=["Weather"])
+def list_locations():
+    """All Indian states and districts. `name` is the value to send as `district`;
+    `has_yield_history` marks districts with local historical yield records."""
+    return get_reference_locations()
+
+
 @app.get("/api/v1/weather/{district}", tags=["Weather"])
-def get_district_weather(district: str):
-    """Returns geocoded coordinates and seasonal weather context for an Indian district."""
-    coords = get_district_coordinates(district)
-    lat, lon = coords if coords else (16.17, 75.66)
-    summary = get_weather_client().get_seasonal_weather(
-        latitude=lat,
-        longitude=lon,
-        start_date="2014-06-01",
-        end_date="2014-09-30",
-        district_name=district,
-        use_network=False,
-    )
+def get_district_weather(
+    district: str,
+    state: Annotated[Optional[str], Query(description="State name, improves geocoding accuracy")] = None,
+    season: Annotated[str, Query(description="Kharif | Rabi | Summer | Whole Year")] = "Kharif",
+):
+    """Live seasonal weather for an Indian district from Open-Meteo, for the most recent completed season."""
+    summary, location_source = _district_weather(district, state, season)
     return {
         "district": district,
-        "geocoded": coords is not None,
+        "state": state,
+        "season": season,
+        "geocoded": location_source in ("verified_table", "reference_list", "geocoded"),
+        "location_source": location_source,
         "weather": summary,
     }
 

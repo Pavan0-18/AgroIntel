@@ -1,6 +1,6 @@
 import React from 'react';
 import { CloudSun, Compass, FlaskConical, Play } from 'lucide-react';
-import { DistrictWeatherResponse, SoilTestInput } from '../../api';
+import { DistrictOption, DistrictWeatherResponse, SoilTestInput, StateOption } from '../../api';
 import { PostureId, SEASONS, STATE_DISTRICT_MAP } from '../../types/agronomy';
 import { GeoWeatherSyncCard } from './GeoWeatherSyncCard';
 import { PostureSwitcher } from './PostureSwitcher';
@@ -16,7 +16,16 @@ interface FarmContextPanelProps {
   weatherSyncing: boolean;
   weatherSyncError: string | null;
   onSyncWeather: () => void;
+  /** Full state/district list from the API; falls back to the built-in list while loading/offline */
+  locations: StateOption[] | null;
 }
+
+const FALLBACK_LOCATIONS: StateOption[] = Object.entries(STATE_DISTRICT_MAP).map(
+  ([state, districts]) => ({
+    state,
+    districts: districts.map((d) => ({ name: d, label: d, has_yield_history: false })),
+  })
+);
 
 export function FarmContextPanel({
   soil,
@@ -29,17 +38,30 @@ export function FarmContextPanel({
   weatherSyncing,
   weatherSyncError,
   onSyncWeather,
+  locations,
 }: FarmContextPanelProps) {
-  const states = Object.keys(STATE_DISTRICT_MAP);
-  const districts = STATE_DISTRICT_MAP[soil.state] || STATE_DISTRICT_MAP.Karnataka;
+  const allStates = locations && locations.length > 0 ? locations : FALLBACK_LOCATIONS;
+  const districtsFor = (state: string): DistrictOption[] =>
+    allStates.find((s) => s.state === state)?.districts ?? [];
+  const districts = districtsFor(soil.state);
+  const withHistory = districts.filter((d) => d.has_yield_history);
+  const withoutHistory = districts.filter((d) => !d.has_yield_history);
+  const selectedDistrict = districts.find((d) => d.name === soil.district);
 
   const handleStateChange = (nextState: string) => {
-    const nextDistricts = STATE_DISTRICT_MAP[nextState] || [];
-    const nextDistrict = nextDistricts.includes(soil.district)
+    const nextDistricts = districtsFor(nextState);
+    const keep = nextDistricts.some((d) => d.name === soil.district);
+    const nextDistrict = keep
       ? soil.district
-      : nextDistricts[0] || soil.district;
+      : (nextDistricts.find((d) => d.has_yield_history) ?? nextDistricts[0])?.name ?? soil.district;
     onChangeSoil({ ...soil, state: nextState, district: nextDistrict });
   };
+
+  const renderOption = (d: DistrictOption) => (
+    <option key={d.name} value={d.name}>
+      {d.label}
+    </option>
+  );
 
   const handleNumChange = (field: keyof SoilTestInput, raw: string, fallback: number) => {
     const parsed = parseFloat(raw);
@@ -75,9 +97,12 @@ export function FarmContextPanel({
               value={soil.state}
               onChange={(e) => handleStateChange(e.target.value)}
             >
-              {states.map((st) => (
-                <option key={st} value={st}>
-                  {st}
+              {!allStates.some((s) => s.state === soil.state) && (
+                <option value={soil.state}>{soil.state}</option>
+              )}
+              {allStates.map((st) => (
+                <option key={st.state} value={st.state}>
+                  {st.state}
                 </option>
               ))}
             </select>
@@ -93,12 +118,23 @@ export function FarmContextPanel({
               value={soil.district}
               onChange={(e) => onChangeSoil({ ...soil, district: e.target.value })}
             >
-              {districts.map((dist) => (
-                <option key={dist} value={dist}>
-                  {dist}
-                </option>
-              ))}
+              {!selectedDistrict && <option value={soil.district}>{soil.district}</option>}
+              {withHistory.length > 0 && withoutHistory.length > 0 ? (
+                <>
+                  <optgroup label="With local yield history">{withHistory.map(renderOption)}</optgroup>
+                  <optgroup label="Other districts">{withoutHistory.map(renderOption)}</optgroup>
+                </>
+              ) : (
+                districts.map(renderOption)
+              )}
             </select>
+            {locations && (
+              <span className="field-hint" style={{ fontSize: 10.5 }}>
+                {selectedDistrict?.has_yield_history
+                  ? "Yield forecast uses this district's historical records."
+                  : 'No local yield records: forecast uses national crop baselines.'}
+              </span>
+            )}
           </div>
         </div>
 
