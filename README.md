@@ -2,119 +2,317 @@
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-1.0.0-green.svg)](https://fastapi.tiangolo.com/)
+[![React 18](https://img.shields.io/badge/React-18-61dafb.svg)](https://react.dev/)
 [![Tests](https://img.shields.io/badge/Tests-20%20Passed-brightgreen.svg)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+AgroIntel is a decision-support system for Indian farmers and agronomists. You give it a **soil test** (N, P, K, pH), a **location** (state, district) and a **season**. It returns a **ranked list of crops** that balances three things:
+
+1. **How suitable** the crop is for that soil and climate (calibrated ML classifier).
+2. **How much it is likely to yield**, with an honest **uncertainty range** (conformal prediction intervals).
+3. **How exposed** it is to **climate risk**: drought, heat, excess rain and moisture deficit (agronomic rules engine).
+
+Every recommendation is **explained** (TreeSHAP), can be **stress-tested** with what-if climate scenarios (with out-of-distribution warnings), and is **logged** to a database for auditing.
 
 ---
 
-## 1. Executive Summary & Research Novelty
+## 1. Research Novelty
 
-Traditional agricultural decision support systems in machine learning literature suffer from two critical flaws:
-1. **The Classification-Only Trap:** Models predict categorical crop suitability without quantifying physical or economic yield.
-2. **Point-Estimate Delusion & Risk Blindness:** Crop yield regressors output a single scalar value without communicating predictive uncertainty, recommending crops that possess high average yields but catastrophic sensitivity to drought or heat waves.
+Typical crop-recommendation systems have two flaws:
 
-**AgroIntel** establishes an end-to-end research framework whose primary contribution is:
-$$\mathbf{Uncertainty\text{-}Calibrated, \; Risk\text{-}Aware \; Crop \; Selection}$$
+1. **Classification-only:** they say *which* crop fits, but not *how much* it will yield.
+2. **Point estimates and blind to risk:** they predict a single yield number with no uncertainty, and may recommend a high-yield crop that collapses under drought or heat.
 
-### Core Mathematical Formula:
+AgroIntel's main contribution is **Uncertainty-Calibrated, Risk-Aware Crop Selection**. Each candidate crop gets a decision score:
+
 $$S(c) = \alpha \widetilde{P}(c) + \beta \widetilde{L}(c) - \gamma R(c) - \delta \widetilde{U}(c)$$
 
-* $\widetilde{P}(c)$: Calibrated crop suitability posterior probability $[0, 1]$.
-* $\widetilde{L}(c)$: Min-max normalized conservative yield forecast ($\hat{q}_{0.10} - \text{conformal margin}$) $[0, 1]$.
-* $R(c)$: Multi-factor climate risk score (Drought, Heat, Flood, Moisture Deficit) $[0, 1]$.
-* $\widetilde{U}(c)$: Calibrated prediction interval width ($\hat{q}_{0.90} - \hat{q}_{0.10}$) $[0, 1]$.
-* $\alpha, \beta, \gamma, \delta$: Validated decision weights across Balanced, Risk-Averse, and Yield-Maximizing profiles.
+| Term | Meaning |
+| :--- | :--- |
+| $\widetilde{P}(c)$ | Calibrated suitability probability from the crop classifier, normalised to [0, 1] |
+| $\widetilde{L}(c)$ | Normalised **conservative yield**: the lower bound of the conformal interval (a "bad-year floor") |
+| $R(c)$ | Composite climate-risk score in [0, 1] |
+| $\widetilde{U}(c)$ | Normalised interval width, which measures how uncertain the yield forecast is |
+
+The weights depend on the farmer's **risk posture**:
+
+| Posture | α (suitability) | β (yield floor) | γ (risk) | δ (uncertainty) |
+| :--- | :---: | :---: | :---: | :---: |
+| Balanced | 0.30 | 0.35 | 0.20 | 0.15 |
+| Risk_Averse | 0.20 | 0.25 | 0.35 | 0.20 |
+| Yield_Maximizing | 0.25 | 0.55 | 0.10 | 0.10 |
+
+Custom weights can also be passed to the API and are normalised automatically.
 
 ---
 
-## 2. Key Empirical Findings & Forensic Breakthroughs
+## 2. How It Works (End to End)
 
-### Breakthrough 1: Unit Harmonization & Temporal Feature Gains (E2–E5)
-* **Historical Reference Anomaly:** Prior unharmonized baselines suffered severe scale distortion ($\text{RMSE}/\text{MAE} \approx 14$) when counting coconut in **Thousands of Nuts** alongside field crops in **Metric Tonnes**.
-* **Harmonization & Feature Engineering Result:** Standardizing all crops into **Metric Tonnes per Hectare (t/ha)** establishes clean baseline MAE of **1.993 t/ha** (E2-A, $R^2 = 0.7822$). Adding geocoded WeatherClient features (E3) improves $R^2$ to **0.8001**, and strictly leakage-free lagged yield history (E5) reduces chronological MAE to **1.171 t/ha** ($R^2 = 0.8745$; 5-fold Leave-District-Out Spatial MAE = **0.869 t/ha**).
-* **Conformal Uncertainty Calibration (E6):** Inductive CQR achieves **83.57% empirical coverage (PICP)** for an 80% nominal target across 2013–2014 holdouts (`MPIW = 3.64 t/ha`).
-
-### Breakthrough 2: Leakage-Free Chronological Evaluation
-* Replaced flawed random 80/20 train/test partitioning with strict chronological splitting:
-  * **Train Set:** Years $1997 - 2010$
-  * **Calibration Set:** Years $2011 - 2012$
-  * **Holdout Test Set:** Years $2013 - 2014$
-* Lagged and rolling features ($\text{Yield}_{\text{lag1}}$, $\text{Yield}_{\text{roll3}}$) strictly shifted by 1 year to ensure zero future leakage.
-
----
-
-## 3. System Architecture & Layers
+### 2.1 Architecture
 
 ```mermaid
 graph TD
-    A[Bronze: Raw Datasets] --> B[Silver: Unit Harmonization & Cleaning]
-    B --> C[Gold: Temporal Feature Engineering GDD & Lags]
-    C --> D[Multi-Class Crop Classifier RF/XGB]
-    C --> E[Conformal Quantile Regressor 10th-90th]
-    C --> F[Agronomic Climate-Risk Engine]
-    D & E & F --> G[Risk-Aware Decision Engine S_c]
-    G --> H[FastAPI REST API Service]
-    G --> I[Interactive Streamlit Dashboard]
-    G --> J[PostgreSQL / SQLite Audit Logging]
+    A[Bronze: raw CSV datasets] --> B[Silver: cleaning and unit harmonisation to t/ha]
+    B --> C[Gold: temporal features, GDD, lagged yields]
+    C --> D[Crop classifier: calibrated Random Forest]
+    C --> E[Yield model: quantile GBM + conformal calibration]
+    W[WeatherClient: cache, then Open-Meteo, then regional fallback] --> F
+    F[Climate-risk engine: FAO / ICAR thresholds]
+    D & E & F --> G[Risk-aware decision engine S c]
+    G --> H[FastAPI REST API /api/v1]
+    H --> R[React 18 web UI]
+    G --> I[Streamlit research dashboard]
+    H --> J[(SQLite / PostgreSQL audit log)]
 ```
+
+### 2.2 Data pipeline (medallion layers)
+
+| Layer | Location | What happens |
+| :--- | :--- | :--- |
+| **Bronze** | `data/bronze/` | Raw inputs: `crop_recommendation.csv` (22-class soil/climate to crop dataset) and `crop_prediction.csv` (historical Indian district-level yields, 1997–2014). |
+| **Silver** | `data/silver/` | `src/preprocessing/cleaner.py` cleans data and converts every crop to **metric tonnes per hectare**. For example, coconut was originally counted in thousands of nuts, which badly distorted earlier baselines. |
+| **Gold** | `data/gold/` | `src/features/temporal_features.py` adds growing-degree days and **leakage-free lag features** (`Yield_Lag1`, `Yield_Roll3`, each shifted by one year). |
+
+The evaluation uses a **strict chronological split** (`src/evaluation/splitters.py`), so no information from future years leaks into training:
+
+* **Train:** 1997–2010 (37,691 rows)
+* **Calibration:** 2011–2012 (6,019 rows)
+* **Test:** 2013–2014 (6,268 rows)
+
+### 2.3 Models and engines
+
+| Component | File | Role |
+| :--- | :--- | :--- |
+| Crop suitability engine | `src/models/crop_classifier.py` | Calibrated Random Forest (XGBoost is also benchmarked) over `N, P, K, temperature, humidity, ph, rainfall`. Returns the top-K crops with probabilities. |
+| Conformal yield calibrator | `src/uncertainty/conformal_calibrator.py` | Gradient-boosting **quantile** models (10th, 50th and 90th percentiles) plus **inductive conformalized quantile regression (CQR)**. This produces 80% prediction intervals with a coverage guarantee. |
+| Artifact manager | `src/models/artifact_manager.py` | Loads trained models from `models/*.joblib`. If they are missing, or incompatible with the installed scikit-learn version, it **retrains automatically** on first request. It also maps the 22 recommendation crops to the yield-dataset crops; crops that have no yield history use agronomic reference yields. |
+| Climate-risk engine | `src/risk/climate_risk_engine.py` | Scores drought, heat, excess rain and moisture deficit against crop-specific FAO-56 / ICAR thresholds, then combines them into a composite score with a Low / Moderate / High category. |
+| Decision engine | `src/decision/ranking_engine.py` | Computes S(c), ranks the candidates, explains rank changes against a probability-only ranking, and runs a sensitivity analysis across all three postures. |
+| Explainer | `src/explainability/shap_explainer.py` | Local **TreeSHAP** attributions per feature, plus grouped soil and climate contributions with notes on collinearity. |
+| What-if simulator | `src/scenarios/whatif_simulator.py` | Applies climate perturbations (Δtemperature, Δrainfall %, Δsoil moisture %), re-ranks the crops and flags **out-of-distribution** inputs using Mahalanobis distance against the 99% training envelope. |
+| Weather client | `src/weather/weather_client.py`, `geo_mapping.py` | Geocodes the district and returns a seasonal weather summary. It checks a local cache first, then the Open-Meteo archive API, then a regional agronomic fallback. The API runs it **offline-safe** (`use_network=False`). |
+| Database | `src/db/` | SQLAlchemy models for prediction and scenario audit logs. Defaults to `data/agrointel.db` (SQLite); set `DATABASE_URL` to use PostgreSQL. |
+
+### 2.4 What happens when you click "Rank crops"
+
+1. The React UI sends `POST /api/v1/decision/rank` with the soil input and posture.
+2. The API takes temperature, rainfall and humidity from the user's input, or from the WeatherClient if the user left them blank.
+3. The crop classifier returns the **top 5** candidate crops with calibrated probabilities.
+4. For each candidate:
+   * the climate-risk engine computes the risk score and category;
+   * the CQR calibrator computes the expected yield, the **conservative floor** and the interval width.
+5. The decision engine computes S(c), ranks the crops and runs the sensitivity analysis across postures.
+6. The top result is written to the **audit log**.
+7. The UI then calls `/explain` (SHAP), `/risk/assess` and `/predictions/history` to fill the other tabs.
+
+### 2.5 Frontends
+
+* **React web app** (`frontend/web/`): the main user interface. Vite, React 18 and TypeScript, with tabs for Decision Ranking, Conformal Intervals, Climate Risk, the What-If Simulator and Research Ablations. It also has a district weather-sync card and an audit-history drawer. It reaches the backend **only through the REST API** (`src/api.ts`).
+* **Streamlit dashboard** (`frontend/app.py`): a research dashboard that imports the Python engines **directly**. It does not call the API.
 
 ---
 
-## 4. Quickstart & Installation
+## 3. Key Results (`experiments/results_e1_e7.json`)
 
-### Local Python Execution:
+| Experiment | Result |
+| :--- | :--- |
+| **E1** Crop recommendation (RF, 5-fold) | Accuracy **99.55%**, macro-F1 **0.995**, top-3 recall **1.0** |
+| **E2** Yield, harmonised baseline (RF) | MAE **1.993 t/ha**, R² **0.782** |
+| **E3** + geocoded weather features | MAE 1.885 t/ha, R² **0.800** |
+| **E5** + leakage-free lag history | MAE **1.171 t/ha**, R² **0.874**; leave-district-out spatial CV MAE **0.869 t/ha** |
+| **E6** Conformal calibration (80% nominal) | Empirical coverage (PICP) **83.57%**, mean interval width (MPIW) **3.64 t/ha** |
+| **E7** Risk-aware ranking under drought/heat stress | The top crop is re-selected in **36%** of profiles, and the conservative yield floor rises by **3.62 t/ha** on average |
+
+To regenerate these results: `python AgroIntel/experiments/run_experiments.py` (run from the parent folder; see below).
+
+---
+
+## 4. Running Locally
+
+> **Important: package layout.** The code imports itself as `AgroIntel.src...`.
+> * **Tests and Streamlit** must be run from the **parent folder** of the repo (the folder that *contains* `AgroIntel/`).
+> * **The API** can be started either from the parent folder (`AgroIntel.src.api.main:app`) or from inside the repo (`src.api.main:app`). In the second case `src/__init__.py` registers the `AgroIntel` alias automatically.
+
+### 4.1 Backend (FastAPI, port 8000)
+
 ```bash
-# Clone the repository & install dependencies
+cd AgroIntel
 pip install -r requirements.txt
-
-# Run complete test suite (15 unit & integration tests)
-pytest tests/ -v
-
-# Launch the FastAPI Backend (Port 8000)
 uvicorn src.api.main:app --host 0.0.0.0 --port 8000
-
-# Launch the Interactive Streamlit Dashboard (Port 8501)
-streamlit run frontend/app.py
-
-# Launch React 18 Web UI (Port 3000)
-cd frontend/web && pnpm install && pnpm run dev
 ```
 
-### Docker Compose One-Click Deployment:
+* Swagger docs: <http://localhost:8000/docs>
+* Health check: <http://localhost:8000/api/v1/health>
+
+Models load lazily on the first request. If `models/*.joblib` cannot be loaded with your scikit-learn version, they are rebuilt automatically, which can take a minute or two the first time.
+
+### 4.2 Web frontend (React, port 3000)
+
 ```bash
-# Launch PostgreSQL 16 + FastAPI + Streamlit + React Web
-docker-compose -f docker-compose.yml up --build -d
+cd AgroIntel/frontend/web
+pnpm install
+pnpm run dev
 ```
 
+The frontend reads the backend URL from **`VITE_API_BASE_URL`** and falls back to `http://localhost:8000/api/v1`. To point it somewhere else, create `frontend/web/.env`:
+
+```env
+VITE_API_BASE_URL=https://your-agrointel-api.onrender.com/api/v1
+```
+
+(Include the `/api/v1` suffix and no trailing slash.)
+
+### 4.3 Streamlit dashboard (port 8501)
+
+```bash
+# from the folder that CONTAINS AgroIntel/
+streamlit run AgroIntel/frontend/app.py
+```
+
+### 4.4 Tests
+
+```bash
+# from the folder that CONTAINS AgroIntel/
+python -m pytest --rootdir=AgroIntel AgroIntel/tests/ -v -p no:django -p no:anyio
+```
+
+There are 20 tests covering data cleaning, feature engineering, conformal calibration and splitters, climate risk, decision ranking, explainability and OOD detection, and the API routes.
+
+### 4.5 One-command launch
+
+* Windows: `AgroIntel/scripts/run_production.ps1` (add `-Docker` to use containers)
+* Linux/macOS: `AgroIntel/scripts/run_production.sh` (add `--docker` to use containers)
+
+Run both from the parent folder.
+
+### 4.6 Docker Compose (PostgreSQL + API + Streamlit + Web)
+
+```bash
+# from the folder that CONTAINS AgroIntel/ (build context is "..")
+docker-compose -f AgroIntel/docker-compose.yml up --build -d
+```
+
+| Service | URL |
+| :--- | :--- |
+| API | <http://localhost:8000/docs> |
+| Streamlit | <http://localhost:8501> |
+| React web (nginx) | <http://localhost:3000> |
+| PostgreSQL | `localhost:5432` |
+
+nginx proxies `/api/*` to the API container, so you can also build the web image with `VITE_API_BASE_URL=/api/v1`.
+
 ---
 
-## 5. M.Tech Thesis & Academic Defense Dossier
+## 5. Cloud Deployment (Render + Vercel)
 
-* **Thesis Manuscript:** [`docs/THESIS_MANUSCRIPT.md`](file:///C:/Users/pasup/docs/THESIS_MANUSCRIPT.md) (Full 10-chapter formal dissertation draft)
-* **Defense Presentation Slides:** [`docs/DEFENSE_SLIDES.md`](file:///C:/Users/pasup/docs/DEFENSE_SLIDES.md) (25-slide oral defense slide deck with script)
-* **Viva Voce Q&A Preparation:** [`docs/VIVA_DEFENSE_QA.md`](file:///C:/Users/pasup/docs/VIVA_DEFENSE_QA.md) (30 external examiner questions with proofs)
-* **Master Implementation Plan:** [`docs/IMPLEMENTATION_MASTER_PLAN.md`](file:///C:/Users/pasup/docs/IMPLEMENTATION_MASTER_PLAN.md)
-* **Experiment Results (E1–E7):** [`docs/EXPERIMENT_RESULTS.md`](file:///C:/Users/pasup/docs/EXPERIMENT_RESULTS.md)
-* **External Defense Evaluation:** [`docs/DISSERTATION_DEFENSE_REPORT.md`](file:///C:/Users/pasup/docs/DISSERTATION_DEFENSE_REPORT.md)
+**Backend on Render (Web Service):**
+
+* Root directory: the repo root
+* Build command: `pip install -r requirements.txt`
+* Start command: `uvicorn src.api.main:app --host 0.0.0.0 --port $PORT`
+* Health check path: `/` or `/api/v1/health`
+* Optional: set `DATABASE_URL` to a PostgreSQL URL. Without it, the API uses SQLite, which is **wiped on every redeploy** on Render.
+
+**Frontend on Vercel:**
+
+* Root directory: `frontend/web` (`vercel.json` already configures the Vite build and SPA rewrites)
+* Environment variable: `VITE_API_BASE_URL=https://<your-render-app>.onrender.com/api/v1`
+* **Redeploy after changing the variable.** Vite bakes it into the bundle at build time.
 
 ---
 
-## 6. REST API Endpoints Overview
+## 6. REST API Reference
+
+Base path: `/api/v1`
 
 | Endpoint | Method | Description |
 | :--- | :---: | :--- |
-| `/api/v1/health` | GET | System health, loaded model status, and version |
-| `/api/v1/models` | GET | Model version registry, verification metrics, and ECE |
-| `/api/v1/crops/recommend` | POST | Calibrated top-K crop suitability recommendation |
-| `/api/v1/yield/predict` | POST | Expected yield & 80% conformal prediction interval |
-| `/api/v1/risk/assess` | POST | Crop-specific Drought, Heat, Flood, and Moisture risk |
-| `/api/v1/decision/rank` | POST | Primary novelty: Risk-aware crop ranking $S(c)$ |
-| `/api/v1/scenarios/analyze` | POST | Constrained what-if counterfactuals with OOD flags |
-| `/api/v1/predictions/history`| GET | Historical prediction audit trail from database |
+| `/` | GET | Lightweight probe for platform health checks |
+| `/api/v1/health` | GET | Health, loaded-model status and version |
+| `/api/v1/models` | GET | Model registry, benchmark metrics and the full E1–E7 results |
+| `/api/v1/weather/{district}` | GET | Geocoded seasonal weather summary for a district |
+| `/api/v1/crops/recommend` | POST | Calibrated top-5 crop suitability |
+| `/api/v1/yield/predict` | POST | Expected yield and 80% conformal interval for one crop |
+| `/api/v1/risk/assess` | POST | Crop-specific drought, heat, excess-rain and moisture risk |
+| `/api/v1/decision/rank` | POST | **Main feature:** risk-aware ranking by S(c) |
+| `/api/v1/explain` | POST | TreeSHAP explanation for a crop |
+| `/api/v1/scenarios/analyze` | POST | What-if climate scenarios with OOD flags |
+| `/api/v1/predictions/history?limit=N` | GET | Recent prediction audit log |
+
+**Example request:**
+
+```bash
+curl -X POST http://localhost:8000/api/v1/decision/rank \
+  -H "Content-Type: application/json" \
+  -d '{
+        "soil": {"nitrogen": 85, "phosphorus": 48, "potassium": 42, "ph": 6.8,
+                 "state": "Karnataka", "district": "Bagalkot", "season": "Kharif",
+                 "soil_moisture": 48, "temperature": 28.5, "rainfall": 750, "humidity": 65},
+        "posture": "Risk_Averse"
+      }'
+```
+
+See `docs/API_DOCUMENTATION.md` for full request and response schemas.
 
 ---
 
-## 6. Academic Citation & Project Team
+## 7. Project Structure
+
+```
+AgroIntel/
+├── src/
+│   ├── api/main.py               # FastAPI app and all routes
+│   ├── models/                   # crop classifier, yield regressor, artifact manager
+│   ├── uncertainty/              # conformal (CQR) calibrator
+│   ├── risk/                     # climate-risk engine
+│   ├── decision/                 # risk-aware ranking engine S(c)
+│   ├── explainability/           # TreeSHAP explainer
+│   ├── scenarios/                # what-if simulator + Mahalanobis OOD
+│   ├── weather/                  # WeatherClient + district geocoding
+│   ├── preprocessing/, features/, evaluation/
+│   └── db/                       # SQLAlchemy engine + audit-log models
+├── frontend/
+│   ├── web/                      # React 18 + Vite + TypeScript UI
+│   └── app.py                    # Streamlit research dashboard
+├── data/                         # bronze / silver / gold datasets
+├── models/                       # trained artifacts (.joblib, .json)
+├── experiments/                  # E1–E7 runner, results JSON, figures
+├── tests/                        # pytest suite (20 tests)
+├── docker/, docker-compose.yml   # container setup
+├── scripts/                      # one-command launch scripts
+└── docs/                         # thesis, methodology, model card, etc.
+```
+
+---
+
+## 8. Troubleshooting
+
+| Symptom | Likely cause and fix |
+| :--- | :--- |
+| UI shows **"FastAPI backend offline"** | The API isn't running, or `VITE_API_BASE_URL` points to the wrong place. Open `<base>/health` in a browser. On Vercel, set the variable and **redeploy**. |
+| First request is very slow | Render's free tier sleeps when idle (about 50 s to wake), or the models are being rebuilt for a new scikit-learn version. Retry after a minute. |
+| `ModuleNotFoundError: No module named 'AgroIntel'` | You ran pytest or Streamlit from inside the repo. Run them from the parent folder (see §4). |
+| Audit history disappears on Render | SQLite on Render's ephemeral disk is reset on redeploy. Set `DATABASE_URL` to PostgreSQL. |
+| Docker API can't reach PostgreSQL | Check that `psycopg2-binary` is installed (it is in `requirements.txt`) and that the `postgres` service is healthy. |
+
+---
+
+## 9. Documentation
+
+* [Thesis manuscript](docs/THESIS_MANUSCRIPT.md)
+* [Research methodology](docs/RESEARCH_METHODOLOGY.md)
+* [Architecture](docs/ARCHITECTURE.md)
+* [API documentation](docs/API_DOCUMENTATION.md)
+* [Data dictionary](docs/DATA_DICTIONARY.md)
+* [Model card](docs/MODEL_CARD.md)
+* [Experiment results (E1–E7)](docs/EXPERIMENT_RESULTS.md)
+* [Validation report](docs/VALIDATION_REPORT.md)
+* [Limitations](docs/LIMITATIONS.md) and [Known issues](docs/KNOWN_ISSUES.md)
+* [Defense slides](docs/DEFENSE_SLIDES.md) and [Viva Q&A](docs/VIVA_DEFENSE_QA.md)
+
+---
+
+## 10. Project
+
 * **Project:** AgroIntel: An Explainable, Climate-Aware and Risk-Adaptive Crop Recommendation and Yield Forecasting System
 * **Degree:** Master of Technology (M.Tech) Research Project
 * **Lead Research Engineering & System Design:** Pavan Kumar Pasupuleti
